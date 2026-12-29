@@ -1,0 +1,74 @@
+# yaml-language-server: $schema=../ym.schema.json
+# K values.
+# A partial: a document includes it with `_include: k_values`, and gives its
+# parameters with `_include: {path: k_values, with: {name: value}}`.
+
+# Its parameters, with their defaults. The comment on one describes it.
+_vars:
+  F_v: 1010
+  F_b: 1010
+  F_b_neg: 1010
+  F_cp: 1010
+  E_s: 1010
+  K_H: 20
+  K_Z: 20
+  K_Z_cp: 20
+  K_L: 20
+  K_T: 20
+  K_S: 20
+  K_N: 20
+  K_D: 20
+  C_B: 20
+Intermediate values:
+  - _table:
+      data:
+        - Stress Mode: Fv
+          Value: $F_v
+          KD: $K_D
+          KH: $K_H
+          KZ: $K_Z
+          CB: ""
+          KL: ""
+          KT: $K_T
+          KS: $K_S
+          KN: $K_N
+        - Stress Mode: Fb+
+          Value: $F_b
+          KD: $K_D
+          KH: $K_H
+          KZ: $K_Z
+          CB: $C_B
+          KL: $K_L
+          KT: $K_T
+          KS: $K_S
+          KN: ""
+        - Stress Mode: Fb-
+          Value: $F_b_neg
+          KD: $K_D
+          KH: $K_H
+          KZ: $K_Z
+          CB: $C_B
+          KL: $K_L
+          KT: $K_T
+          KS: $K_S
+          KN: ""
+        - Stress Mode: Fcp
+          Value: $F_cp
+          KD: ""
+          KH: ""
+          KZ: $K_Z_cp
+          CB: ""
+          KL: ""
+          KT: $K_T
+          KS: $K_S
+          KN: ""
+        - Stress Mode: Es
+          Value: $E_s
+          KD: ""
+          KH: ""
+          KZ: ""
+          CB: ""
+          KL: ""
+          KT: $K_T
+          KS: $K_S
+          KN: ""

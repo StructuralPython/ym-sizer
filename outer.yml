@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=ym.schema.json
+Outer:
+  - >
+    Start writing your report here. This paragraph sits under the heading above.
+    Edit this file and save — live mode will hot-reload the PDF.
+  - _py: {source: "from lumber_ewp import "}

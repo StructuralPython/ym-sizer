@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=../ym.schema.json
+# Design summary.
+# A partial: a document includes it with `_include: design_summary`, and gives its
+# parameters with `_include: {path: design_summary, with: {name: value}}`.
+
+# Its parameters, with their defaults. The comment on one describes it.
+_vars:
+  abs_delta_max: 10
+_tablestyle:
+  body:
+    text:
+      size: 9
+    rows:
+      color:
+        even: "#fafafa"
+Design summary:
+  - _include: forces_table
+  - _include: deflection_table
+  - _include: k_values

@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../ym.schema.json
+# Forces table.
+# A partial: a document includes it with `_include: forces_table`, and gives its
+# parameters with `_include: {path: forces_table, with: {name: value}}`.
+
+# Its parameters, with their defaults. The comment on one describes it.
+_vars:
+  v_f: 1010
+  v_r: 1010
+  v_units: kN
+  v_dcr: 1010
+  v_combo: 1.0 D
+  m_f: 1010
+  m_r: 1010
+  m_units: kN-m
+  m_dcr: 1010
+  m_combo: 1.0 D
+  n_f: 1010
+  n_r: 1010
+  n_units: kN
+  n_dcr: 1010
+  n_combo: 1.0 D
+  inter_dcr: 1010
+  inter_combo: 1.0 D
+Strength Design:
+  - _py:
+      source: ""
+  - _table:
+      data:
+        - Action: Shear
+          Demand: $v_f
+          Capacity: $v_r
+          Units: $v_units
+          DCR: $v_dcr
+          Critical Combo: $v_combo
+        - Action: Moment
+          Demand: $m_f
+          Capacity: $m_r
+          Units: $m_units
+          DCR: $m_dcr
+          Critical Combo: $m_combo
+        - Action: Axial
+          Demand: $n_f
+          Capacity: $n_r
+          Units: $n_units
+          DCR: $n_dcr
+          Critical Combo: $n_combo
+        - Action: Interaction
+          Demand: >-
+            -
+          Capacity: >-
+            -
+          Units: >-
+            -
+          DCR: $inter_dcr
+          Critical Combo: $inter_combo

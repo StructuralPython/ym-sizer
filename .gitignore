@@ -1,0 +1,10 @@
+# ymprint build cache
+build/
+
+# Rendered documents (regenerate with `ym build`)
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+.venv/

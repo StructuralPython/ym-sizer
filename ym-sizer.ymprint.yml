@@ -1,0 +1,16 @@
+# The ymprint project config for ym-sizer.
+#
+# _data declares the project's data sources by name; _build.documents lists the
+# documents `ym build` renders. `add` fills both in as you add files.
+_data:
+  forces_table: partials/forces_table.yml
+  deflection_table: partials/deflection_table.yml
+  design_summary: partials/design_summary.yml
+  k_values: partials/k_values.yml
+
+_build:
+  documents:
+    - summary.yml
+    - tests/report.yml
+    - py/test.yml
+    - outer.yml

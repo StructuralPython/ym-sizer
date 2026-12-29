@@ -1,0 +1,37 @@
+# yaml-language-server: $schema=../ym.schema.json
+# Deflection table.
+# A partial: a document includes it with `_include: deflection_table`, and gives its
+# parameters with `_include: {path: deflection_table, with: {name: value}}`.
+
+# Its parameters, with their defaults. The comment on one describes it.
+_vars:
+  live_delta_span: 10
+  live_abs_delta: 10
+  live_ratio: 10
+  dead_delta_span: 10
+  dead_abs_delta: 10
+  dead_ratio: 10
+  total_delta_span: 10
+  total_abs_delta: 10
+  total_ratio: 10
+  abs_delta_max: null
+Service Design:
+  - _table:
+      data:
+        - Criterion: Live loads
+          Critical Span: $live_delta_span
+          Abs. Deflection: $live_abs_delta
+          Span Ratio: $live_ratio
+        - Criterion: Dead (sustained) loads
+          Critical Span: $dead_delta_span
+          Abs. Deflection: $dead_abs_delta
+          Span Ratio: $dead_ratio
+        - Criterion: Total loads
+          Critical Span: $total_delta_span
+          Abs. Deflection: $total_abs_delta
+          Span Ratio: $total_ratio
+  - _conditional:
+      condition: abs_delta_max
+      content:
+        - >
+          Abs. Max. Allowable Deflection: {{abs_delta_max}}
