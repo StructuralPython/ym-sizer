@@ -1,0 +1,1603 @@
+{
+  "source": {
+    "document": "Nordic Joist Technical Guide (Canada)",
+    "doc_id": "NS-GT3",
+    "edition": "Version 2024-08-01",
+    "file": "raw_materials/Nordic/NS-GT3-CA-en_Nordic_Joist_Technical_Guide_2024-08-01_0.pdf",
+    "pages": [
+      17,
+      76
+    ],
+    "table": "Nordic Joist - Design Properties"
+  },
+  "basis": "CSA O86:19 limit states design; factored resistances, standard term load duration (K_D = 1.0)",
+  "notes": [
+    "Reactions with web_stiffeners are the published 'w/ BS' (bearing stiffener) values.",
+    "Minimum bearing length is 1-3/4 in. at end bearings and 3-1/2 in. at intermediate bearings; interpolation between 1-3/4 and 4 in. (end) and 3-1/2 and 5-1/2 in. (intermediate) is permitted.",
+    "The factored vertical (bearing) linear load resistance is 2,900 lbf/ft without bearing stiffeners.",
+    "Deflection: delta = 5 w l^4 / (384 EI) + w l^2 / K (uniform load) or P l^3 / (48 EI) + 2 P l / K (centre-point load); w lb/in., l in.",
+    "Flange widths are the dressed widths of the flange lumber (2x3 = 2-1/2 in., 2x4 = 3-1/2 in.); they are not printed in the design properties table."
+  ],
+  "joists": [
+    {
+      "manufacturer": "Nordic",
+      "product": "Nordic Joist",
+      "series": "NI-20",
+      "application": "residential",
+      "depth": {
+        "in": 9.5,
+        "mm": 241.3
+      },
+      "flange_width": {
+        "in": 2.5,
+        "mm": 63.5
+      },
+      "flange_lumber": "2x3 S-P-F No. 2",
+      "web": "3/8 in. OSB",
+      "weight": {
+        "plf": 2.63,
+        "kg_per_m": 3.91
+      },
+      "EI": {
+        "lb_in2": 145000000,
+        "N_mm2": 416123000000
+      },
+      "M_r": {
+        "ft_lbs": 4310,
+        "N_mm": 5844000
+      },
+      "V_r": {
+        "lbs": 1770,
+        "N": 7873
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1630,
+            "N": 7251
+          },
+          "with_web_stiffeners": {
+            "lbs": 1630,
+            "N": 7251
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 1770,
+            "N": 7873
+          },
+          "with_web_stiffeners": {
+            "lbs": 1770,
+            "N": 7873
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3800,
+            "N": 16903
+          },
+          "with_web_stiffeners": {
+            "lbs": 3830,
+            "N": 17037
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4060,
+            "N": 18060
+          },
+          "with_web_stiffeners": {
+            "lbs": 4060,
+            "N": 18060
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 4940000,
+        "N": 21974000
+      },
+      "source_page": 17
+    },
+    {
+      "manufacturer": "Nordic",
+      "product": "Nordic Joist",
+      "series": "NI-40x",
+      "application": "residential",
+      "depth": {
+        "in": 9.5,
+        "mm": 241.3
+      },
+      "flange_width": {
+        "in": 2.5,
+        "mm": 63.5
+      },
+      "flange_lumber": "2x3 1950f MSR",
+      "web": "3/8 in. OSB",
+      "weight": {
+        "plf": 2.65,
+        "kg_per_m": 3.94
+      },
+      "EI": {
+        "lb_in2": 218000000,
+        "N_mm2": 625620000000
+      },
+      "M_r": {
+        "ft_lbs": 4825,
+        "N_mm": 6542000
+      },
+      "V_r": {
+        "lbs": 1890,
+        "N": 8407
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1850,
+            "N": 8229
+          },
+          "with_web_stiffeners": {
+            "lbs": 1890,
+            "N": 8407
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 1890,
+            "N": 8407
+          },
+          "with_web_stiffeners": {
+            "lbs": 1890,
+            "N": 8407
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3800,
+            "N": 16903
+          },
+          "with_web_stiffeners": {
+            "lbs": 3830,
+            "N": 17037
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4150,
+            "N": 18460
+          },
+          "with_web_stiffeners": {
+            "lbs": 4170,
+            "N": 18549
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 4940000,
+        "N": 21974000
+      },
+      "source_page": 17
+    },
+    {
+      "manufacturer": "Nordic",
+      "product": "Nordic Joist",
+      "series": "NI-60",
+      "application": "residential",
+      "depth": {
+        "in": 9.5,
+        "mm": 241.3
+      },
+      "flange_width": {
+        "in": 2.5,
+        "mm": 63.5
+      },
+      "flange_lumber": "2x3 2100f MSR",
+      "web": "3/8 in. OSB",
+      "weight": {
+        "plf": 2.78,
+        "kg_per_m": 4.14
+      },
+      "EI": {
+        "lb_in2": 231000000,
+        "N_mm2": 662927000000
+      },
+      "M_r": {
+        "ft_lbs": 6335,
+        "N_mm": 8589000
+      },
+      "V_r": {
+        "lbs": 1890,
+        "N": 8407
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1850,
+            "N": 8229
+          },
+          "with_web_stiffeners": {
+            "lbs": 1890,
+            "N": 8407
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 1890,
+            "N": 8407
+          },
+          "with_web_stiffeners": {
+            "lbs": 1890,
+            "N": 8407
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3810,
+            "N": 16948
+          },
+          "with_web_stiffeners": {
+            "lbs": 3850,
+            "N": 17126
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4160,
+            "N": 18505
+          },
+          "with_web_stiffeners": {
+            "lbs": 4210,
+            "N": 18727
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 4940000,
+        "N": 21974000
+      },
+      "source_page": 17
+    },
+    {
+      "manufacturer": "Nordic",
+      "product": "Nordic Joist",
+      "series": "NI-80",
+      "application": "residential",
+      "depth": {
+        "in": 9.5,
+        "mm": 241.3
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "flange_lumber": "2x4 2100f MSR",
+      "web": "3/8 in. OSB",
+      "weight": {
+        "plf": 3.27,
+        "kg_per_m": 4.87
+      },
+      "EI": {
+        "lb_in2": 324000000,
+        "N_mm2": 929820000000
+      },
+      "M_r": {
+        "ft_lbs": 8955,
+        "N_mm": 12141000
+      },
+      "V_r": {
+        "lbs": 1890,
+        "N": 8407
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1890,
+            "N": 8407
+          },
+          "with_web_stiffeners": {
+            "lbs": 1890,
+            "N": 8407
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 1890,
+            "N": 8407
+          },
+          "with_web_stiffeners": {
+            "lbs": 1890,
+            "N": 8407
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3810,
+            "N": 16948
+          },
+          "with_web_stiffeners": {
+            "lbs": 4210,
+            "N": 18727
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4240,
+            "N": 18860
+          },
+          "with_web_stiffeners": {
+            "lbs": 4240,
+            "N": 18860
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 4940000,
+        "N": 21974000
+      },
+      "source_page": 17
+    },
+    {
+      "manufacturer": "Nordic",
+      "product": "Nordic Joist",
+      "series": "NI-20",
+      "application": "residential",
+      "depth": {
+        "in": 11.875,
+        "mm": 301.6
+      },
+      "flange_width": {
+        "in": 2.5,
+        "mm": 63.5
+      },
+      "flange_lumber": "2x3 S-P-F No. 2",
+      "web": "3/8 in. OSB",
+      "weight": {
+        "plf": 2.71,
+        "kg_per_m": 4.03
+      },
+      "EI": {
+        "lb_in2": 253000000,
+        "N_mm2": 726063000000
+      },
+      "M_r": {
+        "ft_lbs": 5580,
+        "N_mm": 7565000
+      },
+      "V_r": {
+        "lbs": 2240,
+        "N": 9964
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1970,
+            "N": 8763
+          },
+          "with_web_stiffeners": {
+            "lbs": 1970,
+            "N": 8763
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2240,
+            "N": 9964
+          },
+          "with_web_stiffeners": {
+            "lbs": 2240,
+            "N": 9964
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4740,
+            "N": 21085
+          },
+          "with_web_stiffeners": {
+            "lbs": 4780,
+            "N": 21262
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5070,
+            "N": 22552
+          },
+          "with_web_stiffeners": {
+            "lbs": 5070,
+            "N": 22552
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 6180000,
+        "N": 27490000
+      },
+      "source_page": 17
+    },
+    {
+      "manufacturer": "Nordic",
+      "product": "Nordic Joist",
+      "series": "NI-40x",
+      "application": "residential",
+      "depth": {
+        "in": 11.875,
+        "mm": 301.6
+      },
+      "flange_width": {
+        "in": 2.5,
+        "mm": 63.5
+      },
+      "flange_lumber": "2x3 1950f MSR",
+      "web": "3/8 in. OSB",
+      "weight": {
+        "plf": 2.85,
+        "kg_per_m": 4.24
+      },
+      "EI": {
+        "lb_in2": 371000000,
+        "N_mm2": 1064701000000
+      },
+      "M_r": {
+        "ft_lbs": 6255,
+        "N_mm": 8481000
+      },
+      "V_r": {
+        "lbs": 2340,
+        "N": 10409
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 2010,
+            "N": 8941
+          },
+          "with_web_stiffeners": {
+            "lbs": 2340,
+            "N": 10409
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2340,
+            "N": 10409
+          },
+          "with_web_stiffeners": {
+            "lbs": 2340,
+            "N": 10409
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4740,
+            "N": 21085
+          },
+          "with_web_stiffeners": {
+            "lbs": 4780,
+            "N": 21262
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5590,
+            "N": 24866
+          },
+          "with_web_stiffeners": {
+            "lbs": 5640,
+            "N": 25088
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 6180000,
+        "N": 27490000
+      },
+      "source_page": 17
+    },
+    {
+      "manufacturer": "Nordic",
+      "product": "Nordic Joist",
+      "series": "NI-60",
+      "application": "residential",
+      "depth": {
+        "in": 11.875,
+        "mm": 301.6
+      },
+      "flange_width": {
+        "in": 2.5,
+        "mm": 63.5
+      },
+      "flange_lumber": "2x3 2100f MSR",
+      "web": "3/8 in. OSB",
+      "weight": {
+        "plf": 2.99,
+        "kg_per_m": 4.45
+      },
+      "EI": {
+        "lb_in2": 396000000,
+        "N_mm2": 1136447000000
+      },
+      "M_r": {
+        "ft_lbs": 8210,
+        "N_mm": 11131000
+      },
+      "V_r": {
+        "lbs": 2480,
+        "N": 11032
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 2010,
+            "N": 8941
+          },
+          "with_web_stiffeners": {
+            "lbs": 2340,
+            "N": 10409
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2450,
+            "N": 10898
+          },
+          "with_web_stiffeners": {
+            "lbs": 2480,
+            "N": 11032
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4740,
+            "N": 21085
+          },
+          "with_web_stiffeners": {
+            "lbs": 4850,
+            "N": 21574
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5600,
+            "N": 24910
+          },
+          "with_web_stiffeners": {
+            "lbs": 5720,
+            "N": 25444
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 6180000,
+        "N": 27490000
+      },
+      "source_page": 17
+    },
+    {
+      "manufacturer": "Nordic",
+      "product": "Nordic Joist",
+      "series": "NI-80",
+      "application": "residential",
+      "depth": {
+        "in": 11.875,
+        "mm": 301.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "flange_lumber": "2x4 2100f MSR",
+      "web": "3/8 in. OSB",
+      "weight": {
+        "plf": 3.45,
+        "kg_per_m": 5.13
+      },
+      "EI": {
+        "lb_in2": 547000000,
+        "N_mm2": 1569789000000
+      },
+      "M_r": {
+        "ft_lbs": 11610,
+        "N_mm": 15741000
+      },
+      "V_r": {
+        "lbs": 2510,
+        "N": 11165
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 2130,
+            "N": 9475
+          },
+          "with_web_stiffeners": {
+            "lbs": 2510,
+            "N": 11165
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2450,
+            "N": 10898
+          },
+          "with_web_stiffeners": {
+            "lbs": 2510,
+            "N": 11165
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4740,
+            "N": 21085
+          },
+          "with_web_stiffeners": {
+            "lbs": 5260,
+            "N": 23398
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5790,
+            "N": 25755
+          },
+          "with_web_stiffeners": {
+            "lbs": 5790,
+            "N": 25755
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 6180000,
+        "N": 27490000
+      },
+      "source_page": 17
+    },
+    {
+      "manufacturer": "Nordic",
+      "product": "Nordic Joist",
+      "series": "NI-90",
+      "application": "residential",
+      "depth": {
+        "in": 11.875,
+        "mm": 301.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "flange_lumber": "2x4 2400f MSR",
+      "web": "7/16 in. OSB",
+      "weight": {
+        "plf": 3.75,
+        "kg_per_m": 5.58
+      },
+      "EI": {
+        "lb_in2": 601000000,
+        "N_mm2": 1724759000000
+      },
+      "M_r": {
+        "ft_lbs": 14605,
+        "N_mm": 19802000
+      },
+      "V_r": {
+        "lbs": 3040,
+        "N": 13523
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 2210,
+            "N": 9831
+          },
+          "with_web_stiffeners": {
+            "lbs": 2340,
+            "N": 10409
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2980,
+            "N": 13256
+          },
+          "with_web_stiffeners": {
+            "lbs": 3040,
+            "N": 13523
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5300,
+            "N": 23576
+          },
+          "with_web_stiffeners": {
+            "lbs": 5300,
+            "N": 23576
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5790,
+            "N": 25755
+          },
+          "with_web_stiffeners": {
+            "lbs": 5790,
+            "N": 25755
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 6180000,
+        "N": 27490000
+      },
+      "source_page": 17
+    },
+    {
+      "manufacturer": "Nordic",
+      "product": "Nordic Joist",
+      "series": "NI-40x",
+      "application": "residential",
+      "depth": {
+        "in": 14.0,
+        "mm": 355.6
+      },
+      "flange_width": {
+        "in": 2.5,
+        "mm": 63.5
+      },
+      "flange_lumber": "2x3 1950f MSR",
+      "web": "3/8 in. OSB",
+      "weight": {
+        "plf": 3.0,
+        "kg_per_m": 4.46
+      },
+      "EI": {
+        "lb_in2": 540000000,
+        "N_mm2": 1549700000000
+      },
+      "M_r": {
+        "ft_lbs": 7535,
+        "N_mm": 10216000
+      },
+      "V_r": {
+        "lbs": 2760,
+        "N": 12277
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 2090,
+            "N": 9297
+          },
+          "with_web_stiffeners": {
+            "lbs": 2670,
+            "N": 11877
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2450,
+            "N": 10898
+          },
+          "with_web_stiffeners": {
+            "lbs": 2760,
+            "N": 12277
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4940,
+            "N": 21974
+          },
+          "with_web_stiffeners": {
+            "lbs": 4990,
+            "N": 22197
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5570,
+            "N": 24777
+          },
+          "with_web_stiffeners": {
+            "lbs": 5630,
+            "N": 25043
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 7280000,
+        "N": 32383000
+      },
+      "source_page": 17
+    },
+    {
+      "manufacturer": "Nordic",
+      "product": "Nordic Joist",
+      "series": "NI-60",
+      "application": "residential",
+      "depth": {
+        "in": 14.0,
+        "mm": 355.6
+      },
+      "flange_width": {
+        "in": 2.5,
+        "mm": 63.5
+      },
+      "flange_lumber": "2x3 2100f MSR",
+      "web": "3/8 in. OSB",
+      "weight": {
+        "plf": 3.15,
+        "kg_per_m": 4.69
+      },
+      "EI": {
+        "lb_in2": 584000000,
+        "N_mm2": 1675972000000
+      },
+      "M_r": {
+        "ft_lbs": 9890,
+        "N_mm": 13409000
+      },
+      "V_r": {
+        "lbs": 2760,
+        "N": 12277
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 2120,
+            "N": 9430
+          },
+          "with_web_stiffeners": {
+            "lbs": 2670,
+            "N": 11877
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2450,
+            "N": 10898
+          },
+          "with_web_stiffeners": {
+            "lbs": 2760,
+            "N": 12277
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4960,
+            "N": 22063
+          },
+          "with_web_stiffeners": {
+            "lbs": 5150,
+            "N": 22908
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5590,
+            "N": 24866
+          },
+          "with_web_stiffeners": {
+            "lbs": 5990,
+            "N": 26645
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 7280000,
+        "N": 32383000
+      },
+      "source_page": 17
+    },
+    {
+      "manufacturer": "Nordic",
+      "product": "Nordic Joist",
+      "series": "NI-80",
+      "application": "residential",
+      "depth": {
+        "in": 14.0,
+        "mm": 355.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "flange_lumber": "2x4 2100f MSR",
+      "web": "3/8 in. OSB",
+      "weight": {
+        "plf": 3.75,
+        "kg_per_m": 5.58
+      },
+      "EI": {
+        "lb_in2": 802000000,
+        "N_mm2": 2301591000000
+      },
+      "M_r": {
+        "ft_lbs": 13980,
+        "N_mm": 18954000
+      },
+      "V_r": {
+        "lbs": 2900,
+        "N": 12900
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 2300,
+            "N": 10231
+          },
+          "with_web_stiffeners": {
+            "lbs": 2780,
+            "N": 12366
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2530,
+            "N": 11254
+          },
+          "with_web_stiffeners": {
+            "lbs": 2900,
+            "N": 12900
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5260,
+            "N": 23398
+          },
+          "with_web_stiffeners": {
+            "lbs": 5750,
+            "N": 25577
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 6030,
+            "N": 26823
+          },
+          "with_web_stiffeners": {
+            "lbs": 6430,
+            "N": 28602
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 7280000,
+        "N": 32383000
+      },
+      "source_page": 17
+    },
+    {
+      "manufacturer": "Nordic",
+      "product": "Nordic Joist",
+      "series": "NI-90",
+      "application": "residential",
+      "depth": {
+        "in": 14.0,
+        "mm": 355.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "flange_lumber": "2x4 2400f MSR",
+      "web": "7/16 in. OSB",
+      "weight": {
+        "plf": 4.03,
+        "kg_per_m": 6.0
+      },
+      "EI": {
+        "lb_in2": 877000000,
+        "N_mm2": 2516827000000
+      },
+      "M_r": {
+        "ft_lbs": 17580,
+        "N_mm": 23835000
+      },
+      "V_r": {
+        "lbs": 3350,
+        "N": 14902
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 2300,
+            "N": 10231
+          },
+          "with_web_stiffeners": {
+            "lbs": 2670,
+            "N": 11877
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2980,
+            "N": 13256
+          },
+          "with_web_stiffeners": {
+            "lbs": 3350,
+            "N": 14902
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5300,
+            "N": 23576
+          },
+          "with_web_stiffeners": {
+            "lbs": 5750,
+            "N": 25577
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 6030,
+            "N": 26823
+          },
+          "with_web_stiffeners": {
+            "lbs": 6430,
+            "N": 28602
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 7280000,
+        "N": 32383000
+      },
+      "source_page": 17
+    },
+    {
+      "manufacturer": "Nordic",
+      "product": "Nordic Joist",
+      "series": "NI-60",
+      "application": "residential",
+      "depth": {
+        "in": 16.0,
+        "mm": 406.4
+      },
+      "flange_width": {
+        "in": 2.5,
+        "mm": 63.5
+      },
+      "flange_lumber": "2x3 2100f MSR",
+      "web": "3/8 in. OSB",
+      "weight": {
+        "plf": 3.46,
+        "kg_per_m": 5.15
+      },
+      "EI": {
+        "lb_in2": 799000000,
+        "N_mm2": 2292982000000
+      },
+      "M_r": {
+        "ft_lbs": 11470,
+        "N_mm": 15551000
+      },
+      "V_r": {
+        "lbs": 3160,
+        "N": 14056
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 2230,
+            "N": 9920
+          },
+          "with_web_stiffeners": {
+            "lbs": 2960,
+            "N": 13167
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2450,
+            "N": 10898
+          },
+          "with_web_stiffeners": {
+            "lbs": 3160,
+            "N": 14056
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5150,
+            "N": 22908
+          },
+          "with_web_stiffeners": {
+            "lbs": 5430,
+            "N": 24154
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5570,
+            "N": 24777
+          },
+          "with_web_stiffeners": {
+            "lbs": 6240,
+            "N": 27757
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 8320000,
+        "N": 37009000
+      },
+      "source_page": 17
+    },
+    {
+      "manufacturer": "Nordic",
+      "product": "Nordic Joist",
+      "series": "NI-80",
+      "application": "residential",
+      "depth": {
+        "in": 16.0,
+        "mm": 406.4
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "flange_lumber": "2x4 2100f MSR",
+      "web": "3/8 in. OSB",
+      "weight": {
+        "plf": 3.95,
+        "kg_per_m": 5.88
+      },
+      "EI": {
+        "lb_in2": 1092000000,
+        "N_mm2": 3133838000000
+      },
+      "M_r": {
+        "ft_lbs": 16210,
+        "N_mm": 21978000
+      },
+      "V_r": {
+        "lbs": 3270,
+        "N": 14546
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 2450,
+            "N": 10898
+          },
+          "with_web_stiffeners": {
+            "lbs": 3020,
+            "N": 13434
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2530,
+            "N": 11254
+          },
+          "with_web_stiffeners": {
+            "lbs": 3270,
+            "N": 14546
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5750,
+            "N": 25577
+          },
+          "with_web_stiffeners": {
+            "lbs": 6200,
+            "N": 27579
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 6250,
+            "N": 27801
+          },
+          "with_web_stiffeners": {
+            "lbs": 7030,
+            "N": 31271
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 8320000,
+        "N": 37009000
+      },
+      "source_page": 17
+    },
+    {
+      "manufacturer": "Nordic",
+      "product": "Nordic Joist",
+      "series": "NI-90",
+      "application": "residential",
+      "depth": {
+        "in": 16.0,
+        "mm": 406.4
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "flange_lumber": "2x4 2400f MSR",
+      "web": "7/16 in. OSB",
+      "weight": {
+        "plf": 4.27,
+        "kg_per_m": 6.35
+      },
+      "EI": {
+        "lb_in2": 1187000000,
+        "N_mm2": 3406470000000
+      },
+      "M_r": {
+        "ft_lbs": 20390,
+        "N_mm": 27645000
+      },
+      "V_r": {
+        "lbs": 3680,
+        "N": 16369
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 2450,
+            "N": 10898
+          },
+          "with_web_stiffeners": {
+            "lbs": 2960,
+            "N": 13167
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2980,
+            "N": 13256
+          },
+          "with_web_stiffeners": {
+            "lbs": 3680,
+            "N": 16369
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5750,
+            "N": 25577
+          },
+          "with_web_stiffeners": {
+            "lbs": 6200,
+            "N": 27579
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 6250,
+            "N": 27801
+          },
+          "with_web_stiffeners": {
+            "lbs": 7030,
+            "N": 31271
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 8320000,
+        "N": 37009000
+      },
+      "source_page": 17
+    },
+    {
+      "manufacturer": "Nordic",
+      "product": "Nordic Joist",
+      "series": "NI-80x",
+      "application": "light commercial",
+      "depth": {
+        "in": 18.0,
+        "mm": 457.2
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "flange_lumber": "2x4 2100f MSR",
+      "web": "7/16 in. OSB",
+      "weight": {
+        "plf": 4.45,
+        "kg_per_m": 6.62
+      },
+      "EI": {
+        "lb_in2": 1399000000,
+        "N_mm2": 4014871000000
+      },
+      "M_r": {
+        "ft_lbs": 18280,
+        "N_mm": 24784000
+      },
+      "V_r": {
+        "lbs": 3730,
+        "N": 16592
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 2050,
+            "N": 9119
+          },
+          "with_web_stiffeners": {
+            "lbs": 3000,
+            "N": 13345
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2920,
+            "N": 12989
+          },
+          "with_web_stiffeners": {
+            "lbs": 3730,
+            "N": 16592
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4920,
+            "N": 21885
+          },
+          "with_web_stiffeners": {
+            "lbs": 6030,
+            "N": 26823
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5180,
+            "N": 23042
+          },
+          "with_web_stiffeners": {
+            "lbs": 6980,
+            "N": 31049
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 9360000,
+        "N": 41635000
+      },
+      "source_page": 76
+    },
+    {
+      "manufacturer": "Nordic",
+      "product": "Nordic Joist",
+      "series": "NI-80x",
+      "application": "light commercial",
+      "depth": {
+        "in": 20.0,
+        "mm": 508.0
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "flange_lumber": "2x4 2100f MSR",
+      "web": "7/16 in. OSB",
+      "weight": {
+        "plf": 4.75,
+        "kg_per_m": 7.07
+      },
+      "EI": {
+        "lb_in2": 1771000000,
+        "N_mm2": 5082442000000
+      },
+      "M_r": {
+        "ft_lbs": 20480,
+        "N_mm": 27767000
+      },
+      "V_r": {
+        "lbs": 3870,
+        "N": 17215
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 2080,
+            "N": 9252
+          },
+          "with_web_stiffeners": {
+            "lbs": 3230,
+            "N": 14368
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 3000,
+            "N": 13345
+          },
+          "with_web_stiffeners": {
+            "lbs": 3870,
+            "N": 17215
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5040,
+            "N": 22419
+          },
+          "with_web_stiffeners": {
+            "lbs": 6500,
+            "N": 28913
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5380,
+            "N": 23931
+          },
+          "with_web_stiffeners": {
+            "lbs": 7220,
+            "N": 32116
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 10400000,
+        "N": 46262000
+      },
+      "source_page": 76
+    },
+    {
+      "manufacturer": "Nordic",
+      "product": "Nordic Joist",
+      "series": "NI-80x",
+      "application": "light commercial",
+      "depth": {
+        "in": 22.0,
+        "mm": 558.8
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "flange_lumber": "2x4 2100f MSR",
+      "web": "7/16 in. OSB",
+      "weight": {
+        "plf": 5.05,
+        "kg_per_m": 7.52
+      },
+      "EI": {
+        "lb_in2": 2191000000,
+        "N_mm2": 6287764000000
+      },
+      "M_r": {
+        "ft_lbs": 22695,
+        "N_mm": 30770000
+      },
+      "V_r": {
+        "lbs": 3990,
+        "N": 17748
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 2120,
+            "N": 9430
+          },
+          "with_web_stiffeners": {
+            "lbs": 3460,
+            "N": 15391
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 3080,
+            "N": 13701
+          },
+          "with_web_stiffeners": {
+            "lbs": 3990,
+            "N": 17748
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5150,
+            "N": 22908
+          },
+          "with_web_stiffeners": {
+            "lbs": 6980,
+            "N": 31049
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5580,
+            "N": 24821
+          },
+          "with_web_stiffeners": {
+            "lbs": 7470,
+            "N": 33228
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 11440000,
+        "N": 50888000
+      },
+      "source_page": 76
+    },
+    {
+      "manufacturer": "Nordic",
+      "product": "Nordic Joist",
+      "series": "NI-80x",
+      "application": "light commercial",
+      "depth": {
+        "in": 24.0,
+        "mm": 609.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "flange_lumber": "2x4 2100f MSR",
+      "web": "7/16 in. OSB",
+      "weight": {
+        "plf": 5.25,
+        "kg_per_m": 7.81
+      },
+      "EI": {
+        "lb_in2": 2660000000,
+        "N_mm2": 7633707000000
+      },
+      "M_r": {
+        "ft_lbs": 24905,
+        "N_mm": 33767000
+      },
+      "V_r": {
+        "lbs": 4100,
+        "N": 18238
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 2150,
+            "N": 9564
+          },
+          "with_web_stiffeners": {
+            "lbs": 3690,
+            "N": 16414
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 3160,
+            "N": 14056
+          },
+          "with_web_stiffeners": {
+            "lbs": 4100,
+            "N": 18238
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5270,
+            "N": 23442
+          },
+          "with_web_stiffeners": {
+            "lbs": 7460,
+            "N": 33184
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5780,
+            "N": 25711
+          },
+          "with_web_stiffeners": {
+            "lbs": 7710,
+            "N": 34296
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 12480000,
+        "N": 55514000
+      },
+      "source_page": 76
+    }
+  ]
+}

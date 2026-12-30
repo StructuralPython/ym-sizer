@@ -20,6 +20,8 @@ Python resistance calculations to CSA O86.
 | `partials/k_values.yml` | Specified strengths and modification factors |
 | `py/lumber_ewp.py` | Moment, shear and perpendicular-to-grain bearing resistances |
 | `tests/report.yml` | Document that exercises the partials |
+| `data/` | EWP reference data (specified strengths, I-joist properties) as JSON; see `data/README.md` |
+| `tools/` | Scripts that extract `data/` from the manufacturer PDFs in `raw_materials/` |
 
 ## Usage
 

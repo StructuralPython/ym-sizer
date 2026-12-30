@@ -1,0 +1,2271 @@
+{
+  "source": {
+    "document": "APA PRI-405 Performance Standard for Commercial I-Joists",
+    "doc_id": "PRI-405C",
+    "edition": "October 2021",
+    "file": "raw_materials/APA PRI/PRI-405C-2021 (Web).pdf",
+    "pages": [
+      6,
+      7
+    ],
+    "table": "Table 1 - Design Properties for APA Performance-Rated I-Joists"
+  },
+  "basis": "US allowable stress design (ASD, NDS); design values for normal duration of load (10 years). NOT CSA O86 limit states factored resistances: convert before use in Canadian design.",
+  "notes": [
+    "M_allow, V_allow, reactions_allow and VLC_allow are ASD design values, not factored resistances (M_r, V_r).",
+    "All values except EI and K may be adjusted for other load durations as permitted by the code; VLC shall not be increased for shorter durations.",
+    "Deflection: delta = 5 w l^4 / (384 EI) + w l^2 / K (uniform load) or P l^3 / (48 EI) + 2 P l / K (centre-point load); w lb/in., l in.",
+    "ER and IR after load-duration adjustment shall not exceed C_b * b_brg * L_brg * F_c_perp (b_brg = flange width - 0.15 in.) or the capacity of the supporting plate.",
+    "APA PRI values are generic minimums for trademarked PRI joists; use the manufacturer's own values where available.",
+    "Null reactions are NA (not available) in the source table.",
+    "For a 4 in. bearing length, the end reaction with bearing stiffeners may be set equal to V_allow.",
+    "Interpolation is permitted between 1-3/4 and 3-1/2 in. end bearing, and between 3-1/2 and 5-1/4 in. intermediate bearing.",
+    "Bearing stiffeners: 1-1/2 in. thick, 3-1/2 in. wide (2x4) for bearing <= 4 in., 5-1/2 in. wide (2x6) for longer bearing. bearing_stiffener_nails is the total number of 10d box (0.128 x 3 in.) nails per pair."
+  ],
+  "joists": [
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C1",
+      "application": "commercial",
+      "depth": {
+        "in": 11.875,
+        "mm": 301.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 518000000,
+        "N_mm2": 1486564000000
+      },
+      "M_allow": {
+        "ft_lbs": 6940,
+        "N_mm": 9409000
+      },
+      "V_allow": {
+        "lbs": 1420,
+        "N": 6316
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1280,
+            "N": 5694
+          },
+          "with_web_stiffeners": {
+            "lbs": 1390,
+            "N": 6183
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1390,
+            "N": 6183
+          },
+          "with_web_stiffeners": {
+            "lbs": 1390,
+            "N": 6183
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 2760,
+            "N": 12277
+          },
+          "with_web_stiffeners": {
+            "lbs": 2840,
+            "N": 12633
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 2810,
+            "N": 12500
+          },
+          "with_web_stiffeners": {
+            "lbs": 2840,
+            "N": 12633
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 4,
+        "intermediate": 4
+      },
+      "VLC_allow": {
+        "plf": 2000,
+        "N_per_mm": 29.19
+      },
+      "shear_deflection_K": {
+        "lbs": 6180000,
+        "N": 27490000
+      },
+      "source_page": 6
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C1",
+      "application": "commercial",
+      "depth": {
+        "in": 14.0,
+        "mm": 355.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 756000000,
+        "N_mm2": 2169580000000
+      },
+      "M_allow": {
+        "ft_lbs": 8360,
+        "N_mm": 11335000
+      },
+      "V_allow": {
+        "lbs": 1710,
+        "N": 7606
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1280,
+            "N": 5694
+          },
+          "with_web_stiffeners": {
+            "lbs": 1585,
+            "N": 7050
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1490,
+            "N": 6628
+          },
+          "with_web_stiffeners": {
+            "lbs": 1665,
+            "N": 7406
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3020,
+            "N": 13434
+          },
+          "with_web_stiffeners": {
+            "lbs": 3230,
+            "N": 14368
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 3090,
+            "N": 13745
+          },
+          "with_web_stiffeners": {
+            "lbs": 3370,
+            "N": 14991
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 4,
+        "intermediate": 6
+      },
+      "VLC_allow": {
+        "plf": 2000,
+        "N_per_mm": 29.19
+      },
+      "shear_deflection_K": {
+        "lbs": 7280000,
+        "N": 32383000
+      },
+      "source_page": 6
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C1",
+      "application": "commercial",
+      "depth": {
+        "in": 16.0,
+        "mm": 406.4
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 1024000000,
+        "N_mm2": 2938690000000
+      },
+      "M_allow": {
+        "ft_lbs": 9690,
+        "N_mm": 13138000
+      },
+      "V_allow": {
+        "lbs": 1970,
+        "N": 8763
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1280,
+            "N": 5694
+          },
+          "with_web_stiffeners": {
+            "lbs": 1770,
+            "N": 7873
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1490,
+            "N": 6628
+          },
+          "with_web_stiffeners": {
+            "lbs": 1925,
+            "N": 8563
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3020,
+            "N": 13434
+          },
+          "with_web_stiffeners": {
+            "lbs": 3600,
+            "N": 16014
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 3090,
+            "N": 13745
+          },
+          "with_web_stiffeners": {
+            "lbs": 3865,
+            "N": 17192
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 6,
+        "intermediate": 8
+      },
+      "VLC_allow": {
+        "plf": 2000,
+        "N_per_mm": 29.19
+      },
+      "shear_deflection_K": {
+        "lbs": 8320000,
+        "N": 37009000
+      },
+      "source_page": 6
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C1",
+      "application": "commercial",
+      "depth": {
+        "in": 18.0,
+        "mm": 457.2
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 1329000000,
+        "N_mm2": 3813984000000
+      },
+      "M_allow": {
+        "ft_lbs": 10900,
+        "N_mm": 14778000
+      },
+      "V_allow": {
+        "lbs": 2500,
+        "N": 11121
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1400,
+            "N": 6228
+          },
+          "with_web_stiffeners": {
+            "lbs": 2035,
+            "N": 9052
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1625,
+            "N": 7228
+          },
+          "with_web_stiffeners": {
+            "lbs": 2395,
+            "N": 10653
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3355,
+            "N": 14924
+          },
+          "with_web_stiffeners": {
+            "lbs": 4160,
+            "N": 18505
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 3450,
+            "N": 15346
+          },
+          "with_web_stiffeners": {
+            "lbs": 4500,
+            "N": 20017
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 7,
+        "intermediate": 9
+      },
+      "VLC_allow": {
+        "plf": 1750,
+        "N_per_mm": 25.54
+      },
+      "shear_deflection_K": {
+        "lbs": 11520000,
+        "N": 51244000
+      },
+      "source_page": 6
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C1",
+      "application": "commercial",
+      "depth": {
+        "in": 20.0,
+        "mm": 508.0
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 1682000000,
+        "N_mm2": 4827028000000
+      },
+      "M_allow": {
+        "ft_lbs": 12065,
+        "N_mm": 16358000
+      },
+      "V_allow": {
+        "lbs": 2685,
+        "N": 11943
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2135,
+            "N": 9497
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2565,
+            "N": 11410
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 4320,
+            "N": 19216
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 4715,
+            "N": 20973
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 8,
+        "intermediate": 11
+      },
+      "VLC_allow": {
+        "plf": 1450,
+        "N_per_mm": 21.16
+      },
+      "shear_deflection_K": {
+        "lbs": 12800000,
+        "N": 56937000
+      },
+      "source_page": 6
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C1",
+      "application": "commercial",
+      "depth": {
+        "in": 22.0,
+        "mm": 558.8
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 2081000000,
+        "N_mm2": 5972084000000
+      },
+      "M_allow": {
+        "ft_lbs": 13215,
+        "N_mm": 17917000
+      },
+      "V_allow": {
+        "lbs": 2875,
+        "N": 12789
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2240,
+            "N": 9964
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2735,
+            "N": 12166
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 4480,
+            "N": 19928
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 4925,
+            "N": 21907
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 10,
+        "intermediate": 13
+      },
+      "VLC_allow": {
+        "plf": 1200,
+        "N_per_mm": 17.51
+      },
+      "shear_deflection_K": {
+        "lbs": 14080000,
+        "N": 62631000
+      },
+      "source_page": 6
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C1",
+      "application": "commercial",
+      "depth": {
+        "in": 24.0,
+        "mm": 609.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 2526000000,
+        "N_mm2": 7249152000000
+      },
+      "M_allow": {
+        "ft_lbs": 14355,
+        "N_mm": 19463000
+      },
+      "V_allow": {
+        "lbs": 3060,
+        "N": 13612
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2345,
+            "N": 10431
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2900,
+            "N": 12900
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 4640,
+            "N": 20640
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 5140,
+            "N": 22864
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 11,
+        "intermediate": 15
+      },
+      "VLC_allow": {
+        "plf": 1000,
+        "N_per_mm": 14.59
+      },
+      "shear_deflection_K": {
+        "lbs": 15360000,
+        "N": 68325000
+      },
+      "source_page": 6
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C1",
+      "application": "commercial",
+      "depth": {
+        "in": 26.0,
+        "mm": 660.4
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 3017000000,
+        "N_mm2": 8658231000000
+      },
+      "M_allow": {
+        "ft_lbs": 15480,
+        "N_mm": 20988000
+      },
+      "V_allow": {
+        "lbs": 3245,
+        "N": 14434
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2450,
+            "N": 10898
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 3070,
+            "N": 13656
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 4800,
+            "N": 21351
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 5355,
+            "N": 23820
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 13,
+        "intermediate": 17
+      },
+      "VLC_allow": {
+        "plf": 850,
+        "N_per_mm": 12.4
+      },
+      "shear_deflection_K": {
+        "lbs": 16640000,
+        "N": 74018000
+      },
+      "source_page": 6
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C1",
+      "application": "commercial",
+      "depth": {
+        "in": 28.0,
+        "mm": 711.2
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 3557000000,
+        "N_mm2": 10207931000000
+      },
+      "M_allow": {
+        "ft_lbs": 16590,
+        "N_mm": 22493000
+      },
+      "V_allow": {
+        "lbs": 3435,
+        "N": 15280
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2555,
+            "N": 11365
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 3240,
+            "N": 14412
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 4960,
+            "N": 22063
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 5565,
+            "N": 24754
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 14,
+        "intermediate": 18
+      },
+      "VLC_allow": {
+        "plf": 750,
+        "N_per_mm": 10.95
+      },
+      "shear_deflection_K": {
+        "lbs": 17920000,
+        "N": 79712000
+      },
+      "source_page": 6
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C1",
+      "application": "commercial",
+      "depth": {
+        "in": 30.0,
+        "mm": 762.0
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 4146000000,
+        "N_mm2": 11898252000000
+      },
+      "M_allow": {
+        "ft_lbs": 17695,
+        "N_mm": 23991000
+      },
+      "V_allow": {
+        "lbs": 3620,
+        "N": 16103
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2655,
+            "N": 11810
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 3405,
+            "N": 15146
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 5120,
+            "N": 22775
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 5780,
+            "N": 25711
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 16,
+        "intermediate": 20
+      },
+      "VLC_allow": {
+        "plf": 650,
+        "N_per_mm": 9.49
+      },
+      "shear_deflection_K": {
+        "lbs": 19200000,
+        "N": 85406000
+      },
+      "source_page": 6
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C2",
+      "application": "commercial",
+      "depth": {
+        "in": 11.875,
+        "mm": 301.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 571000000,
+        "N_mm2": 1638664000000
+      },
+      "M_allow": {
+        "ft_lbs": 8440,
+        "N_mm": 11443000
+      },
+      "V_allow": {
+        "lbs": 1925,
+        "N": 8563
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1400,
+            "N": 6228
+          },
+          "with_web_stiffeners": {
+            "lbs": 1715,
+            "N": 7629
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1625,
+            "N": 7228
+          },
+          "with_web_stiffeners": {
+            "lbs": 1880,
+            "N": 8363
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3355,
+            "N": 14924
+          },
+          "with_web_stiffeners": {
+            "lbs": 3665,
+            "N": 16303
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 3450,
+            "N": 15346
+          },
+          "with_web_stiffeners": {
+            "lbs": 3850,
+            "N": 17126
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 4,
+        "intermediate": 4
+      },
+      "VLC_allow": {
+        "plf": 2200,
+        "N_per_mm": 32.11
+      },
+      "shear_deflection_K": {
+        "lbs": 7600000,
+        "N": 33806000
+      },
+      "source_page": 6
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C2",
+      "application": "commercial",
+      "depth": {
+        "in": 14.0,
+        "mm": 355.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 832000000,
+        "N_mm2": 2387686000000
+      },
+      "M_allow": {
+        "ft_lbs": 10165,
+        "N_mm": 13782000
+      },
+      "V_allow": {
+        "lbs": 2125,
+        "N": 9452
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1400,
+            "N": 6228
+          },
+          "with_web_stiffeners": {
+            "lbs": 1825,
+            "N": 8118
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1625,
+            "N": 7228
+          },
+          "with_web_stiffeners": {
+            "lbs": 2060,
+            "N": 9163
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3355,
+            "N": 14924
+          },
+          "with_web_stiffeners": {
+            "lbs": 3835,
+            "N": 17059
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 3450,
+            "N": 15346
+          },
+          "with_web_stiffeners": {
+            "lbs": 4075,
+            "N": 18127
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 4,
+        "intermediate": 6
+      },
+      "VLC_allow": {
+        "plf": 2200,
+        "N_per_mm": 32.11
+      },
+      "shear_deflection_K": {
+        "lbs": 8960000,
+        "N": 39856000
+      },
+      "source_page": 6
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C2",
+      "application": "commercial",
+      "depth": {
+        "in": 16.0,
+        "mm": 406.4
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 1126000000,
+        "N_mm2": 3231411000000
+      },
+      "M_allow": {
+        "ft_lbs": 11785,
+        "N_mm": 15978000
+      },
+      "V_allow": {
+        "lbs": 2310,
+        "N": 10275
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1400,
+            "N": 6228
+          },
+          "with_web_stiffeners": {
+            "lbs": 1930,
+            "N": 8585
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1625,
+            "N": 7228
+          },
+          "with_web_stiffeners": {
+            "lbs": 2225,
+            "N": 9897
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3355,
+            "N": 14924
+          },
+          "with_web_stiffeners": {
+            "lbs": 3995,
+            "N": 17771
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 3450,
+            "N": 15346
+          },
+          "with_web_stiffeners": {
+            "lbs": 4290,
+            "N": 19083
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 6,
+        "intermediate": 8
+      },
+      "VLC_allow": {
+        "plf": 2100,
+        "N_per_mm": 30.65
+      },
+      "shear_deflection_K": {
+        "lbs": 10240000,
+        "N": 45550000
+      },
+      "source_page": 6
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C2",
+      "application": "commercial",
+      "depth": {
+        "in": 18.0,
+        "mm": 457.2
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 1467000000,
+        "N_mm2": 4210018000000
+      },
+      "M_allow": {
+        "ft_lbs": 13325,
+        "N_mm": 18066000
+      },
+      "V_allow": {
+        "lbs": 2500,
+        "N": 11121
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1400,
+            "N": 6228
+          },
+          "with_web_stiffeners": {
+            "lbs": 2035,
+            "N": 9052
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1625,
+            "N": 7228
+          },
+          "with_web_stiffeners": {
+            "lbs": 2395,
+            "N": 10653
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3355,
+            "N": 14924
+          },
+          "with_web_stiffeners": {
+            "lbs": 4160,
+            "N": 18505
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 3450,
+            "N": 15346
+          },
+          "with_web_stiffeners": {
+            "lbs": 4500,
+            "N": 20017
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 7,
+        "intermediate": 9
+      },
+      "VLC_allow": {
+        "plf": 1750,
+        "N_per_mm": 25.54
+      },
+      "shear_deflection_K": {
+        "lbs": 11520000,
+        "N": 51244000
+      },
+      "source_page": 6
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C2",
+      "application": "commercial",
+      "depth": {
+        "in": 20.0,
+        "mm": 508.0
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 1856000000,
+        "N_mm2": 5326376000000
+      },
+      "M_allow": {
+        "ft_lbs": 14750,
+        "N_mm": 19998000
+      },
+      "V_allow": {
+        "lbs": 2685,
+        "N": 11943
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2135,
+            "N": 9497
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2565,
+            "N": 11410
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 4320,
+            "N": 19216
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 4715,
+            "N": 20973
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 8,
+        "intermediate": 11
+      },
+      "VLC_allow": {
+        "plf": 1450,
+        "N_per_mm": 21.16
+      },
+      "shear_deflection_K": {
+        "lbs": 12800000,
+        "N": 56937000
+      },
+      "source_page": 6
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C2",
+      "application": "commercial",
+      "depth": {
+        "in": 22.0,
+        "mm": 558.8
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 2295000000,
+        "N_mm2": 6586225000000
+      },
+      "M_allow": {
+        "ft_lbs": 16155,
+        "N_mm": 21903000
+      },
+      "V_allow": {
+        "lbs": 2875,
+        "N": 12789
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2240,
+            "N": 9964
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2735,
+            "N": 12166
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 4480,
+            "N": 19928
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 4925,
+            "N": 21907
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 10,
+        "intermediate": 13
+      },
+      "VLC_allow": {
+        "plf": 1200,
+        "N_per_mm": 17.51
+      },
+      "shear_deflection_K": {
+        "lbs": 14080000,
+        "N": 62631000
+      },
+      "source_page": 6
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C2",
+      "application": "commercial",
+      "depth": {
+        "in": 24.0,
+        "mm": 609.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 2783000000,
+        "N_mm2": 7986694000000
+      },
+      "M_allow": {
+        "ft_lbs": 17545,
+        "N_mm": 23788000
+      },
+      "V_allow": {
+        "lbs": 3060,
+        "N": 13612
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2345,
+            "N": 10431
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2900,
+            "N": 12900
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 4640,
+            "N": 20640
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 5140,
+            "N": 22864
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 11,
+        "intermediate": 15
+      },
+      "VLC_allow": {
+        "plf": 1000,
+        "N_per_mm": 14.59
+      },
+      "shear_deflection_K": {
+        "lbs": 15360000,
+        "N": 68325000
+      },
+      "source_page": 6
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C2",
+      "application": "commercial",
+      "depth": {
+        "in": 26.0,
+        "mm": 660.4
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 3322000000,
+        "N_mm2": 9533524000000
+      },
+      "M_allow": {
+        "ft_lbs": 18920,
+        "N_mm": 25652000
+      },
+      "V_allow": {
+        "lbs": 3245,
+        "N": 14434
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2450,
+            "N": 10898
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 3070,
+            "N": 13656
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 4800,
+            "N": 21351
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 5355,
+            "N": 23820
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 13,
+        "intermediate": 17
+      },
+      "VLC_allow": {
+        "plf": 850,
+        "N_per_mm": 12.4
+      },
+      "shear_deflection_K": {
+        "lbs": 16640000,
+        "N": 74018000
+      },
+      "source_page": 6
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C2",
+      "application": "commercial",
+      "depth": {
+        "in": 28.0,
+        "mm": 711.2
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 3913000000,
+        "N_mm2": 11229585000000
+      },
+      "M_allow": {
+        "ft_lbs": 20280,
+        "N_mm": 27496000
+      },
+      "V_allow": {
+        "lbs": 3435,
+        "N": 15280
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2555,
+            "N": 11365
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 3240,
+            "N": 14412
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 4960,
+            "N": 22063
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 5565,
+            "N": 24754
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 14,
+        "intermediate": 18
+      },
+      "VLC_allow": {
+        "plf": 750,
+        "N_per_mm": 10.95
+      },
+      "shear_deflection_K": {
+        "lbs": 17920000,
+        "N": 79712000
+      },
+      "source_page": 6
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C2",
+      "application": "commercial",
+      "depth": {
+        "in": 30.0,
+        "mm": 762.0
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 4558000000,
+        "N_mm2": 13080615000000
+      },
+      "M_allow": {
+        "ft_lbs": 21630,
+        "N_mm": 29326000
+      },
+      "V_allow": {
+        "lbs": 3620,
+        "N": 16103
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2655,
+            "N": 11810
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 3405,
+            "N": 15146
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 5120,
+            "N": 22775
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 5780,
+            "N": 25711
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 16,
+        "intermediate": 20
+      },
+      "VLC_allow": {
+        "plf": 650,
+        "N_per_mm": 9.49
+      },
+      "shear_deflection_K": {
+        "lbs": 19200000,
+        "N": 85406000
+      },
+      "source_page": 6
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C3",
+      "application": "commercial",
+      "depth": {
+        "in": 11.875,
+        "mm": 301.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 713000000,
+        "N_mm2": 2046178000000
+      },
+      "M_allow": {
+        "ft_lbs": 11260,
+        "N_mm": 15267000
+      },
+      "V_allow": {
+        "lbs": 1925,
+        "N": 8563
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1400,
+            "N": 6228
+          },
+          "with_web_stiffeners": {
+            "lbs": 1715,
+            "N": 7629
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1625,
+            "N": 7228
+          },
+          "with_web_stiffeners": {
+            "lbs": 1880,
+            "N": 8363
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3355,
+            "N": 14924
+          },
+          "with_web_stiffeners": {
+            "lbs": 3665,
+            "N": 16303
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 3450,
+            "N": 15346
+          },
+          "with_web_stiffeners": {
+            "lbs": 3850,
+            "N": 17126
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 4,
+        "intermediate": 4
+      },
+      "VLC_allow": {
+        "plf": 2200,
+        "N_per_mm": 32.11
+      },
+      "shear_deflection_K": {
+        "lbs": 7600000,
+        "N": 33806000
+      },
+      "source_page": 7
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C3",
+      "application": "commercial",
+      "depth": {
+        "in": 14.0,
+        "mm": 355.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 1057000000,
+        "N_mm2": 3033394000000
+      },
+      "M_allow": {
+        "ft_lbs": 13700,
+        "N_mm": 18575000
+      },
+      "V_allow": {
+        "lbs": 2125,
+        "N": 9452
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1400,
+            "N": 6228
+          },
+          "with_web_stiffeners": {
+            "lbs": 1825,
+            "N": 8118
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1625,
+            "N": 7228
+          },
+          "with_web_stiffeners": {
+            "lbs": 2060,
+            "N": 9163
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3355,
+            "N": 14924
+          },
+          "with_web_stiffeners": {
+            "lbs": 3835,
+            "N": 17059
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 3450,
+            "N": 15346
+          },
+          "with_web_stiffeners": {
+            "lbs": 4075,
+            "N": 18127
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 4,
+        "intermediate": 6
+      },
+      "VLC_allow": {
+        "plf": 2200,
+        "N_per_mm": 32.11
+      },
+      "shear_deflection_K": {
+        "lbs": 8960000,
+        "N": 39856000
+      },
+      "source_page": 7
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C3",
+      "application": "commercial",
+      "depth": {
+        "in": 16.0,
+        "mm": 406.4
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 1444000000,
+        "N_mm2": 4144012000000
+      },
+      "M_allow": {
+        "ft_lbs": 16000,
+        "N_mm": 21693000
+      },
+      "V_allow": {
+        "lbs": 2310,
+        "N": 10275
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1400,
+            "N": 6228
+          },
+          "with_web_stiffeners": {
+            "lbs": 1930,
+            "N": 8585
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1625,
+            "N": 7228
+          },
+          "with_web_stiffeners": {
+            "lbs": 2225,
+            "N": 9897
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3355,
+            "N": 14924
+          },
+          "with_web_stiffeners": {
+            "lbs": 3995,
+            "N": 17771
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 3450,
+            "N": 15346
+          },
+          "with_web_stiffeners": {
+            "lbs": 4290,
+            "N": 19083
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 6,
+        "intermediate": 8
+      },
+      "VLC_allow": {
+        "plf": 2200,
+        "N_per_mm": 32.11
+      },
+      "shear_deflection_K": {
+        "lbs": 10240000,
+        "N": 45550000
+      },
+      "source_page": 7
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C3",
+      "application": "commercial",
+      "depth": {
+        "in": 18.0,
+        "mm": 457.2
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 1896000000,
+        "N_mm2": 5441169000000
+      },
+      "M_allow": {
+        "ft_lbs": 18180,
+        "N_mm": 24649000
+      },
+      "V_allow": {
+        "lbs": 2500,
+        "N": 11121
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1400,
+            "N": 6228
+          },
+          "with_web_stiffeners": {
+            "lbs": 2035,
+            "N": 9052
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1625,
+            "N": 7228
+          },
+          "with_web_stiffeners": {
+            "lbs": 2395,
+            "N": 10653
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3355,
+            "N": 14924
+          },
+          "with_web_stiffeners": {
+            "lbs": 4160,
+            "N": 18505
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 3450,
+            "N": 15346
+          },
+          "with_web_stiffeners": {
+            "lbs": 4500,
+            "N": 20017
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 7,
+        "intermediate": 9
+      },
+      "VLC_allow": {
+        "plf": 2000,
+        "N_per_mm": 29.19
+      },
+      "shear_deflection_K": {
+        "lbs": 11520000,
+        "N": 51244000
+      },
+      "source_page": 7
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C3",
+      "application": "commercial",
+      "depth": {
+        "in": 20.0,
+        "mm": 508.0
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 2412000000,
+        "N_mm2": 6921993000000
+      },
+      "M_allow": {
+        "ft_lbs": 20210,
+        "N_mm": 27401000
+      },
+      "V_allow": {
+        "lbs": 2685,
+        "N": 11943
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2135,
+            "N": 9497
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2565,
+            "N": 11410
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 4320,
+            "N": 19216
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 4715,
+            "N": 20973
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 8,
+        "intermediate": 11
+      },
+      "VLC_allow": {
+        "plf": 1650,
+        "N_per_mm": 24.08
+      },
+      "shear_deflection_K": {
+        "lbs": 12800000,
+        "N": 56937000
+      },
+      "source_page": 7
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C3",
+      "application": "commercial",
+      "depth": {
+        "in": 22.0,
+        "mm": 558.8
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 2993000000,
+        "N_mm2": 8589355000000
+      },
+      "M_allow": {
+        "ft_lbs": 22210,
+        "N_mm": 30113000
+      },
+      "V_allow": {
+        "lbs": 2875,
+        "N": 12789
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2240,
+            "N": 9964
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2735,
+            "N": 12166
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 4480,
+            "N": 19928
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 4925,
+            "N": 21907
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 10,
+        "intermediate": 13
+      },
+      "VLC_allow": {
+        "plf": 1350,
+        "N_per_mm": 19.7
+      },
+      "shear_deflection_K": {
+        "lbs": 14080000,
+        "N": 62631000
+      },
+      "source_page": 7
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C3",
+      "application": "commercial",
+      "depth": {
+        "in": 24.0,
+        "mm": 609.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 3641000000,
+        "N_mm2": 10448995000000
+      },
+      "M_allow": {
+        "ft_lbs": 24185,
+        "N_mm": 32790000
+      },
+      "V_allow": {
+        "lbs": 3060,
+        "N": 13612
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2345,
+            "N": 10431
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2900,
+            "N": 12900
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 4640,
+            "N": 20640
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 5140,
+            "N": 22864
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 11,
+        "intermediate": 15
+      },
+      "VLC_allow": {
+        "plf": 1150,
+        "N_per_mm": 16.78
+      },
+      "shear_deflection_K": {
+        "lbs": 15360000,
+        "N": 68325000
+      },
+      "source_page": 7
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C3",
+      "application": "commercial",
+      "depth": {
+        "in": 26.0,
+        "mm": 660.4
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 4357000000,
+        "N_mm2": 12503782000000
+      },
+      "M_allow": {
+        "ft_lbs": 26135,
+        "N_mm": 35434000
+      },
+      "V_allow": {
+        "lbs": 3245,
+        "N": 14434
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2450,
+            "N": 10898
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 3070,
+            "N": 13656
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 4800,
+            "N": 21351
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 5355,
+            "N": 23820
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 13,
+        "intermediate": 17
+      },
+      "VLC_allow": {
+        "plf": 950,
+        "N_per_mm": 13.86
+      },
+      "shear_deflection_K": {
+        "lbs": 16640000,
+        "N": 74018000
+      },
+      "source_page": 7
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C3",
+      "application": "commercial",
+      "depth": {
+        "in": 28.0,
+        "mm": 711.2
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 5141000000,
+        "N_mm2": 14753717000000
+      },
+      "M_allow": {
+        "ft_lbs": 28070,
+        "N_mm": 38058000
+      },
+      "V_allow": {
+        "lbs": 3435,
+        "N": 15280
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2555,
+            "N": 11365
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 3240,
+            "N": 14412
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 4960,
+            "N": 22063
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 5565,
+            "N": 24754
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 14,
+        "intermediate": 18
+      },
+      "VLC_allow": {
+        "plf": 800,
+        "N_per_mm": 11.68
+      },
+      "shear_deflection_K": {
+        "lbs": 17920000,
+        "N": 79712000
+      },
+      "source_page": 7
+    },
+    {
+      "manufacturer": "APA (generic PRI)",
+      "product": "APA PRI-405",
+      "series": "C3",
+      "application": "commercial",
+      "depth": {
+        "in": 30.0,
+        "mm": 762.0
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9,
+        "note": "From footnote k: b_brg = b_f - 0.15 in. = 3.35 in."
+      },
+      "EI": {
+        "lb_in2": 5994000000,
+        "N_mm2": 17201669000000
+      },
+      "M_allow": {
+        "ft_lbs": 29985,
+        "N_mm": 40654000
+      },
+      "V_allow": {
+        "lbs": 3620,
+        "N": 16103
+      },
+      "reactions_allow": {
+        "end_1.75in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 2655,
+            "N": 11810
+          }
+        },
+        "end_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 3405,
+            "N": 15146
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 5120,
+            "N": 22775
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 5780,
+            "N": 25711
+          }
+        }
+      },
+      "bearing_stiffener_nails": {
+        "end": 16,
+        "intermediate": 20
+      },
+      "VLC_allow": {
+        "plf": 700,
+        "N_per_mm": 10.22
+      },
+      "shear_deflection_K": {
+        "lbs": 19200000,
+        "N": 85406000
+      },
+      "source_page": 7
+    }
+  ]
+}

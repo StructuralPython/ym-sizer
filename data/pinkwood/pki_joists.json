@@ -1,0 +1,2301 @@
+{
+  "source": {
+    "document": "PKjoist Specifier Guide (Canada)",
+    "doc_id": "24-06 SpecifierGuide CDN rev2",
+    "edition": "2024-06 rev2",
+    "file": "raw_materials/Pink Wood/24-06_SpecifierGuide_CDN+rev2 (PK Joists).pdf",
+    "page": 2,
+    "table": "Physical Design Properties for PKI Joists",
+    "evaluation": "CCMC 14001-R"
+  },
+  "basis": "CSA O86 limit states design; factored resistances, standard term load duration",
+  "notes": [
+    "Minimum end reaction is based on 1-1/2 in. bearing for 9-1/2 in. to 16 in. joists and 2-1/2 in. bearing for 18 in. to 24 in. joists.",
+    "Maximum end reaction is based on 4 in. bearing for all joists.",
+    "The guide gives K without an equation; the standard form is delta = 5 w l^4 / (384 EI) + w l^2 / K for a simple-span uniform load (w lb/in., l in.).",
+    "PKI 15 appears in the series list on p.2 but has no row in the design properties table.",
+    "Flange widths come from the series list (2x3 or 2x4 flanges), not from the design properties table."
+  ],
+  "joists": [
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 10",
+      "depth": {
+        "in": 9.5,
+        "mm": 241.3
+      },
+      "flange_width": {
+        "in": 2.5,
+        "mm": 63.5
+      },
+      "weight": {
+        "plf": 2.4,
+        "kg_per_m": 3.57
+      },
+      "EI": {
+        "lb_in2": 168000000,
+        "N_mm2": 482129000000
+      },
+      "M_r": {
+        "ft_lbs": 3760,
+        "N_mm": 5098000
+      },
+      "V_r": {
+        "lbs": 1990,
+        "N": 8852
+      },
+      "reactions": {
+        "end_1.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1420,
+            "N": 6316
+          },
+          "with_web_stiffeners": {
+            "lbs": 1800,
+            "N": 8007
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 1750,
+            "N": 7784
+          },
+          "with_web_stiffeners": {
+            "lbs": 1990,
+            "N": 8852
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3465,
+            "N": 15413
+          },
+          "with_web_stiffeners": {
+            "lbs": 3600,
+            "N": 16014
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3865,
+            "N": 17192
+          },
+          "with_web_stiffeners": {
+            "lbs": 3975,
+            "N": 17682
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 4940000,
+        "N": 21974000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 10",
+      "depth": {
+        "in": 11.875,
+        "mm": 301.6
+      },
+      "flange_width": {
+        "in": 2.5,
+        "mm": 63.5
+      },
+      "weight": {
+        "plf": 2.7,
+        "kg_per_m": 4.02
+      },
+      "EI": {
+        "lb_in2": 286000000,
+        "N_mm2": 820767000000
+      },
+      "M_r": {
+        "ft_lbs": 4450,
+        "N_mm": 6033000
+      },
+      "V_r": {
+        "lbs": 2345,
+        "N": 10431
+      },
+      "reactions": {
+        "end_1.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1420,
+            "N": 6316
+          },
+          "with_web_stiffeners": {
+            "lbs": 2010,
+            "N": 8941
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 1830,
+            "N": 8140
+          },
+          "with_web_stiffeners": {
+            "lbs": 2345,
+            "N": 10431
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3465,
+            "N": 15413
+          },
+          "with_web_stiffeners": {
+            "lbs": 3920,
+            "N": 17437
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3985,
+            "N": 17726
+          },
+          "with_web_stiffeners": {
+            "lbs": 4435,
+            "N": 19728
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 6180000,
+        "N": 27490000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 10",
+      "depth": {
+        "in": 14.0,
+        "mm": 355.6
+      },
+      "flange_width": {
+        "in": 2.5,
+        "mm": 63.5
+      },
+      "weight": {
+        "plf": 3.0,
+        "kg_per_m": 4.46
+      },
+      "EI": {
+        "lb_in2": 420000000,
+        "N_mm2": 1205322000000
+      },
+      "M_r": {
+        "ft_lbs": 6185,
+        "N_mm": 8386000
+      },
+      "V_r": {
+        "lbs": 2650,
+        "N": 11788
+      },
+      "reactions": {
+        "end_1.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1420,
+            "N": 6316
+          },
+          "with_web_stiffeners": {
+            "lbs": 2200,
+            "N": 9786
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 1895,
+            "N": 8429
+          },
+          "with_web_stiffeners": {
+            "lbs": 2650,
+            "N": 11788
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3465,
+            "N": 15413
+          },
+          "with_web_stiffeners": {
+            "lbs": 4205,
+            "N": 18705
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4080,
+            "N": 18149
+          },
+          "with_web_stiffeners": {
+            "lbs": 4672,
+            "N": 20782
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 7280000,
+        "N": 32383000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 20",
+      "depth": {
+        "in": 9.5,
+        "mm": 241.3
+      },
+      "flange_width": {
+        "in": 2.5,
+        "mm": 63.5
+      },
+      "weight": {
+        "plf": 2.4,
+        "kg_per_m": 3.57
+      },
+      "EI": {
+        "lb_in2": 193000000,
+        "N_mm2": 553874000000
+      },
+      "M_r": {
+        "ft_lbs": 4675,
+        "N_mm": 6338000
+      },
+      "V_r": {
+        "lbs": 1990,
+        "N": 8852
+      },
+      "reactions": {
+        "end_1.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1530,
+            "N": 6806
+          },
+          "with_web_stiffeners": {
+            "lbs": 1800,
+            "N": 8007
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 1750,
+            "N": 7784
+          },
+          "with_web_stiffeners": {
+            "lbs": 1990,
+            "N": 8852
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3465,
+            "N": 15413
+          },
+          "with_web_stiffeners": {
+            "lbs": 3750,
+            "N": 16681
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3865,
+            "N": 17192
+          },
+          "with_web_stiffeners": {
+            "lbs": 4160,
+            "N": 18505
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 4940000,
+        "N": 21974000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 20",
+      "depth": {
+        "in": 11.875,
+        "mm": 301.6
+      },
+      "flange_width": {
+        "in": 2.5,
+        "mm": 63.5
+      },
+      "weight": {
+        "plf": 2.7,
+        "kg_per_m": 4.02
+      },
+      "EI": {
+        "lb_in2": 327000000,
+        "N_mm2": 938429000000
+      },
+      "M_r": {
+        "ft_lbs": 6250,
+        "N_mm": 8474000
+      },
+      "V_r": {
+        "lbs": 2345,
+        "N": 10431
+      },
+      "reactions": {
+        "end_1.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1530,
+            "N": 6806
+          },
+          "with_web_stiffeners": {
+            "lbs": 2010,
+            "N": 8941
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 1830,
+            "N": 8140
+          },
+          "with_web_stiffeners": {
+            "lbs": 2345,
+            "N": 10431
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3680,
+            "N": 16369
+          },
+          "with_web_stiffeners": {
+            "lbs": 3985,
+            "N": 17726
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4095,
+            "N": 18215
+          },
+          "with_web_stiffeners": {
+            "lbs": 4465,
+            "N": 19861
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 6180000,
+        "N": 27490000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 20",
+      "depth": {
+        "in": 14.0,
+        "mm": 355.6
+      },
+      "flange_width": {
+        "in": 2.5,
+        "mm": 63.5
+      },
+      "weight": {
+        "plf": 3.0,
+        "kg_per_m": 4.46
+      },
+      "EI": {
+        "lb_in2": 479000000,
+        "N_mm2": 1374641000000
+      },
+      "M_r": {
+        "ft_lbs": 7325,
+        "N_mm": 9931000
+      },
+      "V_r": {
+        "lbs": 2650,
+        "N": 11788
+      },
+      "reactions": {
+        "end_1.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1530,
+            "N": 6806
+          },
+          "with_web_stiffeners": {
+            "lbs": 2200,
+            "N": 9786
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 1895,
+            "N": 8429
+          },
+          "with_web_stiffeners": {
+            "lbs": 2650,
+            "N": 11788
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3875,
+            "N": 17237
+          },
+          "with_web_stiffeners": {
+            "lbs": 4205,
+            "N": 18705
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4300,
+            "N": 19127
+          },
+          "with_web_stiffeners": {
+            "lbs": 4745,
+            "N": 21107
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 7280000,
+        "N": 32383000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 20",
+      "depth": {
+        "in": 16.0,
+        "mm": 406.4
+      },
+      "flange_width": {
+        "in": 2.5,
+        "mm": 63.5
+      },
+      "weight": {
+        "plf": 3.2,
+        "kg_per_m": 4.76
+      },
+      "EI": {
+        "lb_in2": 652000000,
+        "N_mm2": 1871119000000
+      },
+      "M_r": {
+        "ft_lbs": 8410,
+        "N_mm": 11402000
+      },
+      "V_r": {
+        "lbs": 2950,
+        "N": 13122
+      },
+      "reactions": {
+        "end_1.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1530,
+            "N": 6806
+          },
+          "with_web_stiffeners": {
+            "lbs": 2385,
+            "N": 10609
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 1955,
+            "N": 8696
+          },
+          "with_web_stiffeners": {
+            "lbs": 2950,
+            "N": 13122
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4055,
+            "N": 18038
+          },
+          "with_web_stiffeners": {
+            "lbs": 4410,
+            "N": 19617
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4500,
+            "N": 20017
+          },
+          "with_web_stiffeners": {
+            "lbs": 5010,
+            "N": 22286
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 8320000,
+        "N": 37009000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 23",
+      "depth": {
+        "in": 9.5,
+        "mm": 241.3
+      },
+      "flange_width": {
+        "in": 2.5,
+        "mm": 63.5
+      },
+      "weight": {
+        "plf": 2.8,
+        "kg_per_m": 4.17
+      },
+      "EI": {
+        "lb_in2": 226000000,
+        "N_mm2": 648578000000
+      },
+      "M_r": {
+        "ft_lbs": 5350,
+        "N_mm": 7254000
+      },
+      "V_r": {
+        "lbs": 1990,
+        "N": 8852
+      },
+      "reactions": {
+        "end_1.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1530,
+            "N": 6806
+          },
+          "with_web_stiffeners": {
+            "lbs": 1800,
+            "N": 8007
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 1750,
+            "N": 7784
+          },
+          "with_web_stiffeners": {
+            "lbs": 1990,
+            "N": 8852
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3465,
+            "N": 15413
+          },
+          "with_web_stiffeners": {
+            "lbs": 3750,
+            "N": 16681
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3865,
+            "N": 17192
+          },
+          "with_web_stiffeners": {
+            "lbs": 4160,
+            "N": 18505
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 4940000,
+        "N": 21974000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 23",
+      "depth": {
+        "in": 11.875,
+        "mm": 301.6
+      },
+      "flange_width": {
+        "in": 2.5,
+        "mm": 63.5
+      },
+      "weight": {
+        "plf": 3.1,
+        "kg_per_m": 4.61
+      },
+      "EI": {
+        "lb_in2": 380000000,
+        "N_mm2": 1090530000000
+      },
+      "M_r": {
+        "ft_lbs": 6940,
+        "N_mm": 9409000
+      },
+      "V_r": {
+        "lbs": 2345,
+        "N": 10431
+      },
+      "reactions": {
+        "end_1.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1530,
+            "N": 6806
+          },
+          "with_web_stiffeners": {
+            "lbs": 2010,
+            "N": 8941
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 1830,
+            "N": 8140
+          },
+          "with_web_stiffeners": {
+            "lbs": 2345,
+            "N": 10431
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3680,
+            "N": 16369
+          },
+          "with_web_stiffeners": {
+            "lbs": 3985,
+            "N": 17726
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4095,
+            "N": 18215
+          },
+          "with_web_stiffeners": {
+            "lbs": 4465,
+            "N": 19861
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 6180000,
+        "N": 27490000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 23",
+      "depth": {
+        "in": 14.0,
+        "mm": 355.6
+      },
+      "flange_width": {
+        "in": 2.5,
+        "mm": 63.5
+      },
+      "weight": {
+        "plf": 3.4,
+        "kg_per_m": 5.06
+      },
+      "EI": {
+        "lb_in2": 555000000,
+        "N_mm2": 1592747000000
+      },
+      "M_r": {
+        "ft_lbs": 8355,
+        "N_mm": 11328000
+      },
+      "V_r": {
+        "lbs": 2650,
+        "N": 11788
+      },
+      "reactions": {
+        "end_1.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1530,
+            "N": 6806
+          },
+          "with_web_stiffeners": {
+            "lbs": 2200,
+            "N": 9786
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 1895,
+            "N": 8429
+          },
+          "with_web_stiffeners": {
+            "lbs": 2650,
+            "N": 11788
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3875,
+            "N": 17237
+          },
+          "with_web_stiffeners": {
+            "lbs": 4205,
+            "N": 18705
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4300,
+            "N": 19127
+          },
+          "with_web_stiffeners": {
+            "lbs": 4745,
+            "N": 21107
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 7280000,
+        "N": 32383000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 23",
+      "depth": {
+        "in": 16.0,
+        "mm": 406.4
+      },
+      "flange_width": {
+        "in": 2.5,
+        "mm": 63.5
+      },
+      "weight": {
+        "plf": 3.6,
+        "kg_per_m": 5.36
+      },
+      "EI": {
+        "lb_in2": 752000000,
+        "N_mm2": 2158101000000
+      },
+      "M_r": {
+        "ft_lbs": 9685,
+        "N_mm": 13131000
+      },
+      "V_r": {
+        "lbs": 2950,
+        "N": 13122
+      },
+      "reactions": {
+        "end_1.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1530,
+            "N": 6806
+          },
+          "with_web_stiffeners": {
+            "lbs": 2385,
+            "N": 10609
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 1955,
+            "N": 8696
+          },
+          "with_web_stiffeners": {
+            "lbs": 2950,
+            "N": 13122
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4055,
+            "N": 18038
+          },
+          "with_web_stiffeners": {
+            "lbs": 4410,
+            "N": 19617
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4500,
+            "N": 20017
+          },
+          "with_web_stiffeners": {
+            "lbs": 5010,
+            "N": 22286
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 8320000,
+        "N": 37009000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 35 Plus",
+      "depth": {
+        "in": 9.5,
+        "mm": 241.3
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 3.1,
+        "kg_per_m": 4.61
+      },
+      "EI": {
+        "lb_in2": 234000000,
+        "N_mm2": 671537000000
+      },
+      "M_r": {
+        "ft_lbs": 5580,
+        "N_mm": 7565000
+      },
+      "V_r": {
+        "lbs": 1990,
+        "N": 8852
+      },
+      "reactions": {
+        "end_1.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1420,
+            "N": 6316
+          },
+          "with_web_stiffeners": {
+            "lbs": 1800,
+            "N": 8007
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 1750,
+            "N": 7784
+          },
+          "with_web_stiffeners": {
+            "lbs": 1990,
+            "N": 8852
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3465,
+            "N": 15413
+          },
+          "with_web_stiffeners": {
+            "lbs": 3600,
+            "N": 16014
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3865,
+            "N": 17192
+          },
+          "with_web_stiffeners": {
+            "lbs": 3975,
+            "N": 17682
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 4940000,
+        "N": 21974000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 35 Plus",
+      "depth": {
+        "in": 11.875,
+        "mm": 301.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 3.3,
+        "kg_per_m": 4.91
+      },
+      "EI": {
+        "lb_in2": 396000000,
+        "N_mm2": 1136447000000
+      },
+      "M_r": {
+        "ft_lbs": 7225,
+        "N_mm": 9796000
+      },
+      "V_r": {
+        "lbs": 2345,
+        "N": 10431
+      },
+      "reactions": {
+        "end_1.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1420,
+            "N": 6316
+          },
+          "with_web_stiffeners": {
+            "lbs": 2010,
+            "N": 8941
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 1830,
+            "N": 8140
+          },
+          "with_web_stiffeners": {
+            "lbs": 2345,
+            "N": 10431
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3465,
+            "N": 15413
+          },
+          "with_web_stiffeners": {
+            "lbs": 3920,
+            "N": 17437
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3985,
+            "N": 17726
+          },
+          "with_web_stiffeners": {
+            "lbs": 4435,
+            "N": 19728
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 6180000,
+        "N": 27490000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 35 Plus",
+      "depth": {
+        "in": 14.0,
+        "mm": 355.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 3.6,
+        "kg_per_m": 5.36
+      },
+      "EI": {
+        "lb_in2": 580000000,
+        "N_mm2": 1664493000000
+      },
+      "M_r": {
+        "ft_lbs": 8665,
+        "N_mm": 11748000
+      },
+      "V_r": {
+        "lbs": 2650,
+        "N": 11788
+      },
+      "reactions": {
+        "end_1.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1420,
+            "N": 6316
+          },
+          "with_web_stiffeners": {
+            "lbs": 2200,
+            "N": 9786
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 1895,
+            "N": 8429
+          },
+          "with_web_stiffeners": {
+            "lbs": 2650,
+            "N": 11788
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3465,
+            "N": 15413
+          },
+          "with_web_stiffeners": {
+            "lbs": 4205,
+            "N": 18705
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4080,
+            "N": 18149
+          },
+          "with_web_stiffeners": {
+            "lbs": 4672,
+            "N": 20782
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 7280000,
+        "N": 32383000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 35 Plus",
+      "depth": {
+        "in": 16.0,
+        "mm": 406.4
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 3.8,
+        "kg_per_m": 5.66
+      },
+      "EI": {
+        "lb_in2": 787000000,
+        "N_mm2": 2258544000000
+      },
+      "M_r": {
+        "ft_lbs": 9850,
+        "N_mm": 13355000
+      },
+      "V_r": {
+        "lbs": 2950,
+        "N": 13122
+      },
+      "reactions": {
+        "end_1.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1420,
+            "N": 6316
+          },
+          "with_web_stiffeners": {
+            "lbs": 2385,
+            "N": 10609
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 1930,
+            "N": 8585
+          },
+          "with_web_stiffeners": {
+            "lbs": 2945,
+            "N": 13100
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3465,
+            "N": 15413
+          },
+          "with_web_stiffeners": {
+            "lbs": 4545,
+            "N": 20217
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4175,
+            "N": 18571
+          },
+          "with_web_stiffeners": {
+            "lbs": 4900,
+            "N": 21796
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 8320000,
+        "N": 37009000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 40",
+      "depth": {
+        "in": 9.5,
+        "mm": 241.3
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 3.3,
+        "kg_per_m": 4.91
+      },
+      "EI": {
+        "lb_in2": 328000000,
+        "N_mm2": 941299000000
+      },
+      "M_r": {
+        "ft_lbs": 8960,
+        "N_mm": 12148000
+      },
+      "V_r": {
+        "lbs": 2115,
+        "N": 9408
+      },
+      "reactions": {
+        "end_1.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1870,
+            "N": 8318
+          },
+          "with_web_stiffeners": {
+            "lbs": 2115,
+            "N": 9408
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2060,
+            "N": 9163
+          },
+          "with_web_stiffeners": {
+            "lbs": 2115,
+            "N": 9408
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4575,
+            "N": 20351
+          },
+          "with_web_stiffeners": {
+            "lbs": 4885,
+            "N": 21730
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4640,
+            "N": 20640
+          },
+          "with_web_stiffeners": {
+            "lbs": 5045,
+            "N": 22441
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 4940000,
+        "N": 21974000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 40",
+      "depth": {
+        "in": 11.875,
+        "mm": 301.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 3.6,
+        "kg_per_m": 5.36
+      },
+      "EI": {
+        "lb_in2": 553000000,
+        "N_mm2": 1587008000000
+      },
+      "M_r": {
+        "ft_lbs": 11590,
+        "N_mm": 15714000
+      },
+      "V_r": {
+        "lbs": 2565,
+        "N": 11410
+      },
+      "reactions": {
+        "end_1.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1965,
+            "N": 8741
+          },
+          "with_web_stiffeners": {
+            "lbs": 2385,
+            "N": 10609
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2520,
+            "N": 11210
+          },
+          "with_web_stiffeners": {
+            "lbs": 2565,
+            "N": 11410
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4775,
+            "N": 21240
+          },
+          "with_web_stiffeners": {
+            "lbs": 5270,
+            "N": 23442
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4925,
+            "N": 21907
+          },
+          "with_web_stiffeners": {
+            "lbs": 5550,
+            "N": 24688
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 6180000,
+        "N": 27490000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 40",
+      "depth": {
+        "in": 14.0,
+        "mm": 355.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 3.8,
+        "kg_per_m": 5.66
+      },
+      "EI": {
+        "lb_in2": 807000000,
+        "N_mm2": 2315940000000
+      },
+      "M_r": {
+        "ft_lbs": 13960,
+        "N_mm": 18927000
+      },
+      "V_r": {
+        "lbs": 2960,
+        "N": 13167
+      },
+      "reactions": {
+        "end_1.5in": {
+          "no_web_stiffeners": {
+            "lbs": 2020,
+            "N": 8985
+          },
+          "with_web_stiffeners": {
+            "lbs": 2620,
+            "N": 11654
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2520,
+            "N": 11210
+          },
+          "with_web_stiffeners": {
+            "lbs": 2960,
+            "N": 13167
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4865,
+            "N": 21641
+          },
+          "with_web_stiffeners": {
+            "lbs": 5625,
+            "N": 25021
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5175,
+            "N": 23020
+          },
+          "with_web_stiffeners": {
+            "lbs": 6005,
+            "N": 26712
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 7280000,
+        "N": 32383000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 40",
+      "depth": {
+        "in": 16.0,
+        "mm": 406.4
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 4.0,
+        "kg_per_m": 5.95
+      },
+      "EI": {
+        "lb_in2": 1092000000,
+        "N_mm2": 3133838000000
+      },
+      "M_r": {
+        "ft_lbs": 16180,
+        "N_mm": 21937000
+      },
+      "V_r": {
+        "lbs": 3340,
+        "N": 14857
+      },
+      "reactions": {
+        "end_1.5in": {
+          "no_web_stiffeners": {
+            "lbs": 2040,
+            "N": 9074
+          },
+          "with_web_stiffeners": {
+            "lbs": 2840,
+            "N": 12633
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2520,
+            "N": 11210
+          },
+          "with_web_stiffeners": {
+            "lbs": 3340,
+            "N": 14857
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4960,
+            "N": 22063
+          },
+          "with_web_stiffeners": {
+            "lbs": 5960,
+            "N": 26511
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5420,
+            "N": 24109
+          },
+          "with_web_stiffeners": {
+            "lbs": 6440,
+            "N": 28647
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 8320000,
+        "N": 37009000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 40",
+      "depth": {
+        "in": 18.0,
+        "mm": 457.2
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 4.6,
+        "kg_per_m": 6.85
+      },
+      "EI": {
+        "lb_in2": 1421000000,
+        "N_mm2": 4078007000000
+      },
+      "M_r": {
+        "ft_lbs": 18300,
+        "N_mm": 24811000
+      },
+      "V_r": {
+        "lbs": 4000,
+        "N": 17793
+      },
+      "reactions": {
+        "end_2.5in": {
+          "no_web_stiffeners": {
+            "lbs": 2065,
+            "N": 9186
+          },
+          "with_web_stiffeners": {
+            "lbs": 3250,
+            "N": 14457
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2650,
+            "N": 11788
+          },
+          "with_web_stiffeners": {
+            "lbs": 4025,
+            "N": 17904
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4495,
+            "N": 19995
+          },
+          "with_web_stiffeners": {
+            "lbs": 6765,
+            "N": 30092
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5420,
+            "N": 24109
+          },
+          "with_web_stiffeners": {
+            "lbs": 7845,
+            "N": 34896
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 9360000,
+        "N": 41635000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 40",
+      "depth": {
+        "in": 20.0,
+        "mm": 508.0
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 4.9,
+        "kg_per_m": 7.29
+      },
+      "EI": {
+        "lb_in2": 1799000000,
+        "N_mm2": 5162797000000
+      },
+      "M_r": {
+        "ft_lbs": 20250,
+        "N_mm": 27455000
+      },
+      "V_r": {
+        "lbs": 4230,
+        "N": 18816
+      },
+      "reactions": {
+        "end_2.5in": {
+          "no_web_stiffeners": {
+            "lbs": 2065,
+            "N": 9186
+          },
+          "with_web_stiffeners": {
+            "lbs": 3445,
+            "N": 15324
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2650,
+            "N": 11788
+          },
+          "with_web_stiffeners": {
+            "lbs": 4165,
+            "N": 18527
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4495,
+            "N": 19995
+          },
+          "with_web_stiffeners": {
+            "lbs": 6960,
+            "N": 30960
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5420,
+            "N": 24109
+          },
+          "with_web_stiffeners": {
+            "lbs": 7845,
+            "N": 34896
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 10400000,
+        "N": 46262000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 40",
+      "depth": {
+        "in": 22.0,
+        "mm": 558.8
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 5.2,
+        "kg_per_m": 7.74
+      },
+      "EI": {
+        "lb_in2": 2224000000,
+        "N_mm2": 6382468000000
+      },
+      "M_r": {
+        "ft_lbs": 22175,
+        "N_mm": 30065000
+      },
+      "V_r": {
+        "lbs": 4445,
+        "N": 19772
+      },
+      "reactions": {
+        "end_2.5in": {
+          "no_web_stiffeners": {
+            "lbs": 2065,
+            "N": 9186
+          },
+          "with_web_stiffeners": {
+            "lbs": 3645,
+            "N": 16214
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2650,
+            "N": 11788
+          },
+          "with_web_stiffeners": {
+            "lbs": 4315,
+            "N": 19194
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4495,
+            "N": 19995
+          },
+          "with_web_stiffeners": {
+            "lbs": 7150,
+            "N": 31805
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5420,
+            "N": 24109
+          },
+          "with_web_stiffeners": {
+            "lbs": 7845,
+            "N": 34896
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 11440000,
+        "N": 50888000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 40",
+      "depth": {
+        "in": 24.0,
+        "mm": 609.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 5.4,
+        "kg_per_m": 8.04
+      },
+      "EI": {
+        "lb_in2": 2698000000,
+        "N_mm2": 7742760000000
+      },
+      "M_r": {
+        "ft_lbs": 24080,
+        "N_mm": 32648000
+      },
+      "V_r": {
+        "lbs": 4650,
+        "N": 20684
+      },
+      "reactions": {
+        "end_2.5in": {
+          "no_web_stiffeners": {
+            "lbs": 2065,
+            "N": 9186
+          },
+          "with_web_stiffeners": {
+            "lbs": 3850,
+            "N": 17126
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2650,
+            "N": 11788
+          },
+          "with_web_stiffeners": {
+            "lbs": 4465,
+            "N": 19861
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4495,
+            "N": 19995
+          },
+          "with_web_stiffeners": {
+            "lbs": 7325,
+            "N": 32583
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5420,
+            "N": 24109
+          },
+          "with_web_stiffeners": {
+            "lbs": 7845,
+            "N": 34896
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 12480000,
+        "N": 55514000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 50",
+      "depth": {
+        "in": 11.875,
+        "mm": 301.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 4.0,
+        "kg_per_m": 5.95
+      },
+      "EI": {
+        "lb_in2": 608000000,
+        "N_mm2": 1744847000000
+      },
+      "M_r": {
+        "ft_lbs": 13230,
+        "N_mm": 17937000
+      },
+      "V_r": {
+        "lbs": 3370,
+        "N": 14991
+      },
+      "reactions": {
+        "end_1.5in": {
+          "no_web_stiffeners": {
+            "lbs": 1965,
+            "N": 8741
+          },
+          "with_web_stiffeners": {
+            "lbs": 2385,
+            "N": 10609
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2520,
+            "N": 11210
+          },
+          "with_web_stiffeners": {
+            "lbs": 2565,
+            "N": 11410
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4775,
+            "N": 21240
+          },
+          "with_web_stiffeners": {
+            "lbs": 5270,
+            "N": 23442
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4925,
+            "N": 21907
+          },
+          "with_web_stiffeners": {
+            "lbs": 5550,
+            "N": 24688
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 6180000,
+        "N": 27490000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 50",
+      "depth": {
+        "in": 14.0,
+        "mm": 355.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 4.3,
+        "kg_per_m": 6.4
+      },
+      "EI": {
+        "lb_in2": 879000000,
+        "N_mm2": 2522567000000
+      },
+      "M_r": {
+        "ft_lbs": 15300,
+        "N_mm": 20744000
+      },
+      "V_r": {
+        "lbs": 3600,
+        "N": 16014
+      },
+      "reactions": {
+        "end_1.5in": {
+          "no_web_stiffeners": {
+            "lbs": 2020,
+            "N": 8985
+          },
+          "with_web_stiffeners": {
+            "lbs": 2620,
+            "N": 11654
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2520,
+            "N": 11210
+          },
+          "with_web_stiffeners": {
+            "lbs": 2960,
+            "N": 13167
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4865,
+            "N": 21641
+          },
+          "with_web_stiffeners": {
+            "lbs": 5625,
+            "N": 25021
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5175,
+            "N": 23020
+          },
+          "with_web_stiffeners": {
+            "lbs": 6005,
+            "N": 26712
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 7280000,
+        "N": 32383000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 50",
+      "depth": {
+        "in": 16.0,
+        "mm": 406.4
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 4.5,
+        "kg_per_m": 6.7
+      },
+      "EI": {
+        "lb_in2": 1182000000,
+        "N_mm2": 3392121000000
+      },
+      "M_r": {
+        "ft_lbs": 17720,
+        "N_mm": 24025000
+      },
+      "V_r": {
+        "lbs": 3810,
+        "N": 16948
+      },
+      "reactions": {
+        "end_1.5in": {
+          "no_web_stiffeners": {
+            "lbs": 2040,
+            "N": 9074
+          },
+          "with_web_stiffeners": {
+            "lbs": 2840,
+            "N": 12633
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2520,
+            "N": 11210
+          },
+          "with_web_stiffeners": {
+            "lbs": 3340,
+            "N": 14857
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4960,
+            "N": 22063
+          },
+          "with_web_stiffeners": {
+            "lbs": 5960,
+            "N": 26511
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5420,
+            "N": 24109
+          },
+          "with_web_stiffeners": {
+            "lbs": 6440,
+            "N": 28647
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 8320000,
+        "N": 37009000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 50",
+      "depth": {
+        "in": 18.0,
+        "mm": 457.2
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 4.8,
+        "kg_per_m": 7.14
+      },
+      "EI": {
+        "lb_in2": 1539000000,
+        "N_mm2": 4416645000000
+      },
+      "M_r": {
+        "ft_lbs": 21240,
+        "N_mm": 28798000
+      },
+      "V_r": {
+        "lbs": 4000,
+        "N": 17793
+      },
+      "reactions": {
+        "end_2.5in": {
+          "no_web_stiffeners": {
+            "lbs": 2065,
+            "N": 9186
+          },
+          "with_web_stiffeners": {
+            "lbs": 3250,
+            "N": 14457
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2650,
+            "N": 11788
+          },
+          "with_web_stiffeners": {
+            "lbs": 4025,
+            "N": 17904
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4495,
+            "N": 19995
+          },
+          "with_web_stiffeners": {
+            "lbs": 6765,
+            "N": 30092
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5420,
+            "N": 24109
+          },
+          "with_web_stiffeners": {
+            "lbs": 7845,
+            "N": 34896
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 9360000,
+        "N": 41635000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 50",
+      "depth": {
+        "in": 20.0,
+        "mm": 508.0
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 5.1,
+        "kg_per_m": 7.59
+      },
+      "EI": {
+        "lb_in2": 1839000000,
+        "N_mm2": 5277589000000
+      },
+      "M_r": {
+        "ft_lbs": 23575,
+        "N_mm": 31963000
+      },
+      "V_r": {
+        "lbs": 4230,
+        "N": 18816
+      },
+      "reactions": {
+        "end_2.5in": {
+          "no_web_stiffeners": {
+            "lbs": 2065,
+            "N": 9186
+          },
+          "with_web_stiffeners": {
+            "lbs": 3445,
+            "N": 15324
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2650,
+            "N": 11788
+          },
+          "with_web_stiffeners": {
+            "lbs": 4165,
+            "N": 18527
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4495,
+            "N": 19995
+          },
+          "with_web_stiffeners": {
+            "lbs": 6960,
+            "N": 30960
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5420,
+            "N": 24109
+          },
+          "with_web_stiffeners": {
+            "lbs": 7845,
+            "N": 34896
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 10400000,
+        "N": 46262000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 50",
+      "depth": {
+        "in": 22.0,
+        "mm": 558.8
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 5.4,
+        "kg_per_m": 8.04
+      },
+      "EI": {
+        "lb_in2": 2273000000,
+        "N_mm2": 6523089000000
+      },
+      "M_r": {
+        "ft_lbs": 24265,
+        "N_mm": 32899000
+      },
+      "V_r": {
+        "lbs": 4445,
+        "N": 19772
+      },
+      "reactions": {
+        "end_2.5in": {
+          "no_web_stiffeners": {
+            "lbs": 2065,
+            "N": 9186
+          },
+          "with_web_stiffeners": {
+            "lbs": 3645,
+            "N": 16214
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2650,
+            "N": 11788
+          },
+          "with_web_stiffeners": {
+            "lbs": 4315,
+            "N": 19194
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4495,
+            "N": 19995
+          },
+          "with_web_stiffeners": {
+            "lbs": 7150,
+            "N": 31805
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5420,
+            "N": 24109
+          },
+          "with_web_stiffeners": {
+            "lbs": 7845,
+            "N": 34896
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 11440000,
+        "N": 50888000
+      },
+      "source_page": 2
+    },
+    {
+      "manufacturer": "Pinkwood",
+      "product": "PKI",
+      "series": "PKI 50",
+      "depth": {
+        "in": 24.0,
+        "mm": 609.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 5.6,
+        "kg_per_m": 8.33
+      },
+      "EI": {
+        "lb_in2": 2757000000,
+        "N_mm2": 7912079000000
+      },
+      "M_r": {
+        "ft_lbs": 26350,
+        "N_mm": 35726000
+      },
+      "V_r": {
+        "lbs": 4650,
+        "N": 20684
+      },
+      "reactions": {
+        "end_2.5in": {
+          "no_web_stiffeners": {
+            "lbs": 2065,
+            "N": 9186
+          },
+          "with_web_stiffeners": {
+            "lbs": 3850,
+            "N": 17126
+          }
+        },
+        "end_4in": {
+          "no_web_stiffeners": {
+            "lbs": 2650,
+            "N": 11788
+          },
+          "with_web_stiffeners": {
+            "lbs": 4465,
+            "N": 19861
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4495,
+            "N": 19995
+          },
+          "with_web_stiffeners": {
+            "lbs": 7325,
+            "N": 32583
+          }
+        },
+        "intermediate_5.5in": {
+          "no_web_stiffeners": {
+            "lbs": 5420,
+            "N": 24109
+          },
+          "with_web_stiffeners": {
+            "lbs": 7845,
+            "N": 34896
+          }
+        }
+      },
+      "shear_deflection_K": {
+        "lbs": 12480000,
+        "N": 55514000
+      },
+      "source_page": 2
+    }
+  ]
+}

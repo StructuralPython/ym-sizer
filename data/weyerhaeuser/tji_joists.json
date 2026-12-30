@@ -1,0 +1,1688 @@
+{
+  "source": {
+    "document": "Trus Joist TJI Joist Specifier's Guide (Canada)",
+    "doc_id": "TJ-4500",
+    "edition": "December 2024",
+    "file": "raw_materials/Weyerheauser/TJ-4500 (TJI Joists).pdf",
+    "pages": [
+      6,
+      18
+    ],
+    "table": "Design Properties - Factored Resistances, Standard Term"
+  },
+  "basis": "CSA O86 limit states design; factored resistances, standard term load duration; dry service only",
+  "notes": [
+    "Do not increase joist moment design properties by a repetitive-member-use factor.",
+    "Factored reaction includes all loads on the joist.",
+    "Factored shear is computed at the inside face of supports and includes all loads on the span(s); it may sometimes be increased at interior supports (contact Weyerhaeuser).",
+    "Null reactions are N.A. in the source table. See detail W on page 30 for web stiffener requirements and nailing.",
+    "Web stiffeners are required at all bearing locations for 22 in. and 24 in. TJI 560D joists.",
+    "Simple span UDL deflection: delta = 22.5 w L^4 / EI + C w L^2 / (d x 10^5), C = shear_deflection_coefficient (w plf, L ft, d in., EI lb-in^2, delta in.).",
+    "shear_deflection_K is derived from C for use in the common form delta = 5 w l^4 / (384 EI) + w l^2 / K (w lb/in., l in.); it is not published by Weyerhaeuser.",
+    "Some TJI series/depths may not be available in all regions; 22 in. and 24 in. only in some regions."
+  ],
+  "joists": [
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "110",
+      "depth": {
+        "in": 9.5,
+        "mm": 241.3
+      },
+      "flange_width": {
+        "in": 1.75,
+        "mm": 44.4
+      },
+      "weight": {
+        "plf": 2.3,
+        "kg_per_m": 3.42
+      },
+      "EI": {
+        "lb_in2": 157000000,
+        "N_mm2": 450561000000
+      },
+      "M_r": {
+        "ft_lbs": 4160,
+        "N_mm": 5640000
+      },
+      "V_r": {
+        "lbs": 1925,
+        "N": 8563
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1435,
+            "N": 6383
+          },
+          "with_web_stiffeners": null
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3055,
+            "N": 13589
+          },
+          "with_web_stiffeners": null
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 3705,
+            "N": 16481
+          },
+          "with_web_stiffeners": null
+        }
+      },
+      "shear_deflection_coefficient": 2.67,
+      "shear_deflection_K": {
+        "lbs": 4270000,
+        "N": 18994000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": false,
+      "source_page": 6
+    },
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "210",
+      "depth": {
+        "in": 9.5,
+        "mm": 241.3
+      },
+      "flange_width": {
+        "in": 2.0625,
+        "mm": 52.4
+      },
+      "weight": {
+        "plf": 2.6,
+        "kg_per_m": 3.87
+      },
+      "EI": {
+        "lb_in2": 186000000,
+        "N_mm2": 533786000000
+      },
+      "M_r": {
+        "ft_lbs": 4990,
+        "N_mm": 6766000
+      },
+      "V_r": {
+        "lbs": 2100,
+        "N": 9341
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1585,
+            "N": 7050
+          },
+          "with_web_stiffeners": null
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3385,
+            "N": 15057
+          },
+          "with_web_stiffeners": null
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 4050,
+            "N": 18015
+          },
+          "with_web_stiffeners": null
+        }
+      },
+      "shear_deflection_coefficient": 2.67,
+      "shear_deflection_K": {
+        "lbs": 4270000,
+        "N": 18994000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": false,
+      "source_page": 6
+    },
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "230",
+      "depth": {
+        "in": 9.5,
+        "mm": 241.3
+      },
+      "flange_width": {
+        "in": 2.3125,
+        "mm": 58.7
+      },
+      "weight": {
+        "plf": 2.7,
+        "kg_per_m": 4.02
+      },
+      "EI": {
+        "lb_in2": 206000000,
+        "N_mm2": 591182000000
+      },
+      "M_r": {
+        "ft_lbs": 5540,
+        "N_mm": 7511000
+      },
+      "V_r": {
+        "lbs": 2100,
+        "N": 9341
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1675,
+            "N": 7451
+          },
+          "with_web_stiffeners": null
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3800,
+            "N": 16903
+          },
+          "with_web_stiffeners": null
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 4405,
+            "N": 19594
+          },
+          "with_web_stiffeners": null
+        }
+      },
+      "shear_deflection_coefficient": 2.67,
+      "shear_deflection_K": {
+        "lbs": 4270000,
+        "N": 18994000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": false,
+      "source_page": 6
+    },
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "360",
+      "depth": {
+        "in": 9.5,
+        "mm": 241.3
+      },
+      "flange_width": {
+        "in": 2.3125,
+        "mm": 58.7
+      },
+      "weight": {
+        "plf": 2.7,
+        "kg_per_m": 4.02
+      },
+      "EI": {
+        "lb_in2": 249000000,
+        "N_mm2": 714584000000
+      },
+      "M_r": {
+        "ft_lbs": 7965,
+        "N_mm": 10799000
+      },
+      "V_r": {
+        "lbs": 2250,
+        "N": 10008
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1705,
+            "N": 7584
+          },
+          "with_web_stiffeners": null
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3885,
+            "N": 17281
+          },
+          "with_web_stiffeners": null
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 4740,
+            "N": 21085
+          },
+          "with_web_stiffeners": null
+        }
+      },
+      "shear_deflection_coefficient": 2.67,
+      "shear_deflection_K": {
+        "lbs": 4270000,
+        "N": 18994000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": false,
+      "source_page": 6
+    },
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "560",
+      "depth": {
+        "in": 9.5,
+        "mm": 241.3
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 3.6,
+        "kg_per_m": 5.36
+      },
+      "EI": {
+        "lb_in2": 378000000,
+        "N_mm2": 1084790000000
+      },
+      "M_r": {
+        "ft_lbs": 12235,
+        "N_mm": 16588000
+      },
+      "V_r": {
+        "lbs": 2635,
+        "N": 11721
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1995,
+            "N": 8874
+          },
+          "with_web_stiffeners": null
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4735,
+            "N": 21062
+          },
+          "with_web_stiffeners": null
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 5455,
+            "N": 24265
+          },
+          "with_web_stiffeners": null
+        }
+      },
+      "shear_deflection_coefficient": 2.29,
+      "shear_deflection_K": {
+        "lbs": 4978000,
+        "N": 22143000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": false,
+      "source_page": 6
+    },
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "110",
+      "depth": {
+        "in": 11.875,
+        "mm": 301.6
+      },
+      "flange_width": {
+        "in": 1.75,
+        "mm": 44.4
+      },
+      "weight": {
+        "plf": 2.5,
+        "kg_per_m": 3.72
+      },
+      "EI": {
+        "lb_in2": 267000000,
+        "N_mm2": 766241000000
+      },
+      "M_r": {
+        "ft_lbs": 5255,
+        "N_mm": 7125000
+      },
+      "V_r": {
+        "lbs": 2460,
+        "N": 10943
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1435,
+            "N": 6383
+          },
+          "with_web_stiffeners": {
+            "lbs": 1885,
+            "N": 8385
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3055,
+            "N": 13589
+          },
+          "with_web_stiffeners": {
+            "lbs": 3575,
+            "N": 15902
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 3705,
+            "N": 16481
+          },
+          "with_web_stiffeners": {
+            "lbs": 4225,
+            "N": 18794
+          }
+        }
+      },
+      "shear_deflection_coefficient": 2.67,
+      "shear_deflection_K": {
+        "lbs": 5337000,
+        "N": 23740000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": false,
+      "source_page": 6
+    },
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "210",
+      "depth": {
+        "in": 11.875,
+        "mm": 301.6
+      },
+      "flange_width": {
+        "in": 2.0625,
+        "mm": 52.4
+      },
+      "weight": {
+        "plf": 2.8,
+        "kg_per_m": 4.17
+      },
+      "EI": {
+        "lb_in2": 315000000,
+        "N_mm2": 903992000000
+      },
+      "M_r": {
+        "ft_lbs": 6310,
+        "N_mm": 8555000
+      },
+      "V_r": {
+        "lbs": 2610,
+        "N": 11610
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1585,
+            "N": 7050
+          },
+          "with_web_stiffeners": {
+            "lbs": 2105,
+            "N": 9364
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3385,
+            "N": 15057
+          },
+          "with_web_stiffeners": {
+            "lbs": 3905,
+            "N": 17370
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 4050,
+            "N": 18015
+          },
+          "with_web_stiffeners": {
+            "lbs": 4570,
+            "N": 20328
+          }
+        }
+      },
+      "shear_deflection_coefficient": 2.67,
+      "shear_deflection_K": {
+        "lbs": 5337000,
+        "N": 23740000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": false,
+      "source_page": 6
+    },
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "230",
+      "depth": {
+        "in": 11.875,
+        "mm": 301.6
+      },
+      "flange_width": {
+        "in": 2.3125,
+        "mm": 58.7
+      },
+      "weight": {
+        "plf": 3.0,
+        "kg_per_m": 4.46
+      },
+      "EI": {
+        "lb_in2": 347000000,
+        "N_mm2": 995826000000
+      },
+      "M_r": {
+        "ft_lbs": 7010,
+        "N_mm": 9504000
+      },
+      "V_r": {
+        "lbs": 2610,
+        "N": 11610
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1675,
+            "N": 7451
+          },
+          "with_web_stiffeners": {
+            "lbs": 2190,
+            "N": 9742
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3800,
+            "N": 16903
+          },
+          "with_web_stiffeners": {
+            "lbs": 4320,
+            "N": 19216
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 4405,
+            "N": 19594
+          },
+          "with_web_stiffeners": {
+            "lbs": 4925,
+            "N": 21907
+          }
+        }
+      },
+      "shear_deflection_coefficient": 2.67,
+      "shear_deflection_K": {
+        "lbs": 5337000,
+        "N": 23740000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": false,
+      "source_page": 6
+    },
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "360",
+      "depth": {
+        "in": 11.875,
+        "mm": 301.6
+      },
+      "flange_width": {
+        "in": 2.3125,
+        "mm": 58.7
+      },
+      "weight": {
+        "plf": 3.0,
+        "kg_per_m": 4.46
+      },
+      "EI": {
+        "lb_in2": 419000000,
+        "N_mm2": 1202452000000
+      },
+      "M_r": {
+        "ft_lbs": 10280,
+        "N_mm": 13938000
+      },
+      "V_r": {
+        "lbs": 2690,
+        "N": 11966
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1705,
+            "N": 7584
+          },
+          "with_web_stiffeners": {
+            "lbs": 2225,
+            "N": 9897
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3885,
+            "N": 17281
+          },
+          "with_web_stiffeners": {
+            "lbs": 4400,
+            "N": 19572
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 4740,
+            "N": 21085
+          },
+          "with_web_stiffeners": {
+            "lbs": 5255,
+            "N": 23375
+          }
+        }
+      },
+      "shear_deflection_coefficient": 2.67,
+      "shear_deflection_K": {
+        "lbs": 5337000,
+        "N": 23740000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": false,
+      "source_page": 6
+    },
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "560",
+      "depth": {
+        "in": 11.875,
+        "mm": 301.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 4.0,
+        "kg_per_m": 5.95
+      },
+      "EI": {
+        "lb_in2": 636000000,
+        "N_mm2": 1825202000000
+      },
+      "M_r": {
+        "ft_lbs": 15795,
+        "N_mm": 21415000
+      },
+      "V_r": {
+        "lbs": 3235,
+        "N": 14390
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1995,
+            "N": 8874
+          },
+          "with_web_stiffeners": {
+            "lbs": 2680,
+            "N": 11921
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4735,
+            "N": 21062
+          },
+          "with_web_stiffeners": {
+            "lbs": 5425,
+            "N": 24132
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 5455,
+            "N": 24265
+          },
+          "with_web_stiffeners": {
+            "lbs": 6140,
+            "N": 27312
+          }
+        }
+      },
+      "shear_deflection_coefficient": 2.29,
+      "shear_deflection_K": {
+        "lbs": 6223000,
+        "N": 27681000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": false,
+      "source_page": 6
+    },
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "110",
+      "depth": {
+        "in": 14.0,
+        "mm": 355.6
+      },
+      "flange_width": {
+        "in": 1.75,
+        "mm": 44.4
+      },
+      "weight": {
+        "plf": 2.8,
+        "kg_per_m": 4.17
+      },
+      "EI": {
+        "lb_in2": 392000000,
+        "N_mm2": 1124967000000
+      },
+      "M_r": {
+        "ft_lbs": 6220,
+        "N_mm": 8433000
+      },
+      "V_r": {
+        "lbs": 2935,
+        "N": 13056
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1435,
+            "N": 6383
+          },
+          "with_web_stiffeners": {
+            "lbs": 1885,
+            "N": 8385
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3055,
+            "N": 13589
+          },
+          "with_web_stiffeners": {
+            "lbs": 3575,
+            "N": 15902
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 3705,
+            "N": 16481
+          },
+          "with_web_stiffeners": {
+            "lbs": 4225,
+            "N": 18794
+          }
+        }
+      },
+      "shear_deflection_coefficient": 2.67,
+      "shear_deflection_K": {
+        "lbs": 6292000,
+        "N": 27988000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": false,
+      "source_page": 6
+    },
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "210",
+      "depth": {
+        "in": 14.0,
+        "mm": 355.6
+      },
+      "flange_width": {
+        "in": 2.0625,
+        "mm": 52.4
+      },
+      "weight": {
+        "plf": 3.1,
+        "kg_per_m": 4.61
+      },
+      "EI": {
+        "lb_in2": 462000000,
+        "N_mm2": 1325854000000
+      },
+      "M_r": {
+        "ft_lbs": 7470,
+        "N_mm": 10128000
+      },
+      "V_r": {
+        "lbs": 3070,
+        "N": 13656
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1585,
+            "N": 7050
+          },
+          "with_web_stiffeners": {
+            "lbs": 2105,
+            "N": 9364
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3385,
+            "N": 15057
+          },
+          "with_web_stiffeners": {
+            "lbs": 3905,
+            "N": 17370
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 4050,
+            "N": 18015
+          },
+          "with_web_stiffeners": {
+            "lbs": 4570,
+            "N": 20328
+          }
+        }
+      },
+      "shear_deflection_coefficient": 2.67,
+      "shear_deflection_K": {
+        "lbs": 6292000,
+        "N": 27988000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": false,
+      "source_page": 6
+    },
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "230",
+      "depth": {
+        "in": 14.0,
+        "mm": 355.6
+      },
+      "flange_width": {
+        "in": 2.3125,
+        "mm": 58.7
+      },
+      "weight": {
+        "plf": 3.3,
+        "kg_per_m": 4.91
+      },
+      "EI": {
+        "lb_in2": 509000000,
+        "N_mm2": 1460736000000
+      },
+      "M_r": {
+        "ft_lbs": 8300,
+        "N_mm": 11253000
+      },
+      "V_r": {
+        "lbs": 3070,
+        "N": 13656
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1675,
+            "N": 7451
+          },
+          "with_web_stiffeners": {
+            "lbs": 2190,
+            "N": 9742
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3800,
+            "N": 16903
+          },
+          "with_web_stiffeners": {
+            "lbs": 4320,
+            "N": 19216
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 4405,
+            "N": 19594
+          },
+          "with_web_stiffeners": {
+            "lbs": 4925,
+            "N": 21907
+          }
+        }
+      },
+      "shear_deflection_coefficient": 2.67,
+      "shear_deflection_K": {
+        "lbs": 6292000,
+        "N": 27988000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": false,
+      "source_page": 6
+    },
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "360",
+      "depth": {
+        "in": 14.0,
+        "mm": 355.6
+      },
+      "flange_width": {
+        "in": 2.3125,
+        "mm": 58.7
+      },
+      "weight": {
+        "plf": 3.3,
+        "kg_per_m": 4.91
+      },
+      "EI": {
+        "lb_in2": 612000000,
+        "N_mm2": 1756327000000
+      },
+      "M_r": {
+        "ft_lbs": 12200,
+        "N_mm": 16541000
+      },
+      "V_r": {
+        "lbs": 3085,
+        "N": 13723
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1705,
+            "N": 7584
+          },
+          "with_web_stiffeners": {
+            "lbs": 2225,
+            "N": 9897
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3885,
+            "N": 17281
+          },
+          "with_web_stiffeners": {
+            "lbs": 4400,
+            "N": 19572
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 4740,
+            "N": 21085
+          },
+          "with_web_stiffeners": {
+            "lbs": 5255,
+            "N": 23375
+          }
+        }
+      },
+      "shear_deflection_coefficient": 2.67,
+      "shear_deflection_K": {
+        "lbs": 6292000,
+        "N": 27988000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": false,
+      "source_page": 6
+    },
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "560",
+      "depth": {
+        "in": 14.0,
+        "mm": 355.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 4.2,
+        "kg_per_m": 6.25
+      },
+      "EI": {
+        "lb_in2": 926000000,
+        "N_mm2": 2657448000000
+      },
+      "M_r": {
+        "ft_lbs": 18755,
+        "N_mm": 25428000
+      },
+      "V_r": {
+        "lbs": 3770,
+        "N": 16770
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1995,
+            "N": 8874
+          },
+          "with_web_stiffeners": {
+            "lbs": 2680,
+            "N": 11921
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4735,
+            "N": 21062
+          },
+          "with_web_stiffeners": {
+            "lbs": 5425,
+            "N": 24132
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 5455,
+            "N": 24265
+          },
+          "with_web_stiffeners": {
+            "lbs": 6140,
+            "N": 27312
+          }
+        }
+      },
+      "shear_deflection_coefficient": 2.29,
+      "shear_deflection_K": {
+        "lbs": 7336000,
+        "N": 32632000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": false,
+      "source_page": 6
+    },
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "210",
+      "depth": {
+        "in": 16.0,
+        "mm": 406.4
+      },
+      "flange_width": {
+        "in": 2.0625,
+        "mm": 52.4
+      },
+      "weight": {
+        "plf": 3.3,
+        "kg_per_m": 4.91
+      },
+      "EI": {
+        "lb_in2": 629000000,
+        "N_mm2": 1805113000000
+      },
+      "M_r": {
+        "ft_lbs": 8550,
+        "N_mm": 11592000
+      },
+      "V_r": {
+        "lbs": 3455,
+        "N": 15369
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1585,
+            "N": 7050
+          },
+          "with_web_stiffeners": {
+            "lbs": 2105,
+            "N": 9364
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3385,
+            "N": 15057
+          },
+          "with_web_stiffeners": {
+            "lbs": 3905,
+            "N": 17370
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 4050,
+            "N": 18015
+          },
+          "with_web_stiffeners": {
+            "lbs": 4570,
+            "N": 20328
+          }
+        }
+      },
+      "shear_deflection_coefficient": 2.67,
+      "shear_deflection_K": {
+        "lbs": 7191000,
+        "N": 31987000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": false,
+      "source_page": 6
+    },
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "230",
+      "depth": {
+        "in": 16.0,
+        "mm": 406.4
+      },
+      "flange_width": {
+        "in": 2.3125,
+        "mm": 58.7
+      },
+      "weight": {
+        "plf": 3.5,
+        "kg_per_m": 5.21
+      },
+      "EI": {
+        "lb_in2": 691000000,
+        "N_mm2": 1983042000000
+      },
+      "M_r": {
+        "ft_lbs": 9495,
+        "N_mm": 12873000
+      },
+      "V_r": {
+        "lbs": 3455,
+        "N": 15369
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1675,
+            "N": 7451
+          },
+          "with_web_stiffeners": {
+            "lbs": 2190,
+            "N": 9742
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3800,
+            "N": 16903
+          },
+          "with_web_stiffeners": {
+            "lbs": 4320,
+            "N": 19216
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 4405,
+            "N": 19594
+          },
+          "with_web_stiffeners": {
+            "lbs": 4925,
+            "N": 21907
+          }
+        }
+      },
+      "shear_deflection_coefficient": 2.67,
+      "shear_deflection_K": {
+        "lbs": 7191000,
+        "N": 31987000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": false,
+      "source_page": 6
+    },
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "360",
+      "depth": {
+        "in": 16.0,
+        "mm": 406.4
+      },
+      "flange_width": {
+        "in": 2.3125,
+        "mm": 58.7
+      },
+      "weight": {
+        "plf": 3.5,
+        "kg_per_m": 5.21
+      },
+      "EI": {
+        "lb_in2": 830000000,
+        "N_mm2": 2381946000000
+      },
+      "M_r": {
+        "ft_lbs": 13980,
+        "N_mm": 18954000
+      },
+      "V_r": {
+        "lbs": 3455,
+        "N": 15369
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1705,
+            "N": 7584
+          },
+          "with_web_stiffeners": {
+            "lbs": 2225,
+            "N": 9897
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3885,
+            "N": 17281
+          },
+          "with_web_stiffeners": {
+            "lbs": 4400,
+            "N": 19572
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 4740,
+            "N": 21085
+          },
+          "with_web_stiffeners": {
+            "lbs": 5255,
+            "N": 23375
+          }
+        }
+      },
+      "shear_deflection_coefficient": 2.67,
+      "shear_deflection_K": {
+        "lbs": 7191000,
+        "N": 31987000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": false,
+      "source_page": 6
+    },
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "560",
+      "depth": {
+        "in": 16.0,
+        "mm": 406.4
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 4.5,
+        "kg_per_m": 6.7
+      },
+      "EI": {
+        "lb_in2": 1252000000,
+        "N_mm2": 3593008000000
+      },
+      "M_r": {
+        "ft_lbs": 21495,
+        "N_mm": 29143000
+      },
+      "V_r": {
+        "lbs": 4280,
+        "N": 19038
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1995,
+            "N": 8874
+          },
+          "with_web_stiffeners": {
+            "lbs": 2680,
+            "N": 11921
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4735,
+            "N": 21062
+          },
+          "with_web_stiffeners": {
+            "lbs": 5425,
+            "N": 24132
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 5455,
+            "N": 24265
+          },
+          "with_web_stiffeners": {
+            "lbs": 6140,
+            "N": 27312
+          }
+        }
+      },
+      "shear_deflection_coefficient": 2.29,
+      "shear_deflection_K": {
+        "lbs": 8384000,
+        "N": 37294000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": false,
+      "source_page": 6
+    },
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "360",
+      "depth": {
+        "in": 18.0,
+        "mm": 457.2
+      },
+      "flange_width": {
+        "in": 2.3125,
+        "mm": 58.7
+      },
+      "weight": {
+        "plf": 3.7,
+        "kg_per_m": 5.51
+      },
+      "EI": {
+        "lb_in2": 1085000000,
+        "N_mm2": 3113749000000
+      },
+      "M_r": {
+        "ft_lbs": 15745,
+        "N_mm": 21347000
+      },
+      "V_r": {
+        "lbs": 3830,
+        "N": 17037
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1705,
+            "N": 7584
+          },
+          "with_web_stiffeners": {
+            "lbs": 2225,
+            "N": 9897
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3885,
+            "N": 17281
+          },
+          "with_web_stiffeners": {
+            "lbs": 4400,
+            "N": 19572
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 4740,
+            "N": 21085
+          },
+          "with_web_stiffeners": {
+            "lbs": 5255,
+            "N": 23375
+          }
+        }
+      },
+      "shear_deflection_coefficient": 2.67,
+      "shear_deflection_K": {
+        "lbs": 8090000,
+        "N": 35986000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": false,
+      "source_page": 18
+    },
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "560",
+      "depth": {
+        "in": 18.0,
+        "mm": 457.2
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 4.8,
+        "kg_per_m": 7.14
+      },
+      "EI": {
+        "lb_in2": 1631000000,
+        "N_mm2": 4680668000000
+      },
+      "M_r": {
+        "ft_lbs": 24205,
+        "N_mm": 32818000
+      },
+      "V_r": {
+        "lbs": 4785,
+        "N": 21285
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1995,
+            "N": 8874
+          },
+          "with_web_stiffeners": {
+            "lbs": 2680,
+            "N": 11921
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4735,
+            "N": 21062
+          },
+          "with_web_stiffeners": {
+            "lbs": 5425,
+            "N": 24132
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 5455,
+            "N": 24265
+          },
+          "with_web_stiffeners": {
+            "lbs": 6140,
+            "N": 27312
+          }
+        }
+      },
+      "shear_deflection_coefficient": 2.29,
+      "shear_deflection_K": {
+        "lbs": 9432000,
+        "N": 41956000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": false,
+      "source_page": 18
+    },
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "360",
+      "depth": {
+        "in": 20.0,
+        "mm": 508.0
+      },
+      "flange_width": {
+        "in": 2.3125,
+        "mm": 58.7
+      },
+      "weight": {
+        "plf": 4.0,
+        "kg_per_m": 5.95
+      },
+      "EI": {
+        "lb_in2": 1376000000,
+        "N_mm2": 3948865000000
+      },
+      "M_r": {
+        "ft_lbs": 17485,
+        "N_mm": 23706000
+      },
+      "V_r": {
+        "lbs": 4200,
+        "N": 18683
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1705,
+            "N": 7584
+          },
+          "with_web_stiffeners": {
+            "lbs": 2225,
+            "N": 9897
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 3885,
+            "N": 17281
+          },
+          "with_web_stiffeners": {
+            "lbs": 4400,
+            "N": 19572
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 4740,
+            "N": 21085
+          },
+          "with_web_stiffeners": {
+            "lbs": 5255,
+            "N": 23375
+          }
+        }
+      },
+      "shear_deflection_coefficient": 2.67,
+      "shear_deflection_K": {
+        "lbs": 8989000,
+        "N": 39985000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": false,
+      "source_page": 18
+    },
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "560",
+      "depth": {
+        "in": 20.0,
+        "mm": 508.0
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 5.1,
+        "kg_per_m": 7.59
+      },
+      "EI": {
+        "lb_in2": 2064000000,
+        "N_mm2": 5923297000000
+      },
+      "M_r": {
+        "ft_lbs": 26890,
+        "N_mm": 36458000
+      },
+      "V_r": {
+        "lbs": 5280,
+        "N": 23487
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": {
+            "lbs": 1995,
+            "N": 8874
+          },
+          "with_web_stiffeners": {
+            "lbs": 2680,
+            "N": 11921
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": {
+            "lbs": 4735,
+            "N": 21062
+          },
+          "with_web_stiffeners": {
+            "lbs": 5425,
+            "N": 24132
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": {
+            "lbs": 5455,
+            "N": 24265
+          },
+          "with_web_stiffeners": {
+            "lbs": 6140,
+            "N": 27312
+          }
+        }
+      },
+      "shear_deflection_coefficient": 2.29,
+      "shear_deflection_K": {
+        "lbs": 10480000,
+        "N": 46617000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": false,
+      "source_page": 18
+    },
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "560D",
+      "depth": {
+        "in": 22.0,
+        "mm": 558.8
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 5.6,
+        "kg_per_m": 8.33
+      },
+      "EI": {
+        "lb_in2": 2606000000,
+        "N_mm2": 7478737000000
+      },
+      "M_r": {
+        "ft_lbs": 30060,
+        "N_mm": 40756000
+      },
+      "V_r": {
+        "lbs": 5690,
+        "N": 25310
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 3370,
+            "N": 14991
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 7255,
+            "N": 32272
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 7975,
+            "N": 35475
+          }
+        }
+      },
+      "shear_deflection_coefficient": 2.29,
+      "shear_deflection_K": {
+        "lbs": 11528000,
+        "N": 51279000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": true,
+      "source_page": 18
+    },
+    {
+      "manufacturer": "Weyerhaeuser",
+      "product": "TJI",
+      "series": "560D",
+      "depth": {
+        "in": 24.0,
+        "mm": 609.6
+      },
+      "flange_width": {
+        "in": 3.5,
+        "mm": 88.9
+      },
+      "weight": {
+        "plf": 5.8,
+        "kg_per_m": 8.63
+      },
+      "EI": {
+        "lb_in2": 3165000000,
+        "N_mm2": 9082963000000
+      },
+      "M_r": {
+        "ft_lbs": 32765,
+        "N_mm": 44423000
+      },
+      "V_r": {
+        "lbs": 5050,
+        "N": 22464
+      },
+      "reactions": {
+        "end_1.75in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 3370,
+            "N": 14991
+          }
+        },
+        "intermediate_3.5in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 7715,
+            "N": 34318
+          }
+        },
+        "intermediate_5.25in": {
+          "no_web_stiffeners": null,
+          "with_web_stiffeners": {
+            "lbs": 8430,
+            "N": 37499
+          }
+        }
+      },
+      "shear_deflection_coefficient": 2.29,
+      "shear_deflection_K": {
+        "lbs": 12576000,
+        "N": 55941000,
+        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+      },
+      "web_stiffeners_required": true,
+      "source_page": 18
+    }
+  ]
+}
