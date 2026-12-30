@@ -18,8 +18,6 @@ edit these files by hand: fix the extraction script and regenerate.
 | `westfraser/lvl_specified_strengths.json` | West Fraser LVL 2.0E, 1.9E, 1.8E | CSA O86 specified strengths |
 | `pinkwood/pki_joists.json` | PKI 10–50, 9-1/2" to 24" | CSA O86 factored resistances |
 | `nordic/ni_joists.json` | NI-20 to NI-90, NI-80x, 9-1/2" to 24" | CSA O86 factored resistances |
-| `apa/pri_400_residential_joists.json` | APA PRI-20 to PRI-90 | **US ASD (NDS), not CSA O86** |
-| `apa/pri_405_commercial_joists.json` | APA C1–C3, 11-7/8" to 30" | **US ASD (NDS), not CSA O86** |
 
 ## Format
 
@@ -34,8 +32,6 @@ Every quantity is stored as published (imperial) and converted to the units used
   `weight`, `EI`, `M_r`, `V_r`, `shear_deflection_K`, and `reactions` keyed by bearing
   type and length (e.g. `end_1.75in`, `intermediate_3.5in`), each with
   `no_web_stiffeners` / `with_web_stiffeners` (`null` = N.A.).
-- **APA files** use `M_allow`, `V_allow`, `reactions_allow` and `VLC_allow` because they
-  are allowable (ASD) values, not factored resistances.
 
 Shear deflection for all I-joists: `delta = 5 w l^4 / (384 EI) + w l^2 / K`
 (simple span, uniform load). For TJI joists `K` is derived from Weyerhaeuser's
