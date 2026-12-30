@@ -7,10 +7,11 @@
     "pages": [
       5,
       11,
-      19,
-      15
+      19
     ],
-    "table": "Specified Strengths (Standard Term)"
+    "table": "Specified Strengths (Standard Term)",
+    "evaluation": null,
+    "cross_checked_against": "1.8E: p.15 (identical except E, see the 1.8E E note)"
   },
   "basis": "CSA O86 limit states design; specified strengths, standard term load duration",
   "notes": [
@@ -27,39 +28,99 @@
       "material": "LVL",
       "grade": "2.0E",
       "stress_class": "3100Fb 2.0E",
+      "mill": null,
+      "species": null,
       "orientation": "beam",
-      "widths": "1-3/4 in. and 3-1/2 in.",
+      "widths_in": [
+        1.75,
+        3.5
+      ],
       "E": {
         "psi": 2000000,
-        "MPa": 13790
+        "MPa": 13790,
+        "note": null
       },
-      "G": null,
+      "E_apparent": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
+      "E_min": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
+      "G": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
       "f_b": {
         "psi": 5729,
-        "MPa": 39.5
+        "MPa": 39.5,
+        "note": null
       },
-      "f_t": null,
+      "f_b_flat": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
+      "f_t": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
       "f_cp": {
         "psi": 1300,
         "MPa": 8.96,
         "note": "Joist (edgewise) orientation."
       },
+      "f_cp_flat": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
       "f_c": {
         "psi": 4786,
-        "MPa": 33.0
+        "MPa": 33.0,
+        "note": null
       },
       "f_v": {
         "psi": 554,
         "MPa": 3.82,
         "note": "Joist (edgewise) orientation."
       },
-      "SG": null,
+      "f_v_flat": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
+      "SG": {
+        "value": null,
+        "note": null
+      },
       "f_b_size_factor": {
         "formula": "f_b * (d_ref / d) ** exponent",
         "d_ref_in": 12,
         "d_ref_mm": 304.8,
         "exponent": 0.1111,
-        "exponent_published": "1/9"
+        "exponent_published": "1/9",
+        "d_less_than_3.5in_factor": null
+      },
+      "f_b_flat_size_factor": {
+        "formula": null,
+        "t_ref_in": null,
+        "t_ref_mm": null,
+        "exponent": null,
+        "exponent_published": null
+      },
+      "f_t_length_factor": {
+        "formula": null,
+        "L_ref_ft": null,
+        "L_ref_mm": null,
+        "exponent": null,
+        "exponent_published": null,
+        "L_less_than_4ft_factor": null
       },
       "source_page": 5
     },
@@ -69,39 +130,98 @@
       "material": "LVL",
       "grade": "1.9E",
       "stress_class": "3000Fb 1.9E",
+      "mill": null,
+      "species": null,
       "orientation": "beam",
-      "widths": "1-3/4 in.",
+      "widths_in": [
+        1.75
+      ],
       "E": {
         "psi": 1900000,
-        "MPa": 13100
+        "MPa": 13100,
+        "note": null
       },
-      "G": null,
+      "E_apparent": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
+      "E_min": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
+      "G": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
       "f_b": {
         "psi": 5544,
-        "MPa": 38.22
+        "MPa": 38.22,
+        "note": null
       },
-      "f_t": null,
+      "f_b_flat": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
+      "f_t": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
       "f_cp": {
         "psi": 1300,
         "MPa": 8.96,
         "note": "Joist (edgewise) orientation."
       },
+      "f_cp_flat": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
       "f_c": {
         "psi": 4000,
-        "MPa": 27.58
+        "MPa": 27.58,
+        "note": null
       },
       "f_v": {
         "psi": 554,
         "MPa": 3.82,
         "note": "Joist (edgewise) orientation."
       },
-      "SG": null,
+      "f_v_flat": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
+      "SG": {
+        "value": null,
+        "note": null
+      },
       "f_b_size_factor": {
         "formula": "f_b * (d_ref / d) ** exponent",
         "d_ref_in": 12,
         "d_ref_mm": 304.8,
         "exponent": 0.1361,
-        "exponent_published": "1/7.35"
+        "exponent_published": "1/7.35",
+        "d_less_than_3.5in_factor": null
+      },
+      "f_b_flat_size_factor": {
+        "formula": null,
+        "t_ref_in": null,
+        "t_ref_mm": null,
+        "exponent": null,
+        "exponent_published": null
+      },
+      "f_t_length_factor": {
+        "formula": null,
+        "L_ref_ft": null,
+        "L_ref_mm": null,
+        "exponent": null,
+        "exponent_published": null,
+        "L_less_than_4ft_factor": null
       },
       "source_page": 11
     },
@@ -111,40 +231,100 @@
       "material": "LVL",
       "grade": "1.8E",
       "stress_class": "3000Fb 1.8E",
+      "mill": null,
+      "species": null,
       "orientation": "beam",
-      "widths": "1-3/4 in. and 3-1/2 in.",
+      "widths_in": [
+        1.5,
+        1.75,
+        3.5
+      ],
       "E": {
         "psi": 1800000,
         "MPa": 12411,
         "note": "p.19 (1-3/4 in. and 3-1/2 in. section) gives 1.8 x 10^6 psi; the 1-1/2 in. section on p.15 prints 1.9 x 10^6 psi with otherwise identical values. 1.8 x 10^6 matches the grade name; confirm with West Fraser."
       },
-      "G": null,
+      "E_apparent": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
+      "E_min": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
+      "G": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
       "f_b": {
         "psi": 5544,
-        "MPa": 38.22
+        "MPa": 38.22,
+        "note": null
       },
-      "f_t": null,
+      "f_b_flat": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
+      "f_t": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
       "f_cp": {
         "psi": 1365,
         "MPa": 9.41,
         "note": "Joist (edgewise) orientation."
       },
+      "f_cp_flat": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
       "f_c": {
         "psi": 3750,
-        "MPa": 25.86
+        "MPa": 25.86,
+        "note": null
       },
       "f_v": {
         "psi": 536,
         "MPa": 3.7,
         "note": "Joist (edgewise) orientation."
       },
-      "SG": null,
+      "f_v_flat": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
+      "SG": {
+        "value": null,
+        "note": null
+      },
       "f_b_size_factor": {
         "formula": "f_b * (d_ref / d) ** exponent",
         "d_ref_in": 12,
         "d_ref_mm": 304.8,
         "exponent": 0.1361,
-        "exponent_published": "1/7.35"
+        "exponent_published": "1/7.35",
+        "d_less_than_3.5in_factor": null
+      },
+      "f_b_flat_size_factor": {
+        "formula": null,
+        "t_ref_in": null,
+        "t_ref_mm": null,
+        "exponent": null,
+        "exponent_published": null
+      },
+      "f_t_length_factor": {
+        "formula": null,
+        "L_ref_ft": null,
+        "L_ref_mm": null,
+        "exponent": null,
+        "exponent_published": null,
+        "L_less_than_4ft_factor": null
       },
       "source_page": 19
     }

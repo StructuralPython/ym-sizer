@@ -8,17 +8,19 @@
       6,
       18
     ],
-    "table": "Design Properties - Factored Resistances, Standard Term"
+    "table": "Design Properties - Factored Resistances, Standard Term",
+    "evaluation": null,
+    "cross_checked_against": null
   },
   "basis": "CSA O86 limit states design; factored resistances, standard term load duration; dry service only",
   "notes": [
     "Do not increase joist moment design properties by a repetitive-member-use factor.",
     "Factored reaction includes all loads on the joist.",
     "Factored shear is computed at the inside face of supports and includes all loads on the span(s); it may sometimes be increased at interior supports (contact Weyerhaeuser).",
-    "Null reactions are N.A. in the source table. See detail W on page 30 for web stiffener requirements and nailing.",
+    "Reaction resistance null = N.A. in the source table. See detail W on page 30 for web stiffener requirements and nailing.",
     "Web stiffeners are required at all bearing locations for 22 in. and 24 in. TJI 560D joists.",
-    "Simple span UDL deflection: delta = 22.5 w L^4 / EI + C w L^2 / (d x 10^5), C = shear_deflection_coefficient (w plf, L ft, d in., EI lb-in^2, delta in.).",
-    "shear_deflection_K is derived from C for use in the common form delta = 5 w l^4 / (384 EI) + w l^2 / K (w lb/in., l in.); it is not published by Weyerhaeuser.",
+    "Published deflection formula (simple span UDL): delta = 22.5 w L^4 / EI + C w L^2 / (d x 10^5), C = shear_deflection_coefficient (w plf, L ft, d in., EI lb-in^2, delta in.).",
+    "shear_deflection_K is derived from C (K = 1.2e6 d / C) for the common form delta = 5 w l^4 / (384 EI) + w l^2 / K; it is not published by Weyerhaeuser (derived = true).",
     "Some TJI series/depths may not be available in all regions; 22 in. and 24 in. only in some regions."
   ],
   "joists": [
@@ -26,6 +28,7 @@
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "110",
+      "application": null,
       "depth": {
         "in": 9.5,
         "mm": 241.3
@@ -34,6 +37,12 @@
         "in": 1.75,
         "mm": 44.4
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 2.3,
         "kg_per_m": 3.42
@@ -50,42 +59,98 @@
         "lbs": 1925,
         "N": 8563
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
-            "lbs": 1435,
-            "N": 6383
-          },
-          "with_web_stiffeners": null
-        },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
-            "lbs": 3055,
-            "N": 13589
-          },
-          "with_web_stiffeners": null
-        },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": {
-            "lbs": 3705,
-            "N": 16481
-          },
-          "with_web_stiffeners": null
-        }
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
       },
-      "shear_deflection_coefficient": 2.67,
       "shear_deflection_K": {
         "lbs": 4270000,
         "N": 18994000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+        "derived": true
       },
+      "shear_deflection_coefficient": 2.67,
       "web_stiffeners_required": false,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
+            "lbs": 1435,
+            "N": 6383
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": true,
+          "resistance": {
+            "lbs": null,
+            "N": null
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
+            "lbs": 3055,
+            "N": 13589
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": true,
+          "resistance": {
+            "lbs": null,
+            "N": null
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
+            "lbs": 3705,
+            "N": 16481
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": true,
+          "resistance": {
+            "lbs": null,
+            "N": null
+          }
+        }
+      ],
       "source_page": 6
     },
     {
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "210",
+      "application": null,
       "depth": {
         "in": 9.5,
         "mm": 241.3
@@ -94,6 +159,12 @@
         "in": 2.0625,
         "mm": 52.4
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 2.6,
         "kg_per_m": 3.87
@@ -110,42 +181,98 @@
         "lbs": 2100,
         "N": 9341
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
-            "lbs": 1585,
-            "N": 7050
-          },
-          "with_web_stiffeners": null
-        },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
-            "lbs": 3385,
-            "N": 15057
-          },
-          "with_web_stiffeners": null
-        },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": {
-            "lbs": 4050,
-            "N": 18015
-          },
-          "with_web_stiffeners": null
-        }
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
       },
-      "shear_deflection_coefficient": 2.67,
       "shear_deflection_K": {
         "lbs": 4270000,
         "N": 18994000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+        "derived": true
       },
+      "shear_deflection_coefficient": 2.67,
       "web_stiffeners_required": false,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
+            "lbs": 1585,
+            "N": 7050
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": true,
+          "resistance": {
+            "lbs": null,
+            "N": null
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
+            "lbs": 3385,
+            "N": 15057
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": true,
+          "resistance": {
+            "lbs": null,
+            "N": null
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
+            "lbs": 4050,
+            "N": 18015
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": true,
+          "resistance": {
+            "lbs": null,
+            "N": null
+          }
+        }
+      ],
       "source_page": 6
     },
     {
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "230",
+      "application": null,
       "depth": {
         "in": 9.5,
         "mm": 241.3
@@ -154,6 +281,12 @@
         "in": 2.3125,
         "mm": 58.7
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 2.7,
         "kg_per_m": 4.02
@@ -170,42 +303,98 @@
         "lbs": 2100,
         "N": 9341
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
-            "lbs": 1675,
-            "N": 7451
-          },
-          "with_web_stiffeners": null
-        },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
-            "lbs": 3800,
-            "N": 16903
-          },
-          "with_web_stiffeners": null
-        },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": {
-            "lbs": 4405,
-            "N": 19594
-          },
-          "with_web_stiffeners": null
-        }
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
       },
-      "shear_deflection_coefficient": 2.67,
       "shear_deflection_K": {
         "lbs": 4270000,
         "N": 18994000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+        "derived": true
       },
+      "shear_deflection_coefficient": 2.67,
       "web_stiffeners_required": false,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
+            "lbs": 1675,
+            "N": 7451
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": true,
+          "resistance": {
+            "lbs": null,
+            "N": null
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
+            "lbs": 3800,
+            "N": 16903
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": true,
+          "resistance": {
+            "lbs": null,
+            "N": null
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
+            "lbs": 4405,
+            "N": 19594
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": true,
+          "resistance": {
+            "lbs": null,
+            "N": null
+          }
+        }
+      ],
       "source_page": 6
     },
     {
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "360",
+      "application": null,
       "depth": {
         "in": 9.5,
         "mm": 241.3
@@ -214,6 +403,12 @@
         "in": 2.3125,
         "mm": 58.7
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 2.7,
         "kg_per_m": 4.02
@@ -230,42 +425,98 @@
         "lbs": 2250,
         "N": 10008
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
-            "lbs": 1705,
-            "N": 7584
-          },
-          "with_web_stiffeners": null
-        },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
-            "lbs": 3885,
-            "N": 17281
-          },
-          "with_web_stiffeners": null
-        },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": {
-            "lbs": 4740,
-            "N": 21085
-          },
-          "with_web_stiffeners": null
-        }
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
       },
-      "shear_deflection_coefficient": 2.67,
       "shear_deflection_K": {
         "lbs": 4270000,
         "N": 18994000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+        "derived": true
       },
+      "shear_deflection_coefficient": 2.67,
       "web_stiffeners_required": false,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
+            "lbs": 1705,
+            "N": 7584
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": true,
+          "resistance": {
+            "lbs": null,
+            "N": null
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
+            "lbs": 3885,
+            "N": 17281
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": true,
+          "resistance": {
+            "lbs": null,
+            "N": null
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
+            "lbs": 4740,
+            "N": 21085
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": true,
+          "resistance": {
+            "lbs": null,
+            "N": null
+          }
+        }
+      ],
       "source_page": 6
     },
     {
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "560",
+      "application": null,
       "depth": {
         "in": 9.5,
         "mm": 241.3
@@ -274,6 +525,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 3.6,
         "kg_per_m": 5.36
@@ -290,42 +547,98 @@
         "lbs": 2635,
         "N": 11721
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
-            "lbs": 1995,
-            "N": 8874
-          },
-          "with_web_stiffeners": null
-        },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
-            "lbs": 4735,
-            "N": 21062
-          },
-          "with_web_stiffeners": null
-        },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": {
-            "lbs": 5455,
-            "N": 24265
-          },
-          "with_web_stiffeners": null
-        }
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
       },
-      "shear_deflection_coefficient": 2.29,
       "shear_deflection_K": {
         "lbs": 4978000,
         "N": 22143000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
+        "derived": true
       },
+      "shear_deflection_coefficient": 2.29,
       "web_stiffeners_required": false,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
+            "lbs": 1995,
+            "N": 8874
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": true,
+          "resistance": {
+            "lbs": null,
+            "N": null
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
+            "lbs": 4735,
+            "N": 21062
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": true,
+          "resistance": {
+            "lbs": null,
+            "N": null
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
+            "lbs": 5455,
+            "N": 24265
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": true,
+          "resistance": {
+            "lbs": null,
+            "N": null
+          }
+        }
+      ],
       "source_page": 6
     },
     {
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "110",
+      "application": null,
       "depth": {
         "in": 11.875,
         "mm": 301.6
@@ -334,6 +647,12 @@
         "in": 1.75,
         "mm": 44.4
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 2.5,
         "kg_per_m": 3.72
@@ -350,51 +669,98 @@
         "lbs": 2460,
         "N": 10943
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 5337000,
+        "N": 23740000,
+        "derived": true
+      },
+      "shear_deflection_coefficient": 2.67,
+      "web_stiffeners_required": false,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1435,
             "N": 6383
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 1885,
             "N": 8385
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3055,
             "N": 13589
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3575,
             "N": 15902
           }
         },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3705,
             "N": 16481
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4225,
             "N": 18794
           }
         }
-      },
-      "shear_deflection_coefficient": 2.67,
-      "shear_deflection_K": {
-        "lbs": 5337000,
-        "N": 23740000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
-      },
-      "web_stiffeners_required": false,
+      ],
       "source_page": 6
     },
     {
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "210",
+      "application": null,
       "depth": {
         "in": 11.875,
         "mm": 301.6
@@ -403,6 +769,12 @@
         "in": 2.0625,
         "mm": 52.4
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 2.8,
         "kg_per_m": 4.17
@@ -419,51 +791,98 @@
         "lbs": 2610,
         "N": 11610
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 5337000,
+        "N": 23740000,
+        "derived": true
+      },
+      "shear_deflection_coefficient": 2.67,
+      "web_stiffeners_required": false,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1585,
             "N": 7050
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2105,
             "N": 9364
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3385,
             "N": 15057
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3905,
             "N": 17370
           }
         },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4050,
             "N": 18015
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4570,
             "N": 20328
           }
         }
-      },
-      "shear_deflection_coefficient": 2.67,
-      "shear_deflection_K": {
-        "lbs": 5337000,
-        "N": 23740000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
-      },
-      "web_stiffeners_required": false,
+      ],
       "source_page": 6
     },
     {
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "230",
+      "application": null,
       "depth": {
         "in": 11.875,
         "mm": 301.6
@@ -472,6 +891,12 @@
         "in": 2.3125,
         "mm": 58.7
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 3.0,
         "kg_per_m": 4.46
@@ -488,51 +913,98 @@
         "lbs": 2610,
         "N": 11610
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 5337000,
+        "N": 23740000,
+        "derived": true
+      },
+      "shear_deflection_coefficient": 2.67,
+      "web_stiffeners_required": false,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1675,
             "N": 7451
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2190,
             "N": 9742
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3800,
             "N": 16903
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4320,
             "N": 19216
           }
         },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4405,
             "N": 19594
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4925,
             "N": 21907
           }
         }
-      },
-      "shear_deflection_coefficient": 2.67,
-      "shear_deflection_K": {
-        "lbs": 5337000,
-        "N": 23740000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
-      },
-      "web_stiffeners_required": false,
+      ],
       "source_page": 6
     },
     {
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "360",
+      "application": null,
       "depth": {
         "in": 11.875,
         "mm": 301.6
@@ -541,6 +1013,12 @@
         "in": 2.3125,
         "mm": 58.7
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 3.0,
         "kg_per_m": 4.46
@@ -557,51 +1035,98 @@
         "lbs": 2690,
         "N": 11966
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 5337000,
+        "N": 23740000,
+        "derived": true
+      },
+      "shear_deflection_coefficient": 2.67,
+      "web_stiffeners_required": false,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1705,
             "N": 7584
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2225,
             "N": 9897
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3885,
             "N": 17281
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4400,
             "N": 19572
           }
         },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4740,
             "N": 21085
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5255,
             "N": 23375
           }
         }
-      },
-      "shear_deflection_coefficient": 2.67,
-      "shear_deflection_K": {
-        "lbs": 5337000,
-        "N": 23740000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
-      },
-      "web_stiffeners_required": false,
+      ],
       "source_page": 6
     },
     {
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "560",
+      "application": null,
       "depth": {
         "in": 11.875,
         "mm": 301.6
@@ -610,6 +1135,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 4.0,
         "kg_per_m": 5.95
@@ -626,51 +1157,98 @@
         "lbs": 3235,
         "N": 14390
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 6223000,
+        "N": 27681000,
+        "derived": true
+      },
+      "shear_deflection_coefficient": 2.29,
+      "web_stiffeners_required": false,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1995,
             "N": 8874
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2680,
             "N": 11921
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4735,
             "N": 21062
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5425,
             "N": 24132
           }
         },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5455,
             "N": 24265
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 6140,
             "N": 27312
           }
         }
-      },
-      "shear_deflection_coefficient": 2.29,
-      "shear_deflection_K": {
-        "lbs": 6223000,
-        "N": 27681000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
-      },
-      "web_stiffeners_required": false,
+      ],
       "source_page": 6
     },
     {
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "110",
+      "application": null,
       "depth": {
         "in": 14.0,
         "mm": 355.6
@@ -679,6 +1257,12 @@
         "in": 1.75,
         "mm": 44.4
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 2.8,
         "kg_per_m": 4.17
@@ -695,51 +1279,98 @@
         "lbs": 2935,
         "N": 13056
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 6292000,
+        "N": 27988000,
+        "derived": true
+      },
+      "shear_deflection_coefficient": 2.67,
+      "web_stiffeners_required": false,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1435,
             "N": 6383
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 1885,
             "N": 8385
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3055,
             "N": 13589
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3575,
             "N": 15902
           }
         },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3705,
             "N": 16481
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4225,
             "N": 18794
           }
         }
-      },
-      "shear_deflection_coefficient": 2.67,
-      "shear_deflection_K": {
-        "lbs": 6292000,
-        "N": 27988000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
-      },
-      "web_stiffeners_required": false,
+      ],
       "source_page": 6
     },
     {
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "210",
+      "application": null,
       "depth": {
         "in": 14.0,
         "mm": 355.6
@@ -748,6 +1379,12 @@
         "in": 2.0625,
         "mm": 52.4
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 3.1,
         "kg_per_m": 4.61
@@ -764,51 +1401,98 @@
         "lbs": 3070,
         "N": 13656
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 6292000,
+        "N": 27988000,
+        "derived": true
+      },
+      "shear_deflection_coefficient": 2.67,
+      "web_stiffeners_required": false,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1585,
             "N": 7050
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2105,
             "N": 9364
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3385,
             "N": 15057
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3905,
             "N": 17370
           }
         },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4050,
             "N": 18015
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4570,
             "N": 20328
           }
         }
-      },
-      "shear_deflection_coefficient": 2.67,
-      "shear_deflection_K": {
-        "lbs": 6292000,
-        "N": 27988000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
-      },
-      "web_stiffeners_required": false,
+      ],
       "source_page": 6
     },
     {
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "230",
+      "application": null,
       "depth": {
         "in": 14.0,
         "mm": 355.6
@@ -817,6 +1501,12 @@
         "in": 2.3125,
         "mm": 58.7
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 3.3,
         "kg_per_m": 4.91
@@ -833,51 +1523,98 @@
         "lbs": 3070,
         "N": 13656
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 6292000,
+        "N": 27988000,
+        "derived": true
+      },
+      "shear_deflection_coefficient": 2.67,
+      "web_stiffeners_required": false,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1675,
             "N": 7451
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2190,
             "N": 9742
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3800,
             "N": 16903
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4320,
             "N": 19216
           }
         },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4405,
             "N": 19594
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4925,
             "N": 21907
           }
         }
-      },
-      "shear_deflection_coefficient": 2.67,
-      "shear_deflection_K": {
-        "lbs": 6292000,
-        "N": 27988000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
-      },
-      "web_stiffeners_required": false,
+      ],
       "source_page": 6
     },
     {
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "360",
+      "application": null,
       "depth": {
         "in": 14.0,
         "mm": 355.6
@@ -886,6 +1623,12 @@
         "in": 2.3125,
         "mm": 58.7
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 3.3,
         "kg_per_m": 4.91
@@ -902,51 +1645,98 @@
         "lbs": 3085,
         "N": 13723
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 6292000,
+        "N": 27988000,
+        "derived": true
+      },
+      "shear_deflection_coefficient": 2.67,
+      "web_stiffeners_required": false,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1705,
             "N": 7584
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2225,
             "N": 9897
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3885,
             "N": 17281
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4400,
             "N": 19572
           }
         },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4740,
             "N": 21085
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5255,
             "N": 23375
           }
         }
-      },
-      "shear_deflection_coefficient": 2.67,
-      "shear_deflection_K": {
-        "lbs": 6292000,
-        "N": 27988000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
-      },
-      "web_stiffeners_required": false,
+      ],
       "source_page": 6
     },
     {
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "560",
+      "application": null,
       "depth": {
         "in": 14.0,
         "mm": 355.6
@@ -955,6 +1745,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 4.2,
         "kg_per_m": 6.25
@@ -971,51 +1767,98 @@
         "lbs": 3770,
         "N": 16770
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 7336000,
+        "N": 32632000,
+        "derived": true
+      },
+      "shear_deflection_coefficient": 2.29,
+      "web_stiffeners_required": false,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1995,
             "N": 8874
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2680,
             "N": 11921
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4735,
             "N": 21062
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5425,
             "N": 24132
           }
         },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5455,
             "N": 24265
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 6140,
             "N": 27312
           }
         }
-      },
-      "shear_deflection_coefficient": 2.29,
-      "shear_deflection_K": {
-        "lbs": 7336000,
-        "N": 32632000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
-      },
-      "web_stiffeners_required": false,
+      ],
       "source_page": 6
     },
     {
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "210",
+      "application": null,
       "depth": {
         "in": 16.0,
         "mm": 406.4
@@ -1024,6 +1867,12 @@
         "in": 2.0625,
         "mm": 52.4
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 3.3,
         "kg_per_m": 4.91
@@ -1040,51 +1889,98 @@
         "lbs": 3455,
         "N": 15369
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 7191000,
+        "N": 31987000,
+        "derived": true
+      },
+      "shear_deflection_coefficient": 2.67,
+      "web_stiffeners_required": false,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1585,
             "N": 7050
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2105,
             "N": 9364
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3385,
             "N": 15057
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3905,
             "N": 17370
           }
         },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4050,
             "N": 18015
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4570,
             "N": 20328
           }
         }
-      },
-      "shear_deflection_coefficient": 2.67,
-      "shear_deflection_K": {
-        "lbs": 7191000,
-        "N": 31987000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
-      },
-      "web_stiffeners_required": false,
+      ],
       "source_page": 6
     },
     {
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "230",
+      "application": null,
       "depth": {
         "in": 16.0,
         "mm": 406.4
@@ -1093,6 +1989,12 @@
         "in": 2.3125,
         "mm": 58.7
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 3.5,
         "kg_per_m": 5.21
@@ -1109,51 +2011,98 @@
         "lbs": 3455,
         "N": 15369
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 7191000,
+        "N": 31987000,
+        "derived": true
+      },
+      "shear_deflection_coefficient": 2.67,
+      "web_stiffeners_required": false,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1675,
             "N": 7451
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2190,
             "N": 9742
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3800,
             "N": 16903
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4320,
             "N": 19216
           }
         },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4405,
             "N": 19594
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4925,
             "N": 21907
           }
         }
-      },
-      "shear_deflection_coefficient": 2.67,
-      "shear_deflection_K": {
-        "lbs": 7191000,
-        "N": 31987000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
-      },
-      "web_stiffeners_required": false,
+      ],
       "source_page": 6
     },
     {
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "360",
+      "application": null,
       "depth": {
         "in": 16.0,
         "mm": 406.4
@@ -1162,6 +2111,12 @@
         "in": 2.3125,
         "mm": 58.7
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 3.5,
         "kg_per_m": 5.21
@@ -1178,51 +2133,98 @@
         "lbs": 3455,
         "N": 15369
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 7191000,
+        "N": 31987000,
+        "derived": true
+      },
+      "shear_deflection_coefficient": 2.67,
+      "web_stiffeners_required": false,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1705,
             "N": 7584
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2225,
             "N": 9897
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3885,
             "N": 17281
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4400,
             "N": 19572
           }
         },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4740,
             "N": 21085
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5255,
             "N": 23375
           }
         }
-      },
-      "shear_deflection_coefficient": 2.67,
-      "shear_deflection_K": {
-        "lbs": 7191000,
-        "N": 31987000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
-      },
-      "web_stiffeners_required": false,
+      ],
       "source_page": 6
     },
     {
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "560",
+      "application": null,
       "depth": {
         "in": 16.0,
         "mm": 406.4
@@ -1231,6 +2233,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 4.5,
         "kg_per_m": 6.7
@@ -1247,51 +2255,98 @@
         "lbs": 4280,
         "N": 19038
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 8384000,
+        "N": 37294000,
+        "derived": true
+      },
+      "shear_deflection_coefficient": 2.29,
+      "web_stiffeners_required": false,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1995,
             "N": 8874
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2680,
             "N": 11921
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4735,
             "N": 21062
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5425,
             "N": 24132
           }
         },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5455,
             "N": 24265
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 6140,
             "N": 27312
           }
         }
-      },
-      "shear_deflection_coefficient": 2.29,
-      "shear_deflection_K": {
-        "lbs": 8384000,
-        "N": 37294000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
-      },
-      "web_stiffeners_required": false,
+      ],
       "source_page": 6
     },
     {
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "360",
+      "application": null,
       "depth": {
         "in": 18.0,
         "mm": 457.2
@@ -1300,6 +2355,12 @@
         "in": 2.3125,
         "mm": 58.7
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 3.7,
         "kg_per_m": 5.51
@@ -1316,51 +2377,98 @@
         "lbs": 3830,
         "N": 17037
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 8090000,
+        "N": 35986000,
+        "derived": true
+      },
+      "shear_deflection_coefficient": 2.67,
+      "web_stiffeners_required": false,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1705,
             "N": 7584
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2225,
             "N": 9897
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3885,
             "N": 17281
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4400,
             "N": 19572
           }
         },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4740,
             "N": 21085
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5255,
             "N": 23375
           }
         }
-      },
-      "shear_deflection_coefficient": 2.67,
-      "shear_deflection_K": {
-        "lbs": 8090000,
-        "N": 35986000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
-      },
-      "web_stiffeners_required": false,
+      ],
       "source_page": 18
     },
     {
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "560",
+      "application": null,
       "depth": {
         "in": 18.0,
         "mm": 457.2
@@ -1369,6 +2477,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 4.8,
         "kg_per_m": 7.14
@@ -1385,51 +2499,98 @@
         "lbs": 4785,
         "N": 21285
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 9432000,
+        "N": 41956000,
+        "derived": true
+      },
+      "shear_deflection_coefficient": 2.29,
+      "web_stiffeners_required": false,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1995,
             "N": 8874
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2680,
             "N": 11921
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4735,
             "N": 21062
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5425,
             "N": 24132
           }
         },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5455,
             "N": 24265
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 6140,
             "N": 27312
           }
         }
-      },
-      "shear_deflection_coefficient": 2.29,
-      "shear_deflection_K": {
-        "lbs": 9432000,
-        "N": 41956000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
-      },
-      "web_stiffeners_required": false,
+      ],
       "source_page": 18
     },
     {
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "360",
+      "application": null,
       "depth": {
         "in": 20.0,
         "mm": 508.0
@@ -1438,6 +2599,12 @@
         "in": 2.3125,
         "mm": 58.7
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 4.0,
         "kg_per_m": 5.95
@@ -1454,51 +2621,98 @@
         "lbs": 4200,
         "N": 18683
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 8989000,
+        "N": 39985000,
+        "derived": true
+      },
+      "shear_deflection_coefficient": 2.67,
+      "web_stiffeners_required": false,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1705,
             "N": 7584
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2225,
             "N": 9897
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3885,
             "N": 17281
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4400,
             "N": 19572
           }
         },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4740,
             "N": 21085
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5255,
             "N": 23375
           }
         }
-      },
-      "shear_deflection_coefficient": 2.67,
-      "shear_deflection_K": {
-        "lbs": 8989000,
-        "N": 39985000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
-      },
-      "web_stiffeners_required": false,
+      ],
       "source_page": 18
     },
     {
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "560",
+      "application": null,
       "depth": {
         "in": 20.0,
         "mm": 508.0
@@ -1507,6 +2721,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 5.1,
         "kg_per_m": 7.59
@@ -1523,51 +2743,98 @@
         "lbs": 5280,
         "N": 23487
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 10480000,
+        "N": 46617000,
+        "derived": true
+      },
+      "shear_deflection_coefficient": 2.29,
+      "web_stiffeners_required": false,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1995,
             "N": 8874
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2680,
             "N": 11921
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4735,
             "N": 21062
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5425,
             "N": 24132
           }
         },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5455,
             "N": 24265
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 6140,
             "N": 27312
           }
         }
-      },
-      "shear_deflection_coefficient": 2.29,
-      "shear_deflection_K": {
-        "lbs": 10480000,
-        "N": 46617000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
-      },
-      "web_stiffeners_required": false,
+      ],
       "source_page": 18
     },
     {
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "560D",
+      "application": null,
       "depth": {
         "in": 22.0,
         "mm": 558.8
@@ -1576,6 +2843,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 5.6,
         "kg_per_m": 8.33
@@ -1592,42 +2865,98 @@
         "lbs": 5690,
         "N": 25310
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": null,
-          "with_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 11528000,
+        "N": 51279000,
+        "derived": true
+      },
+      "shear_deflection_coefficient": 2.29,
+      "web_stiffeners_required": true,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
+            "lbs": null,
+            "N": null
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3370,
             "N": 14991
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": null,
-          "with_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
+            "lbs": null,
+            "N": null
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 7255,
             "N": 32272
           }
         },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": null,
-          "with_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
+            "lbs": null,
+            "N": null
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 7975,
             "N": 35475
           }
         }
-      },
-      "shear_deflection_coefficient": 2.29,
-      "shear_deflection_K": {
-        "lbs": 11528000,
-        "N": 51279000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
-      },
-      "web_stiffeners_required": true,
+      ],
       "source_page": 18
     },
     {
       "manufacturer": "Weyerhaeuser",
       "product": "TJI",
       "series": "560D",
+      "application": null,
       "depth": {
         "in": 24.0,
         "mm": 609.6
@@ -1636,6 +2965,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": null,
+        "mm": null
+      },
+      "flange_material": null,
+      "web": null,
       "weight": {
         "plf": 5.8,
         "kg_per_m": 8.63
@@ -1652,36 +2987,91 @@
         "lbs": 5050,
         "N": 22464
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": null,
-          "with_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 12576000,
+        "N": 55941000,
+        "derived": true
+      },
+      "shear_deflection_coefficient": 2.29,
+      "web_stiffeners_required": true,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
+            "lbs": null,
+            "N": null
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3370,
             "N": 14991
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": null,
-          "with_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
+            "lbs": null,
+            "N": null
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 7715,
             "N": 34318
           }
         },
-        "intermediate_5.25in": {
-          "no_web_stiffeners": null,
-          "with_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": false,
+          "resistance": {
+            "lbs": null,
+            "N": null
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.25,
+            "mm": 133.3
+          },
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 8430,
             "N": 37499
           }
         }
-      },
-      "shear_deflection_coefficient": 2.29,
-      "shear_deflection_K": {
-        "lbs": 12576000,
-        "N": 55941000,
-        "note": "Derived from shear_deflection_coefficient: K = 1.2e6 * d / C (d in.)."
-      },
-      "web_stiffeners_required": true,
+      ],
       "source_page": 18
     }
   ]

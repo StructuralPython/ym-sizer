@@ -17,8 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ewp_common import (  # noqa: E402
-    RAW, DATA, check, depth_in, force, length, line_load, modulus, moment, num, page_text,
-    shear_K, stiffness_EI, stress, weight, write_json,
+    RAW, DATA, check, depth_in, ijoist, num, page_text, scl_grade, source_block, write_json,
 )
 
 SPAN_PDF = RAW / "Roseburg" / "Canadian-I-Joist-Span-Tables-LSD-0125.pdf"
@@ -41,16 +40,17 @@ LAYOUT = [
     ("16", ["40S", "400", "40", "60S", "70", "80S", "90"]),
 ]
 
-# Flange sizes from the "I-joist dimensions" figures on the same page
+# Flange width, flange thickness (in.), flange material and web, from the
+# "I-joist dimensions" figures on the same page
 FLANGES = {
-    "20": (1.75, 1.375, "LVL"),
-    "400": (2.0625, 1.375, "LVL"),
-    "40": (2.3125, 1.375, "LVL"),
-    "70": (2.3125, 1.5, "LVL"),
-    "90": (3.5, 1.5, "LVL"),
-    "40S": (2.5, 1.5, "solid sawn"),
-    "60S": (2.5, 1.5, "solid sawn"),
-    "80S": (3.5, 1.5, "solid sawn"),
+    "20": (1.75, 1.375, "LVL", "3/8 in. OSB"),
+    "400": (2.0625, 1.375, "LVL", "3/8 in. OSB"),
+    "40": (2.3125, 1.375, "LVL", "3/8 in. OSB"),
+    "70": (2.3125, 1.5, "LVL", "3/8 in. OSB"),
+    "90": (3.5, 1.5, "LVL", "7/16 in. OSB"),
+    "40S": (2.5, 1.5, "solid sawn", "3/8 in. OSB"),
+    "60S": (2.5, 1.5, "solid sawn", "3/8 in. OSB"),
+    "80S": (3.5, 1.5, "solid sawn", "3/8 in. OSB"),
 }
 
 JOIST_ROW = re.compile(
@@ -77,35 +77,36 @@ def extract_joists() -> dict:
 
     joists = []
     for (series, ei, mr, vr, vlc, k, w), (depth, _) in zip(rows, expected):
-        bf, tf, flange_type = FLANGES[series]
+        bf, tf, flange_material, web = FLANGES[series]
         joists.append(
-            {
-                "manufacturer": "Roseburg",
-                "product": "RFPI",
-                "series": f"RFPI {series}",
-                "depth": length(depth_in(depth)),
-                "flange_width": length(bf),
-                "flange_thickness": length(tf),
-                "flange_type": flange_type,
-                "weight": weight(num(w)),
-                "EI": stiffness_EI(num(ei)),
-                "M_r": moment(num(mr)),
-                "V_r": force(num(vr)),
-                "VLC": line_load(num(vlc)),
-                "shear_deflection_K": shear_K(num(k)),
-                "source_page": SPAN_PAGE,
-            }
+            ijoist(
+                manufacturer="Roseburg",
+                product="RFPI",
+                series=f"RFPI {series}",
+                depth_in=depth_in(depth),
+                flange_width_in=bf,
+                flange_thickness_in=tf,
+                flange_material=flange_material,
+                web=web,
+                weight_plf=num(w),
+                EI=num(ei),
+                M_r=num(mr),
+                V_r=num(vr),
+                VLC_plf=num(vlc),
+                K=num(k),
+                source_page=SPAN_PAGE,
+            )
         )
     return {
-        "source": {
-            "document": "Canadian RFPI-Joist Span Tables (LSD)",
-            "doc_id": "RFPCO-2305",
-            "edition": "Effective 01/2025",
-            "file": f"raw_materials/Roseburg/{SPAN_PDF.name}",
-            "page": SPAN_PAGE,
-            "table": "RFPI-Joist Design Properties - Factored Resistance Values, Standard Term",
-            "cross_checked_against": f"raw_materials/Roseburg/{GUIDE_PDF.name}, p.{GUIDE_JOIST_PAGE} (identical)",
-        },
+        "source": source_block(
+            document="Canadian RFPI-Joist Span Tables (LSD)",
+            doc_id="RFPCO-2305",
+            edition="Effective 01/2025",
+            file=f"raw_materials/Roseburg/{SPAN_PDF.name}",
+            pages=[SPAN_PAGE],
+            table="RFPI-Joist Design Properties - Factored Resistance Values, Standard Term",
+            cross_checked_against=f"raw_materials/Roseburg/{GUIDE_PDF.name}, p.{GUIDE_JOIST_PAGE} (identical)",
+        ),
         "basis": "CSA O86-14 limit states design; factored resistances, standard term load duration",
         "notes": [
             "All resistance values include the resistance factor and reliability normalization factor (K_r).",
@@ -114,7 +115,7 @@ def extract_joists() -> dict:
             "Full lateral support of the compression flange is required.",
             "VLC is the vertical load capacity when continuously supported.",
             "Deflection: delta = 5 w l^4 / (384 EI) + w l^2 / K (uniform load) or P l^3 / (48 EI) + 2 P l / K (centre-point load); w lb/in., l in.",
-            "No end or intermediate reaction resistances are published in this table.",
+            "No end or intermediate reaction resistances are published in this table, so reactions is empty.",
             "The page also carries hidden text for deep-depth RFPI 700 and RFPI 900 joists, but no values for them are shown.",
         ],
         "joists": joists,
@@ -126,6 +127,7 @@ def extract_joists() -> dict:
 # --------------------------------------------------------------------------
 
 GRADES = ["1.6E", "2.1E", "2.3E"]
+WIDTHS_IN = {"1.6E": [1.5, 1.75, 3.5, 5.25, 7.0], "2.1E": [1.5, 1.75, 3.5, 5.25, 7.0], "2.3E": [3.5, 5.25, 7.0]}
 
 # Row label (start of line on p.36) -> key
 LVL_ROWS = {
@@ -173,73 +175,57 @@ def extract_lvl() -> dict:
 
     grades = []
     for i, grade in enumerate(GRADES):
+        v = {k: vals[i] for k, vals in values.items()}
         for mill in MILLS:
-            v = {k: vals[i] for k, vals in values.items()}
             grades.append(
-                {
-                    "manufacturer": "Roseburg",
-                    "product": "RigidLam LVL",
-                    "material": "LVL",
-                    "grade": grade,
-                    "mill": mill["mill"],
-                    "species": mill["species"],
-                    "orientation": "edgewise (beam); flatwise values in *_flat",
-                    "E": modulus(v["E"], "True MOE, edgewise or flatwise."),
-                    "E_apparent": modulus(v["E_apparent"], "Apparent MOE (includes shear deflection), edgewise or flatwise."),
-                    "E_min": modulus(v["E_min"], "MOE for stability calculations."),
-                    "G": None,
-                    "f_b": stress(v["f_b"]),
-                    "f_b_flat": stress(v["f_b_flat"]),
-                    "f_t": stress(v["f_t"]),
-                    "f_cp": stress(v["f_cp"]),
-                    "f_cp_flat": stress(v["f_cp_flat"]),
-                    "f_c": stress(v["f_c"]),
-                    "f_v": stress(v["f_v"]),
-                    "f_v_flat": stress(v["f_v_flat"]),
-                    "SG": None,
-                    "f_b_size_factor": {
-                        "formula": "f_b * (d_ref / d) ** exponent",
-                        "d_ref_in": 12,
-                        "d_ref_mm": 304.8,
-                        "exponent": mill["exponent"],
-                        "exponent_published": mill["exponent_published"],
-                        "d_less_than_3.5in_factor": mill["small_depth_factor"],
-                    },
-                    "f_b_flat_size_factor": {
-                        "formula": "f_b_flat * (t_ref / t) ** exponent, for t > t_ref; use tabulated value for t <= t_ref",
-                        "t_ref_in": 1.75,
-                        "t_ref_mm": 44.45,
-                        "exponent": 0.2,
-                        "exponent_published": "1/5",
-                    },
-                    "f_t_length_factor": {
-                        "formula": "f_t * (L_ref / L) ** exponent; for L < 4 ft use 1.196",
-                        "L_ref_ft": 20,
-                        "L_ref_mm": 6096,
-                        "exponent": round(1 / 9, 4),
-                        "exponent_published": "1/9",
-                        "L_less_than_4ft_factor": 1.196,
-                    },
-                }
+                scl_grade(
+                    manufacturer="Roseburg",
+                    product="RigidLam LVL",
+                    material="LVL",
+                    grade=grade,
+                    mill=mill["mill"],
+                    species=mill["species"],
+                    orientation="beam",
+                    widths_in=WIDTHS_IN[grade],
+                    source_page=LVL_PAGE,
+                    E=(v["E"], "True MOE, edgewise or flatwise."),
+                    E_apparent=(v["E_apparent"], "Apparent MOE (includes shear deflection), edgewise or flatwise."),
+                    E_min=(v["E_min"], "MOE for stability calculations."),
+                    f_b=(v["f_b"], "Edgewise."),
+                    f_b_flat=(v["f_b_flat"], "Flatwise."),
+                    f_t=v["f_t"],
+                    f_cp=(v["f_cp"], "Edgewise."),
+                    f_cp_flat=(v["f_cp_flat"], "Flatwise."),
+                    f_c=v["f_c"],
+                    f_v=(v["f_v"], "Edgewise."),
+                    f_v_flat=(v["f_v_flat"], "Flatwise."),
+                    f_b_size_exponent=mill["exponent"],
+                    f_b_size_exponent_published=mill["exponent_published"],
+                    f_b_size_small_depth_factor=mill["small_depth_factor"],
+                    f_b_flat_size={"t_ref_in": 1.75, "exponent": 0.2, "exponent_published": "1/5"},
+                    f_t_length={"L_ref_ft": 20, "exponent": round(1 / 9, 4), "exponent_published": "1/9",
+                                "L_less_than_4ft_factor": 1.196},
+                )
             )
     return {
-        "source": {
-            "document": "Canadian Roseburg Framing System - Residential Design Guide",
-            "doc_id": "RFP_EWP_Canadian_ResidentialDesignGuide_042622",
-            "edition": "2022-04-26",
-            "file": f"raw_materials/Roseburg/{GUIDE_PDF.name}",
-            "page": LVL_PAGE,
-            "table": "RigidLam LVL - Specified Strengths",
-            "cross_checked_against": f"p.{LVL_COLUMN_PAGE} (2.1E column specified strengths: E, f_b, f_b_flat, f_c identical)",
-        },
+        "source": source_block(
+            document="Canadian Roseburg Framing System - Residential Design Guide",
+            doc_id="RFP_EWP_Canadian_ResidentialDesignGuide_042622",
+            edition="2022-04-26",
+            file=f"raw_materials/Roseburg/{GUIDE_PDF.name}",
+            pages=[LVL_PAGE],
+            table="RigidLam LVL - Specified Strengths",
+            cross_checked_against=f"p.{LVL_COLUMN_PAGE} (2.1E column specified strengths: E, f_b, f_b_flat, f_c identical)",
+        ),
         "basis": "CSA O86 limit states design; specified strengths, standard term load duration; dry service only",
         "notes": [
             "Tabulated values do not include the resistance factor.",
             "Specified strengths may be adjusted for load duration in accordance with the code, except modulus of elasticity.",
             "Each grade is listed once per producing mill because the edgewise f_b depth factor differs: (12/d)^(1/8) for Douglas fir LVL (Mill #1055), (12/d)^(1/5) for Southern pine LVL (Mill #1125). The strengths themselves are the same.",
             "For depths less than 3-1/2 in., multiply edgewise f_b by d_less_than_3.5in_factor instead of applying the depth factor.",
+            "f_b, f_cp and f_v are edgewise (beam) values; flatwise values are in f_b_flat, f_cp_flat and f_v_flat.",
             "G and SG are not published in this table.",
-            "Available widths: 1-1/2 in. and 1-3/4 in. (1.6E, 2.1E); 3-1/2, 5-1/4 and 7 in. (1.6E, 2.1E, 2.3E). Not all grades/sizes are available in all markets.",
+            "Not all grades/sizes are available in all markets.",
         ],
         "grades": grades,
     }

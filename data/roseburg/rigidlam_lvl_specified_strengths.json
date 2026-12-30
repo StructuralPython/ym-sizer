@@ -4,8 +4,11 @@
     "doc_id": "RFP_EWP_Canadian_ResidentialDesignGuide_042622",
     "edition": "2022-04-26",
     "file": "raw_materials/Roseburg/RFP_EWP_Canadian_ResidentialDesignGuide_042622_Digital (RigidLam LVL).pdf",
-    "page": 36,
+    "pages": [
+      36
+    ],
     "table": "RigidLam LVL - Specified Strengths",
+    "evaluation": null,
     "cross_checked_against": "p.43 (2.1E column specified strengths: E, f_b, f_b_flat, f_c identical)"
   },
   "basis": "CSA O86 limit states design; specified strengths, standard term load duration; dry service only",
@@ -14,8 +17,9 @@
     "Specified strengths may be adjusted for load duration in accordance with the code, except modulus of elasticity.",
     "Each grade is listed once per producing mill because the edgewise f_b depth factor differs: (12/d)^(1/8) for Douglas fir LVL (Mill #1055), (12/d)^(1/5) for Southern pine LVL (Mill #1125). The strengths themselves are the same.",
     "For depths less than 3-1/2 in., multiply edgewise f_b by d_less_than_3.5in_factor instead of applying the depth factor.",
+    "f_b, f_cp and f_v are edgewise (beam) values; flatwise values are in f_b_flat, f_cp_flat and f_v_flat.",
     "G and SG are not published in this table.",
-    "Available widths: 1-1/2 in. and 1-3/4 in. (1.6E, 2.1E); 3-1/2, 5-1/4 and 7 in. (1.6E, 2.1E, 2.3E). Not all grades/sizes are available in all markets."
+    "Not all grades/sizes are available in all markets."
   ],
   "grades": [
     {
@@ -23,9 +27,17 @@
       "product": "RigidLam LVL",
       "material": "LVL",
       "grade": "1.6E",
+      "stress_class": null,
       "mill": "1055",
       "species": "Douglas fir",
-      "orientation": "edgewise (beam); flatwise values in *_flat",
+      "orientation": "beam",
+      "widths_in": [
+        1.5,
+        1.75,
+        3.5,
+        5.25,
+        7.0
+      ],
       "E": {
         "psi": 1600000,
         "MPa": 11032,
@@ -41,40 +53,55 @@
         "MPa": 9140,
         "note": "MOE for stability calculations."
       },
-      "G": null,
+      "G": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
       "f_b": {
         "psi": 4158,
-        "MPa": 28.67
+        "MPa": 28.67,
+        "note": "Edgewise."
       },
       "f_b_flat": {
         "psi": 4064,
-        "MPa": 28.02
+        "MPa": 28.02,
+        "note": "Flatwise."
       },
       "f_t": {
         "psi": 2318,
-        "MPa": 15.98
+        "MPa": 15.98,
+        "note": null
       },
       "f_cp": {
         "psi": 1047,
-        "MPa": 7.22
+        "MPa": 7.22,
+        "note": "Edgewise."
       },
       "f_cp_flat": {
         "psi": 1177,
-        "MPa": 8.12
+        "MPa": 8.12,
+        "note": "Flatwise."
       },
       "f_c": {
         "psi": 3112,
-        "MPa": 21.46
+        "MPa": 21.46,
+        "note": null
       },
       "f_v": {
         "psi": 409,
-        "MPa": 2.82
+        "MPa": 2.82,
+        "note": "Edgewise."
       },
       "f_v_flat": {
         "psi": 198,
-        "MPa": 1.37
+        "MPa": 1.37,
+        "note": "Flatwise."
       },
-      "SG": null,
+      "SG": {
+        "value": null,
+        "note": null
+      },
       "f_b_size_factor": {
         "formula": "f_b * (d_ref / d) ** exponent",
         "d_ref_in": 12,
@@ -91,22 +118,31 @@
         "exponent_published": "1/5"
       },
       "f_t_length_factor": {
-        "formula": "f_t * (L_ref / L) ** exponent; for L < 4 ft use 1.196",
+        "formula": "f_t * (L_ref / L) ** exponent; below 4 ft use L_less_than_4ft_factor",
         "L_ref_ft": 20,
         "L_ref_mm": 6096,
         "exponent": 0.1111,
         "exponent_published": "1/9",
         "L_less_than_4ft_factor": 1.196
-      }
+      },
+      "source_page": 36
     },
     {
       "manufacturer": "Roseburg",
       "product": "RigidLam LVL",
       "material": "LVL",
       "grade": "1.6E",
+      "stress_class": null,
       "mill": "1125",
       "species": "Southern pine",
-      "orientation": "edgewise (beam); flatwise values in *_flat",
+      "orientation": "beam",
+      "widths_in": [
+        1.5,
+        1.75,
+        3.5,
+        5.25,
+        7.0
+      ],
       "E": {
         "psi": 1600000,
         "MPa": 11032,
@@ -122,40 +158,55 @@
         "MPa": 9140,
         "note": "MOE for stability calculations."
       },
-      "G": null,
+      "G": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
       "f_b": {
         "psi": 4158,
-        "MPa": 28.67
+        "MPa": 28.67,
+        "note": "Edgewise."
       },
       "f_b_flat": {
         "psi": 4064,
-        "MPa": 28.02
+        "MPa": 28.02,
+        "note": "Flatwise."
       },
       "f_t": {
         "psi": 2318,
-        "MPa": 15.98
+        "MPa": 15.98,
+        "note": null
       },
       "f_cp": {
         "psi": 1047,
-        "MPa": 7.22
+        "MPa": 7.22,
+        "note": "Edgewise."
       },
       "f_cp_flat": {
         "psi": 1177,
-        "MPa": 8.12
+        "MPa": 8.12,
+        "note": "Flatwise."
       },
       "f_c": {
         "psi": 3112,
-        "MPa": 21.46
+        "MPa": 21.46,
+        "note": null
       },
       "f_v": {
         "psi": 409,
-        "MPa": 2.82
+        "MPa": 2.82,
+        "note": "Edgewise."
       },
       "f_v_flat": {
         "psi": 198,
-        "MPa": 1.37
+        "MPa": 1.37,
+        "note": "Flatwise."
       },
-      "SG": null,
+      "SG": {
+        "value": null,
+        "note": null
+      },
       "f_b_size_factor": {
         "formula": "f_b * (d_ref / d) ** exponent",
         "d_ref_in": 12,
@@ -172,22 +223,31 @@
         "exponent_published": "1/5"
       },
       "f_t_length_factor": {
-        "formula": "f_t * (L_ref / L) ** exponent; for L < 4 ft use 1.196",
+        "formula": "f_t * (L_ref / L) ** exponent; below 4 ft use L_less_than_4ft_factor",
         "L_ref_ft": 20,
         "L_ref_mm": 6096,
         "exponent": 0.1111,
         "exponent_published": "1/9",
         "L_less_than_4ft_factor": 1.196
-      }
+      },
+      "source_page": 36
     },
     {
       "manufacturer": "Roseburg",
       "product": "RigidLam LVL",
       "material": "LVL",
       "grade": "2.1E",
+      "stress_class": null,
       "mill": "1055",
       "species": "Douglas fir",
-      "orientation": "edgewise (beam); flatwise values in *_flat",
+      "orientation": "beam",
+      "widths_in": [
+        1.5,
+        1.75,
+        3.5,
+        5.25,
+        7.0
+      ],
       "E": {
         "psi": 2100000,
         "MPa": 14479,
@@ -203,40 +263,55 @@
         "MPa": 11997,
         "note": "MOE for stability calculations."
       },
-      "G": null,
+      "G": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
       "f_b": {
         "psi": 5729,
-        "MPa": 39.5
+        "MPa": 39.5,
+        "note": "Edgewise."
       },
       "f_b_flat": {
         "psi": 5013,
-        "MPa": 34.56
+        "MPa": 34.56,
+        "note": "Flatwise."
       },
       "f_t": {
         "psi": 3245,
-        "MPa": 22.37
+        "MPa": 22.37,
+        "note": null
       },
       "f_cp": {
         "psi": 1365,
-        "MPa": 9.41
+        "MPa": 9.41,
+        "note": "Edgewise."
       },
       "f_cp_flat": {
         "psi": 1177,
-        "MPa": 8.12
+        "MPa": 8.12,
+        "note": "Flatwise."
       },
       "f_c": {
         "psi": 4788,
-        "MPa": 33.01
+        "MPa": 33.01,
+        "note": null
       },
       "f_v": {
         "psi": 539,
-        "MPa": 3.72
+        "MPa": 3.72,
+        "note": "Edgewise."
       },
       "f_v_flat": {
         "psi": 223,
-        "MPa": 1.54
+        "MPa": 1.54,
+        "note": "Flatwise."
       },
-      "SG": null,
+      "SG": {
+        "value": null,
+        "note": null
+      },
       "f_b_size_factor": {
         "formula": "f_b * (d_ref / d) ** exponent",
         "d_ref_in": 12,
@@ -253,22 +328,31 @@
         "exponent_published": "1/5"
       },
       "f_t_length_factor": {
-        "formula": "f_t * (L_ref / L) ** exponent; for L < 4 ft use 1.196",
+        "formula": "f_t * (L_ref / L) ** exponent; below 4 ft use L_less_than_4ft_factor",
         "L_ref_ft": 20,
         "L_ref_mm": 6096,
         "exponent": 0.1111,
         "exponent_published": "1/9",
         "L_less_than_4ft_factor": 1.196
-      }
+      },
+      "source_page": 36
     },
     {
       "manufacturer": "Roseburg",
       "product": "RigidLam LVL",
       "material": "LVL",
       "grade": "2.1E",
+      "stress_class": null,
       "mill": "1125",
       "species": "Southern pine",
-      "orientation": "edgewise (beam); flatwise values in *_flat",
+      "orientation": "beam",
+      "widths_in": [
+        1.5,
+        1.75,
+        3.5,
+        5.25,
+        7.0
+      ],
       "E": {
         "psi": 2100000,
         "MPa": 14479,
@@ -284,40 +368,55 @@
         "MPa": 11997,
         "note": "MOE for stability calculations."
       },
-      "G": null,
+      "G": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
       "f_b": {
         "psi": 5729,
-        "MPa": 39.5
+        "MPa": 39.5,
+        "note": "Edgewise."
       },
       "f_b_flat": {
         "psi": 5013,
-        "MPa": 34.56
+        "MPa": 34.56,
+        "note": "Flatwise."
       },
       "f_t": {
         "psi": 3245,
-        "MPa": 22.37
+        "MPa": 22.37,
+        "note": null
       },
       "f_cp": {
         "psi": 1365,
-        "MPa": 9.41
+        "MPa": 9.41,
+        "note": "Edgewise."
       },
       "f_cp_flat": {
         "psi": 1177,
-        "MPa": 8.12
+        "MPa": 8.12,
+        "note": "Flatwise."
       },
       "f_c": {
         "psi": 4788,
-        "MPa": 33.01
+        "MPa": 33.01,
+        "note": null
       },
       "f_v": {
         "psi": 539,
-        "MPa": 3.72
+        "MPa": 3.72,
+        "note": "Edgewise."
       },
       "f_v_flat": {
         "psi": 223,
-        "MPa": 1.54
+        "MPa": 1.54,
+        "note": "Flatwise."
       },
-      "SG": null,
+      "SG": {
+        "value": null,
+        "note": null
+      },
       "f_b_size_factor": {
         "formula": "f_b * (d_ref / d) ** exponent",
         "d_ref_in": 12,
@@ -334,22 +433,29 @@
         "exponent_published": "1/5"
       },
       "f_t_length_factor": {
-        "formula": "f_t * (L_ref / L) ** exponent; for L < 4 ft use 1.196",
+        "formula": "f_t * (L_ref / L) ** exponent; below 4 ft use L_less_than_4ft_factor",
         "L_ref_ft": 20,
         "L_ref_mm": 6096,
         "exponent": 0.1111,
         "exponent_published": "1/9",
         "L_less_than_4ft_factor": 1.196
-      }
+      },
+      "source_page": 36
     },
     {
       "manufacturer": "Roseburg",
       "product": "RigidLam LVL",
       "material": "LVL",
       "grade": "2.3E",
+      "stress_class": null,
       "mill": "1055",
       "species": "Douglas fir",
-      "orientation": "edgewise (beam); flatwise values in *_flat",
+      "orientation": "beam",
+      "widths_in": [
+        3.5,
+        5.25,
+        7.0
+      ],
       "E": {
         "psi": 2300000,
         "MPa": 15858,
@@ -365,40 +471,55 @@
         "MPa": 13139,
         "note": "MOE for stability calculations."
       },
-      "G": null,
+      "G": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
       "f_b": {
         "psi": 5729,
-        "MPa": 39.5
+        "MPa": 39.5,
+        "note": "Edgewise."
       },
       "f_b_flat": {
         "psi": 5729,
-        "MPa": 39.5
+        "MPa": 39.5,
+        "note": "Flatwise."
       },
       "f_t": {
         "psi": 3245,
-        "MPa": 22.37
+        "MPa": 22.37,
+        "note": null
       },
       "f_cp": {
         "psi": 1365,
-        "MPa": 9.41
+        "MPa": 9.41,
+        "note": "Edgewise."
       },
       "f_cp_flat": {
         "psi": 1177,
-        "MPa": 8.12
+        "MPa": 8.12,
+        "note": "Flatwise."
       },
       "f_c": {
         "psi": 4788,
-        "MPa": 33.01
+        "MPa": 33.01,
+        "note": null
       },
       "f_v": {
         "psi": 539,
-        "MPa": 3.72
+        "MPa": 3.72,
+        "note": "Edgewise."
       },
       "f_v_flat": {
         "psi": 221,
-        "MPa": 1.52
+        "MPa": 1.52,
+        "note": "Flatwise."
       },
-      "SG": null,
+      "SG": {
+        "value": null,
+        "note": null
+      },
       "f_b_size_factor": {
         "formula": "f_b * (d_ref / d) ** exponent",
         "d_ref_in": 12,
@@ -415,22 +536,29 @@
         "exponent_published": "1/5"
       },
       "f_t_length_factor": {
-        "formula": "f_t * (L_ref / L) ** exponent; for L < 4 ft use 1.196",
+        "formula": "f_t * (L_ref / L) ** exponent; below 4 ft use L_less_than_4ft_factor",
         "L_ref_ft": 20,
         "L_ref_mm": 6096,
         "exponent": 0.1111,
         "exponent_published": "1/9",
         "L_less_than_4ft_factor": 1.196
-      }
+      },
+      "source_page": 36
     },
     {
       "manufacturer": "Roseburg",
       "product": "RigidLam LVL",
       "material": "LVL",
       "grade": "2.3E",
+      "stress_class": null,
       "mill": "1125",
       "species": "Southern pine",
-      "orientation": "edgewise (beam); flatwise values in *_flat",
+      "orientation": "beam",
+      "widths_in": [
+        3.5,
+        5.25,
+        7.0
+      ],
       "E": {
         "psi": 2300000,
         "MPa": 15858,
@@ -446,40 +574,55 @@
         "MPa": 13139,
         "note": "MOE for stability calculations."
       },
-      "G": null,
+      "G": {
+        "psi": null,
+        "MPa": null,
+        "note": null
+      },
       "f_b": {
         "psi": 5729,
-        "MPa": 39.5
+        "MPa": 39.5,
+        "note": "Edgewise."
       },
       "f_b_flat": {
         "psi": 5729,
-        "MPa": 39.5
+        "MPa": 39.5,
+        "note": "Flatwise."
       },
       "f_t": {
         "psi": 3245,
-        "MPa": 22.37
+        "MPa": 22.37,
+        "note": null
       },
       "f_cp": {
         "psi": 1365,
-        "MPa": 9.41
+        "MPa": 9.41,
+        "note": "Edgewise."
       },
       "f_cp_flat": {
         "psi": 1177,
-        "MPa": 8.12
+        "MPa": 8.12,
+        "note": "Flatwise."
       },
       "f_c": {
         "psi": 4788,
-        "MPa": 33.01
+        "MPa": 33.01,
+        "note": null
       },
       "f_v": {
         "psi": 539,
-        "MPa": 3.72
+        "MPa": 3.72,
+        "note": "Edgewise."
       },
       "f_v_flat": {
         "psi": 221,
-        "MPa": 1.52
+        "MPa": 1.52,
+        "note": "Flatwise."
       },
-      "SG": null,
+      "SG": {
+        "value": null,
+        "note": null
+      },
       "f_b_size_factor": {
         "formula": "f_b * (d_ref / d) ** exponent",
         "d_ref_in": 12,
@@ -496,13 +639,14 @@
         "exponent_published": "1/5"
       },
       "f_t_length_factor": {
-        "formula": "f_t * (L_ref / L) ** exponent; for L < 4 ft use 1.196",
+        "formula": "f_t * (L_ref / L) ** exponent; below 4 ft use L_less_than_4ft_factor",
         "L_ref_ft": 20,
         "L_ref_mm": 6096,
         "exponent": 0.1111,
         "exponent_published": "1/9",
         "L_less_than_4ft_factor": 1.196
-      }
+      },
+      "source_page": 36
     }
   ]
 }

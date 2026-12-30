@@ -11,3 +11,5 @@ HERE = Path(__file__).resolve().parent
 
 for name in ("weyerhaeuser", "roseburg", "westfraser", "pinkwood", "nordic"):
     runpy.run_path(str(HERE / f"extract_{name}.py"), run_name="__main__")
+
+runpy.run_path(str(HERE / "check_shapes.py"), run_name="__main__")

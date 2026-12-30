@@ -4,9 +4,12 @@
     "doc_id": "24-06 SpecifierGuide CDN rev2",
     "edition": "2024-06 rev2",
     "file": "raw_materials/Pink Wood/24-06_SpecifierGuide_CDN+rev2 (PK Joists).pdf",
-    "page": 2,
+    "pages": [
+      2
+    ],
     "table": "Physical Design Properties for PKI Joists",
-    "evaluation": "CCMC 14001-R"
+    "evaluation": "CCMC 14001-R",
+    "cross_checked_against": null
   },
   "basis": "CSA O86 limit states design; factored resistances, standard term load duration",
   "notes": [
@@ -14,13 +17,14 @@
     "Maximum end reaction is based on 4 in. bearing for all joists.",
     "The guide gives K without an equation; the standard form is delta = 5 w l^4 / (384 EI) + w l^2 / K for a simple-span uniform load (w lb/in., l in.).",
     "PKI 15 appears in the series list on p.2 but has no row in the design properties table.",
-    "Flange widths come from the series list (2x3 or 2x4 flanges), not from the design properties table."
+    "Flange size, flange lumber and web come from the series list on p.2, not from the design properties table."
   ],
   "joists": [
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 10",
+      "application": null,
       "depth": {
         "in": 9.5,
         "mm": 241.3
@@ -29,6 +33,12 @@
         "in": 2.5,
         "mm": 63.5
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x3 solid sawn",
+      "web": "3/8 in. OSB",
       "weight": {
         "plf": 2.4,
         "kg_per_m": 3.57
@@ -45,58 +55,122 @@
         "lbs": 1990,
         "N": 8852
       },
-      "reactions": {
-        "end_1.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 4940000,
+        "N": 21974000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1420,
             "N": 6316
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 1800,
             "N": 8007
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1750,
             "N": 7784
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 1990,
             "N": 8852
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3465,
             "N": 15413
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3600,
             "N": 16014
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3865,
             "N": 17192
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3975,
             "N": 17682
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 4940000,
-        "N": 21974000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 10",
+      "application": null,
       "depth": {
         "in": 11.875,
         "mm": 301.6
@@ -105,6 +179,12 @@
         "in": 2.5,
         "mm": 63.5
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x3 solid sawn",
+      "web": "3/8 in. OSB",
       "weight": {
         "plf": 2.7,
         "kg_per_m": 4.02
@@ -121,58 +201,122 @@
         "lbs": 2345,
         "N": 10431
       },
-      "reactions": {
-        "end_1.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 6180000,
+        "N": 27490000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1420,
             "N": 6316
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2010,
             "N": 8941
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1830,
             "N": 8140
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2345,
             "N": 10431
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3465,
             "N": 15413
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3920,
             "N": 17437
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3985,
             "N": 17726
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4435,
             "N": 19728
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 6180000,
-        "N": 27490000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 10",
+      "application": null,
       "depth": {
         "in": 14.0,
         "mm": 355.6
@@ -181,6 +325,12 @@
         "in": 2.5,
         "mm": 63.5
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x3 solid sawn",
+      "web": "3/8 in. OSB",
       "weight": {
         "plf": 3.0,
         "kg_per_m": 4.46
@@ -197,58 +347,122 @@
         "lbs": 2650,
         "N": 11788
       },
-      "reactions": {
-        "end_1.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 7280000,
+        "N": 32383000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1420,
             "N": 6316
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2200,
             "N": 9786
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1895,
             "N": 8429
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2650,
             "N": 11788
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3465,
             "N": 15413
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4205,
             "N": 18705
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4080,
             "N": 18149
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4672,
             "N": 20782
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 7280000,
-        "N": 32383000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 20",
+      "application": null,
       "depth": {
         "in": 9.5,
         "mm": 241.3
@@ -257,6 +471,12 @@
         "in": 2.5,
         "mm": 63.5
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x3 solid sawn",
+      "web": "3/8 in. OSB",
       "weight": {
         "plf": 2.4,
         "kg_per_m": 3.57
@@ -273,58 +493,122 @@
         "lbs": 1990,
         "N": 8852
       },
-      "reactions": {
-        "end_1.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 4940000,
+        "N": 21974000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1530,
             "N": 6806
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 1800,
             "N": 8007
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1750,
             "N": 7784
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 1990,
             "N": 8852
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3465,
             "N": 15413
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3750,
             "N": 16681
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3865,
             "N": 17192
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4160,
             "N": 18505
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 4940000,
-        "N": 21974000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 20",
+      "application": null,
       "depth": {
         "in": 11.875,
         "mm": 301.6
@@ -333,6 +617,12 @@
         "in": 2.5,
         "mm": 63.5
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x3 solid sawn",
+      "web": "3/8 in. OSB",
       "weight": {
         "plf": 2.7,
         "kg_per_m": 4.02
@@ -349,58 +639,122 @@
         "lbs": 2345,
         "N": 10431
       },
-      "reactions": {
-        "end_1.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 6180000,
+        "N": 27490000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1530,
             "N": 6806
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2010,
             "N": 8941
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1830,
             "N": 8140
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2345,
             "N": 10431
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3680,
             "N": 16369
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3985,
             "N": 17726
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4095,
             "N": 18215
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4465,
             "N": 19861
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 6180000,
-        "N": 27490000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 20",
+      "application": null,
       "depth": {
         "in": 14.0,
         "mm": 355.6
@@ -409,6 +763,12 @@
         "in": 2.5,
         "mm": 63.5
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x3 solid sawn",
+      "web": "3/8 in. OSB",
       "weight": {
         "plf": 3.0,
         "kg_per_m": 4.46
@@ -425,58 +785,122 @@
         "lbs": 2650,
         "N": 11788
       },
-      "reactions": {
-        "end_1.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 7280000,
+        "N": 32383000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1530,
             "N": 6806
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2200,
             "N": 9786
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1895,
             "N": 8429
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2650,
             "N": 11788
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3875,
             "N": 17237
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4205,
             "N": 18705
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4300,
             "N": 19127
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4745,
             "N": 21107
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 7280000,
-        "N": 32383000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 20",
+      "application": null,
       "depth": {
         "in": 16.0,
         "mm": 406.4
@@ -485,6 +909,12 @@
         "in": 2.5,
         "mm": 63.5
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x3 solid sawn",
+      "web": "3/8 in. OSB",
       "weight": {
         "plf": 3.2,
         "kg_per_m": 4.76
@@ -501,58 +931,122 @@
         "lbs": 2950,
         "N": 13122
       },
-      "reactions": {
-        "end_1.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 8320000,
+        "N": 37009000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1530,
             "N": 6806
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2385,
             "N": 10609
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1955,
             "N": 8696
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2950,
             "N": 13122
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4055,
             "N": 18038
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4410,
             "N": 19617
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4500,
             "N": 20017
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5010,
             "N": 22286
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 8320000,
-        "N": 37009000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 23",
+      "application": null,
       "depth": {
         "in": 9.5,
         "mm": 241.3
@@ -561,6 +1055,12 @@
         "in": 2.5,
         "mm": 63.5
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x3 solid sawn",
+      "web": "7/16 in. OSB",
       "weight": {
         "plf": 2.8,
         "kg_per_m": 4.17
@@ -577,58 +1077,122 @@
         "lbs": 1990,
         "N": 8852
       },
-      "reactions": {
-        "end_1.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 4940000,
+        "N": 21974000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1530,
             "N": 6806
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 1800,
             "N": 8007
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1750,
             "N": 7784
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 1990,
             "N": 8852
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3465,
             "N": 15413
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3750,
             "N": 16681
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3865,
             "N": 17192
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4160,
             "N": 18505
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 4940000,
-        "N": 21974000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 23",
+      "application": null,
       "depth": {
         "in": 11.875,
         "mm": 301.6
@@ -637,6 +1201,12 @@
         "in": 2.5,
         "mm": 63.5
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x3 solid sawn",
+      "web": "7/16 in. OSB",
       "weight": {
         "plf": 3.1,
         "kg_per_m": 4.61
@@ -653,58 +1223,122 @@
         "lbs": 2345,
         "N": 10431
       },
-      "reactions": {
-        "end_1.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 6180000,
+        "N": 27490000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1530,
             "N": 6806
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2010,
             "N": 8941
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1830,
             "N": 8140
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2345,
             "N": 10431
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3680,
             "N": 16369
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3985,
             "N": 17726
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4095,
             "N": 18215
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4465,
             "N": 19861
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 6180000,
-        "N": 27490000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 23",
+      "application": null,
       "depth": {
         "in": 14.0,
         "mm": 355.6
@@ -713,6 +1347,12 @@
         "in": 2.5,
         "mm": 63.5
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x3 solid sawn",
+      "web": "7/16 in. OSB",
       "weight": {
         "plf": 3.4,
         "kg_per_m": 5.06
@@ -729,58 +1369,122 @@
         "lbs": 2650,
         "N": 11788
       },
-      "reactions": {
-        "end_1.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 7280000,
+        "N": 32383000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1530,
             "N": 6806
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2200,
             "N": 9786
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1895,
             "N": 8429
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2650,
             "N": 11788
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3875,
             "N": 17237
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4205,
             "N": 18705
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4300,
             "N": 19127
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4745,
             "N": 21107
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 7280000,
-        "N": 32383000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 23",
+      "application": null,
       "depth": {
         "in": 16.0,
         "mm": 406.4
@@ -789,6 +1493,12 @@
         "in": 2.5,
         "mm": 63.5
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x3 solid sawn",
+      "web": "7/16 in. OSB",
       "weight": {
         "plf": 3.6,
         "kg_per_m": 5.36
@@ -805,58 +1515,122 @@
         "lbs": 2950,
         "N": 13122
       },
-      "reactions": {
-        "end_1.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 8320000,
+        "N": 37009000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1530,
             "N": 6806
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2385,
             "N": 10609
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1955,
             "N": 8696
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2950,
             "N": 13122
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4055,
             "N": 18038
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4410,
             "N": 19617
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4500,
             "N": 20017
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5010,
             "N": 22286
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 8320000,
-        "N": 37009000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 35 Plus",
+      "application": null,
       "depth": {
         "in": 9.5,
         "mm": 241.3
@@ -865,6 +1639,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 solid sawn",
+      "web": "3/8 in. OSB",
       "weight": {
         "plf": 3.1,
         "kg_per_m": 4.61
@@ -881,58 +1661,122 @@
         "lbs": 1990,
         "N": 8852
       },
-      "reactions": {
-        "end_1.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 4940000,
+        "N": 21974000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1420,
             "N": 6316
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 1800,
             "N": 8007
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1750,
             "N": 7784
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 1990,
             "N": 8852
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3465,
             "N": 15413
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3600,
             "N": 16014
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3865,
             "N": 17192
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3975,
             "N": 17682
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 4940000,
-        "N": 21974000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 35 Plus",
+      "application": null,
       "depth": {
         "in": 11.875,
         "mm": 301.6
@@ -941,6 +1785,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 solid sawn",
+      "web": "3/8 in. OSB",
       "weight": {
         "plf": 3.3,
         "kg_per_m": 4.91
@@ -957,58 +1807,122 @@
         "lbs": 2345,
         "N": 10431
       },
-      "reactions": {
-        "end_1.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 6180000,
+        "N": 27490000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1420,
             "N": 6316
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2010,
             "N": 8941
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1830,
             "N": 8140
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2345,
             "N": 10431
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3465,
             "N": 15413
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3920,
             "N": 17437
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3985,
             "N": 17726
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4435,
             "N": 19728
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 6180000,
-        "N": 27490000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 35 Plus",
+      "application": null,
       "depth": {
         "in": 14.0,
         "mm": 355.6
@@ -1017,6 +1931,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 solid sawn",
+      "web": "3/8 in. OSB",
       "weight": {
         "plf": 3.6,
         "kg_per_m": 5.36
@@ -1033,58 +1953,122 @@
         "lbs": 2650,
         "N": 11788
       },
-      "reactions": {
-        "end_1.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 7280000,
+        "N": 32383000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1420,
             "N": 6316
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2200,
             "N": 9786
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1895,
             "N": 8429
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2650,
             "N": 11788
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3465,
             "N": 15413
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4205,
             "N": 18705
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4080,
             "N": 18149
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4672,
             "N": 20782
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 7280000,
-        "N": 32383000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 35 Plus",
+      "application": null,
       "depth": {
         "in": 16.0,
         "mm": 406.4
@@ -1093,6 +2077,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 solid sawn",
+      "web": "3/8 in. OSB",
       "weight": {
         "plf": 3.8,
         "kg_per_m": 5.66
@@ -1109,58 +2099,122 @@
         "lbs": 2950,
         "N": 13122
       },
-      "reactions": {
-        "end_1.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 8320000,
+        "N": 37009000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1420,
             "N": 6316
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2385,
             "N": 10609
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1930,
             "N": 8585
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2945,
             "N": 13100
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3465,
             "N": 15413
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4545,
             "N": 20217
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4175,
             "N": 18571
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4900,
             "N": 21796
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 8320000,
-        "N": 37009000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 40",
+      "application": null,
       "depth": {
         "in": 9.5,
         "mm": 241.3
@@ -1169,6 +2223,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 solid sawn",
+      "web": "3/8 in. OSB",
       "weight": {
         "plf": 3.3,
         "kg_per_m": 4.91
@@ -1185,58 +2245,122 @@
         "lbs": 2115,
         "N": 9408
       },
-      "reactions": {
-        "end_1.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 4940000,
+        "N": 21974000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1870,
             "N": 8318
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2115,
             "N": 9408
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2060,
             "N": 9163
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2115,
             "N": 9408
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4575,
             "N": 20351
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4885,
             "N": 21730
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4640,
             "N": 20640
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5045,
             "N": 22441
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 4940000,
-        "N": 21974000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 40",
+      "application": null,
       "depth": {
         "in": 11.875,
         "mm": 301.6
@@ -1245,6 +2369,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 solid sawn",
+      "web": "3/8 in. OSB",
       "weight": {
         "plf": 3.6,
         "kg_per_m": 5.36
@@ -1261,58 +2391,122 @@
         "lbs": 2565,
         "N": 11410
       },
-      "reactions": {
-        "end_1.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 6180000,
+        "N": 27490000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1965,
             "N": 8741
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2385,
             "N": 10609
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2520,
             "N": 11210
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2565,
             "N": 11410
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4775,
             "N": 21240
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5270,
             "N": 23442
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4925,
             "N": 21907
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5550,
             "N": 24688
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 6180000,
-        "N": 27490000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 40",
+      "application": null,
       "depth": {
         "in": 14.0,
         "mm": 355.6
@@ -1321,6 +2515,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 solid sawn",
+      "web": "3/8 in. OSB",
       "weight": {
         "plf": 3.8,
         "kg_per_m": 5.66
@@ -1337,58 +2537,122 @@
         "lbs": 2960,
         "N": 13167
       },
-      "reactions": {
-        "end_1.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 7280000,
+        "N": 32383000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2020,
             "N": 8985
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2620,
             "N": 11654
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2520,
             "N": 11210
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2960,
             "N": 13167
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4865,
             "N": 21641
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5625,
             "N": 25021
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5175,
             "N": 23020
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 6005,
             "N": 26712
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 7280000,
-        "N": 32383000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 40",
+      "application": null,
       "depth": {
         "in": 16.0,
         "mm": 406.4
@@ -1397,6 +2661,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 solid sawn",
+      "web": "3/8 in. OSB",
       "weight": {
         "plf": 4.0,
         "kg_per_m": 5.95
@@ -1413,58 +2683,122 @@
         "lbs": 3340,
         "N": 14857
       },
-      "reactions": {
-        "end_1.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 8320000,
+        "N": 37009000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2040,
             "N": 9074
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2840,
             "N": 12633
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2520,
             "N": 11210
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3340,
             "N": 14857
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4960,
             "N": 22063
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5960,
             "N": 26511
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5420,
             "N": 24109
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 6440,
             "N": 28647
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 8320000,
-        "N": 37009000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 40",
+      "application": null,
       "depth": {
         "in": 18.0,
         "mm": 457.2
@@ -1473,6 +2807,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 solid sawn",
+      "web": "7/16 in. OSB",
       "weight": {
         "plf": 4.6,
         "kg_per_m": 6.85
@@ -1489,58 +2829,122 @@
         "lbs": 4000,
         "N": 17793
       },
-      "reactions": {
-        "end_2.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 9360000,
+        "N": 41635000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 2.5,
+            "mm": 63.5
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2065,
             "N": 9186
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 2.5,
+            "mm": 63.5
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3250,
             "N": 14457
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2650,
             "N": 11788
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4025,
             "N": 17904
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4495,
             "N": 19995
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 6765,
             "N": 30092
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5420,
             "N": 24109
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 7845,
             "N": 34896
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 9360000,
-        "N": 41635000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 40",
+      "application": null,
       "depth": {
         "in": 20.0,
         "mm": 508.0
@@ -1549,6 +2953,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 solid sawn",
+      "web": "7/16 in. OSB",
       "weight": {
         "plf": 4.9,
         "kg_per_m": 7.29
@@ -1565,58 +2975,122 @@
         "lbs": 4230,
         "N": 18816
       },
-      "reactions": {
-        "end_2.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 10400000,
+        "N": 46262000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 2.5,
+            "mm": 63.5
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2065,
             "N": 9186
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 2.5,
+            "mm": 63.5
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3445,
             "N": 15324
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2650,
             "N": 11788
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4165,
             "N": 18527
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4495,
             "N": 19995
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 6960,
             "N": 30960
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5420,
             "N": 24109
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 7845,
             "N": 34896
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 10400000,
-        "N": 46262000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 40",
+      "application": null,
       "depth": {
         "in": 22.0,
         "mm": 558.8
@@ -1625,6 +3099,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 solid sawn",
+      "web": "7/16 in. OSB",
       "weight": {
         "plf": 5.2,
         "kg_per_m": 7.74
@@ -1641,58 +3121,122 @@
         "lbs": 4445,
         "N": 19772
       },
-      "reactions": {
-        "end_2.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 11440000,
+        "N": 50888000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 2.5,
+            "mm": 63.5
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2065,
             "N": 9186
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 2.5,
+            "mm": 63.5
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3645,
             "N": 16214
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2650,
             "N": 11788
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4315,
             "N": 19194
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4495,
             "N": 19995
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 7150,
             "N": 31805
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5420,
             "N": 24109
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 7845,
             "N": 34896
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 11440000,
-        "N": 50888000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 40",
+      "application": null,
       "depth": {
         "in": 24.0,
         "mm": 609.6
@@ -1701,6 +3245,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 solid sawn",
+      "web": "7/16 in. OSB",
       "weight": {
         "plf": 5.4,
         "kg_per_m": 8.04
@@ -1717,58 +3267,122 @@
         "lbs": 4650,
         "N": 20684
       },
-      "reactions": {
-        "end_2.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 12480000,
+        "N": 55514000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 2.5,
+            "mm": 63.5
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2065,
             "N": 9186
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 2.5,
+            "mm": 63.5
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3850,
             "N": 17126
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2650,
             "N": 11788
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4465,
             "N": 19861
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4495,
             "N": 19995
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 7325,
             "N": 32583
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5420,
             "N": 24109
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 7845,
             "N": 34896
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 12480000,
-        "N": 55514000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 50",
+      "application": null,
       "depth": {
         "in": 11.875,
         "mm": 301.6
@@ -1777,6 +3391,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 solid sawn",
+      "web": "7/16 in. OSB",
       "weight": {
         "plf": 4.0,
         "kg_per_m": 5.95
@@ -1793,58 +3413,122 @@
         "lbs": 3370,
         "N": 14991
       },
-      "reactions": {
-        "end_1.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 6180000,
+        "N": 27490000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1965,
             "N": 8741
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2385,
             "N": 10609
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2520,
             "N": 11210
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2565,
             "N": 11410
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4775,
             "N": 21240
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5270,
             "N": 23442
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4925,
             "N": 21907
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5550,
             "N": 24688
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 6180000,
-        "N": 27490000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 50",
+      "application": null,
       "depth": {
         "in": 14.0,
         "mm": 355.6
@@ -1853,6 +3537,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 solid sawn",
+      "web": "7/16 in. OSB",
       "weight": {
         "plf": 4.3,
         "kg_per_m": 6.4
@@ -1869,58 +3559,122 @@
         "lbs": 3600,
         "N": 16014
       },
-      "reactions": {
-        "end_1.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 7280000,
+        "N": 32383000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2020,
             "N": 8985
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2620,
             "N": 11654
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2520,
             "N": 11210
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2960,
             "N": 13167
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4865,
             "N": 21641
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5625,
             "N": 25021
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5175,
             "N": 23020
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 6005,
             "N": 26712
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 7280000,
-        "N": 32383000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 50",
+      "application": null,
       "depth": {
         "in": 16.0,
         "mm": 406.4
@@ -1929,6 +3683,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 solid sawn",
+      "web": "7/16 in. OSB",
       "weight": {
         "plf": 4.5,
         "kg_per_m": 6.7
@@ -1945,58 +3705,122 @@
         "lbs": 3810,
         "N": 16948
       },
-      "reactions": {
-        "end_1.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 8320000,
+        "N": 37009000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2040,
             "N": 9074
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.5,
+            "mm": 38.1
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2840,
             "N": 12633
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2520,
             "N": 11210
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3340,
             "N": 14857
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4960,
             "N": 22063
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5960,
             "N": 26511
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5420,
             "N": 24109
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 6440,
             "N": 28647
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 8320000,
-        "N": 37009000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 50",
+      "application": null,
       "depth": {
         "in": 18.0,
         "mm": 457.2
@@ -2005,6 +3829,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 solid sawn",
+      "web": "7/16 in. OSB",
       "weight": {
         "plf": 4.8,
         "kg_per_m": 7.14
@@ -2021,58 +3851,122 @@
         "lbs": 4000,
         "N": 17793
       },
-      "reactions": {
-        "end_2.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 9360000,
+        "N": 41635000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 2.5,
+            "mm": 63.5
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2065,
             "N": 9186
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 2.5,
+            "mm": 63.5
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3250,
             "N": 14457
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2650,
             "N": 11788
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4025,
             "N": 17904
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4495,
             "N": 19995
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 6765,
             "N": 30092
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5420,
             "N": 24109
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 7845,
             "N": 34896
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 9360000,
-        "N": 41635000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 50",
+      "application": null,
       "depth": {
         "in": 20.0,
         "mm": 508.0
@@ -2081,6 +3975,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 solid sawn",
+      "web": "7/16 in. OSB",
       "weight": {
         "plf": 5.1,
         "kg_per_m": 7.59
@@ -2097,58 +3997,122 @@
         "lbs": 4230,
         "N": 18816
       },
-      "reactions": {
-        "end_2.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 10400000,
+        "N": 46262000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 2.5,
+            "mm": 63.5
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2065,
             "N": 9186
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 2.5,
+            "mm": 63.5
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3445,
             "N": 15324
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2650,
             "N": 11788
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4165,
             "N": 18527
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4495,
             "N": 19995
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 6960,
             "N": 30960
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5420,
             "N": 24109
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 7845,
             "N": 34896
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 10400000,
-        "N": 46262000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 50",
+      "application": null,
       "depth": {
         "in": 22.0,
         "mm": 558.8
@@ -2157,6 +4121,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 solid sawn",
+      "web": "7/16 in. OSB",
       "weight": {
         "plf": 5.4,
         "kg_per_m": 8.04
@@ -2173,58 +4143,122 @@
         "lbs": 4445,
         "N": 19772
       },
-      "reactions": {
-        "end_2.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 11440000,
+        "N": 50888000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 2.5,
+            "mm": 63.5
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2065,
             "N": 9186
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 2.5,
+            "mm": 63.5
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3645,
             "N": 16214
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2650,
             "N": 11788
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4315,
             "N": 19194
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4495,
             "N": 19995
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 7150,
             "N": 31805
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5420,
             "N": 24109
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 7845,
             "N": 34896
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 11440000,
-        "N": 50888000
-      },
+      ],
       "source_page": 2
     },
     {
       "manufacturer": "Pinkwood",
       "product": "PKI",
       "series": "PKI 50",
+      "application": null,
       "depth": {
         "in": 24.0,
         "mm": 609.6
@@ -2233,6 +4267,12 @@
         "in": 3.5,
         "mm": 88.9
       },
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 solid sawn",
+      "web": "7/16 in. OSB",
       "weight": {
         "plf": 5.6,
         "kg_per_m": 8.33
@@ -2249,52 +4289,115 @@
         "lbs": 4650,
         "N": 20684
       },
-      "reactions": {
-        "end_2.5in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": null,
+        "N_per_mm": null
+      },
+      "shear_deflection_K": {
+        "lbs": 12480000,
+        "N": 55514000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 2.5,
+            "mm": 63.5
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2065,
             "N": 9186
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 2.5,
+            "mm": 63.5
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3850,
             "N": 17126
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2650,
             "N": 11788
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4465,
             "N": 19861
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4495,
             "N": 19995
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 7325,
             "N": 32583
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5420,
             "N": 24109
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 7845,
             "N": 34896
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 12480000,
-        "N": 55514000
-      },
+      ],
       "source_page": 2
     }
   ]

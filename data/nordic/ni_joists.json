@@ -8,15 +8,17 @@
       17,
       76
     ],
-    "table": "Nordic Joist - Design Properties"
+    "table": "Nordic Joist - Design Properties",
+    "evaluation": null,
+    "cross_checked_against": null
   },
   "basis": "CSA O86:19 limit states design; factored resistances, standard term load duration (K_D = 1.0)",
   "notes": [
     "Reactions with web_stiffeners are the published 'w/ BS' (bearing stiffener) values.",
     "Minimum bearing length is 1-3/4 in. at end bearings and 3-1/2 in. at intermediate bearings; interpolation between 1-3/4 and 4 in. (end) and 3-1/2 and 5-1/2 in. (intermediate) is permitted.",
-    "The factored vertical (bearing) linear load resistance is 2,900 lbf/ft without bearing stiffeners.",
+    "VLC is the factored vertical (bearing) linear load resistance without bearing stiffeners, 2,900 lbf/ft for all joists (note 2).",
     "Deflection: delta = 5 w l^4 / (384 EI) + w l^2 / K (uniform load) or P l^3 / (48 EI) + 2 P l / K (centre-point load); w lb/in., l in.",
-    "Flange widths are the dressed widths of the flange lumber (2x3 = 2-1/2 in., 2x4 = 3-1/2 in.); they are not printed in the design properties table."
+    "Flange width and thickness are the dressed sizes of the flange lumber (2x3 = 2-1/2 x 1-1/2 in., 2x4 = 3-1/2 x 1-1/2 in.); they are not printed in the design properties table."
   ],
   "joists": [
     {
@@ -32,7 +34,11 @@
         "in": 2.5,
         "mm": 63.5
       },
-      "flange_lumber": "2x3 S-P-F No. 2",
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x3 S-P-F No. 2",
       "web": "3/8 in. OSB",
       "weight": {
         "plf": 2.63,
@@ -50,52 +56,115 @@
         "lbs": 1770,
         "N": 7873
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
-            "lbs": 1630,
-            "N": 7251
+      "VLC": {
+        "plf": 2900,
+        "N_per_mm": 42.32
+      },
+      "shear_deflection_K": {
+        "lbs": 4940000,
+        "N": 21974000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1630,
             "N": 7251
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
-            "lbs": 1770,
-            "N": 7873
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
+            "lbs": 1630,
+            "N": 7251
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1770,
             "N": 7873
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": true,
+          "resistance": {
+            "lbs": 1770,
+            "N": 7873
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3800,
             "N": 16903
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3830,
             "N": 17037
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4060,
             "N": 18060
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4060,
             "N": 18060
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 4940000,
-        "N": 21974000
-      },
+      ],
       "source_page": 17
     },
     {
@@ -111,7 +180,11 @@
         "in": 2.5,
         "mm": 63.5
       },
-      "flange_lumber": "2x3 1950f MSR",
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x3 1950f MSR",
       "web": "3/8 in. OSB",
       "weight": {
         "plf": 2.65,
@@ -129,52 +202,115 @@
         "lbs": 1890,
         "N": 8407
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": 2900,
+        "N_per_mm": 42.32
+      },
+      "shear_deflection_K": {
+        "lbs": 4940000,
+        "N": 21974000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1850,
             "N": 8229
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 1890,
             "N": 8407
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
-            "lbs": 1890,
-            "N": 8407
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1890,
             "N": 8407
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": true,
+          "resistance": {
+            "lbs": 1890,
+            "N": 8407
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3800,
             "N": 16903
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3830,
             "N": 17037
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4150,
             "N": 18460
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4170,
             "N": 18549
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 4940000,
-        "N": 21974000
-      },
+      ],
       "source_page": 17
     },
     {
@@ -190,7 +326,11 @@
         "in": 2.5,
         "mm": 63.5
       },
-      "flange_lumber": "2x3 2100f MSR",
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x3 2100f MSR",
       "web": "3/8 in. OSB",
       "weight": {
         "plf": 2.78,
@@ -208,52 +348,115 @@
         "lbs": 1890,
         "N": 8407
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": 2900,
+        "N_per_mm": 42.32
+      },
+      "shear_deflection_K": {
+        "lbs": 4940000,
+        "N": 21974000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1850,
             "N": 8229
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 1890,
             "N": 8407
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
-            "lbs": 1890,
-            "N": 8407
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1890,
             "N": 8407
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": true,
+          "resistance": {
+            "lbs": 1890,
+            "N": 8407
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3810,
             "N": 16948
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3850,
             "N": 17126
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4160,
             "N": 18505
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4210,
             "N": 18727
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 4940000,
-        "N": 21974000
-      },
+      ],
       "source_page": 17
     },
     {
@@ -269,7 +472,11 @@
         "in": 3.5,
         "mm": 88.9
       },
-      "flange_lumber": "2x4 2100f MSR",
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 2100f MSR",
       "web": "3/8 in. OSB",
       "weight": {
         "plf": 3.27,
@@ -287,52 +494,115 @@
         "lbs": 1890,
         "N": 8407
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
-            "lbs": 1890,
-            "N": 8407
+      "VLC": {
+        "plf": 2900,
+        "N_per_mm": 42.32
+      },
+      "shear_deflection_K": {
+        "lbs": 4940000,
+        "N": 21974000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1890,
             "N": 8407
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
-            "lbs": 1890,
-            "N": 8407
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 1890,
             "N": 8407
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
+            "lbs": 1890,
+            "N": 8407
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": true,
+          "resistance": {
+            "lbs": 1890,
+            "N": 8407
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3810,
             "N": 16948
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4210,
             "N": 18727
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4240,
             "N": 18860
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4240,
             "N": 18860
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 4940000,
-        "N": 21974000
-      },
+      ],
       "source_page": 17
     },
     {
@@ -348,7 +618,11 @@
         "in": 2.5,
         "mm": 63.5
       },
-      "flange_lumber": "2x3 S-P-F No. 2",
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x3 S-P-F No. 2",
       "web": "3/8 in. OSB",
       "weight": {
         "plf": 2.71,
@@ -366,52 +640,115 @@
         "lbs": 2240,
         "N": 9964
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
-            "lbs": 1970,
-            "N": 8763
+      "VLC": {
+        "plf": 2900,
+        "N_per_mm": 42.32
+      },
+      "shear_deflection_K": {
+        "lbs": 6180000,
+        "N": 27490000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 1970,
             "N": 8763
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
-            "lbs": 2240,
-            "N": 9964
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
+            "lbs": 1970,
+            "N": 8763
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2240,
             "N": 9964
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": true,
+          "resistance": {
+            "lbs": 2240,
+            "N": 9964
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4740,
             "N": 21085
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4780,
             "N": 21262
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5070,
             "N": 22552
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5070,
             "N": 22552
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 6180000,
-        "N": 27490000
-      },
+      ],
       "source_page": 17
     },
     {
@@ -427,7 +764,11 @@
         "in": 2.5,
         "mm": 63.5
       },
-      "flange_lumber": "2x3 1950f MSR",
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x3 1950f MSR",
       "web": "3/8 in. OSB",
       "weight": {
         "plf": 2.85,
@@ -445,52 +786,115 @@
         "lbs": 2340,
         "N": 10409
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": 2900,
+        "N_per_mm": 42.32
+      },
+      "shear_deflection_K": {
+        "lbs": 6180000,
+        "N": 27490000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2010,
             "N": 8941
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2340,
             "N": 10409
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
-            "lbs": 2340,
-            "N": 10409
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2340,
             "N": 10409
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": true,
+          "resistance": {
+            "lbs": 2340,
+            "N": 10409
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4740,
             "N": 21085
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4780,
             "N": 21262
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5590,
             "N": 24866
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5640,
             "N": 25088
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 6180000,
-        "N": 27490000
-      },
+      ],
       "source_page": 17
     },
     {
@@ -506,7 +910,11 @@
         "in": 2.5,
         "mm": 63.5
       },
-      "flange_lumber": "2x3 2100f MSR",
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x3 2100f MSR",
       "web": "3/8 in. OSB",
       "weight": {
         "plf": 2.99,
@@ -524,52 +932,115 @@
         "lbs": 2480,
         "N": 11032
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": 2900,
+        "N_per_mm": 42.32
+      },
+      "shear_deflection_K": {
+        "lbs": 6180000,
+        "N": 27490000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2010,
             "N": 8941
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2340,
             "N": 10409
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2450,
             "N": 10898
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2480,
             "N": 11032
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4740,
             "N": 21085
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4850,
             "N": 21574
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5600,
             "N": 24910
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5720,
             "N": 25444
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 6180000,
-        "N": 27490000
-      },
+      ],
       "source_page": 17
     },
     {
@@ -585,7 +1056,11 @@
         "in": 3.5,
         "mm": 88.9
       },
-      "flange_lumber": "2x4 2100f MSR",
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 2100f MSR",
       "web": "3/8 in. OSB",
       "weight": {
         "plf": 3.45,
@@ -603,52 +1078,115 @@
         "lbs": 2510,
         "N": 11165
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": 2900,
+        "N_per_mm": 42.32
+      },
+      "shear_deflection_K": {
+        "lbs": 6180000,
+        "N": 27490000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2130,
             "N": 9475
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2510,
             "N": 11165
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2450,
             "N": 10898
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2510,
             "N": 11165
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4740,
             "N": 21085
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5260,
             "N": 23398
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5790,
             "N": 25755
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5790,
             "N": 25755
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 6180000,
-        "N": 27490000
-      },
+      ],
       "source_page": 17
     },
     {
@@ -664,7 +1202,11 @@
         "in": 3.5,
         "mm": 88.9
       },
-      "flange_lumber": "2x4 2400f MSR",
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 2400f MSR",
       "web": "7/16 in. OSB",
       "weight": {
         "plf": 3.75,
@@ -682,52 +1224,115 @@
         "lbs": 3040,
         "N": 13523
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": 2900,
+        "N_per_mm": 42.32
+      },
+      "shear_deflection_K": {
+        "lbs": 6180000,
+        "N": 27490000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2210,
             "N": 9831
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2340,
             "N": 10409
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2980,
             "N": 13256
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3040,
             "N": 13523
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
-            "lbs": 5300,
-            "N": 23576
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5300,
             "N": 23576
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": true,
+          "resistance": {
+            "lbs": 5300,
+            "N": 23576
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5790,
             "N": 25755
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5790,
             "N": 25755
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 6180000,
-        "N": 27490000
-      },
+      ],
       "source_page": 17
     },
     {
@@ -743,7 +1348,11 @@
         "in": 2.5,
         "mm": 63.5
       },
-      "flange_lumber": "2x3 1950f MSR",
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x3 1950f MSR",
       "web": "3/8 in. OSB",
       "weight": {
         "plf": 3.0,
@@ -761,52 +1370,115 @@
         "lbs": 2760,
         "N": 12277
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": 2900,
+        "N_per_mm": 42.32
+      },
+      "shear_deflection_K": {
+        "lbs": 7280000,
+        "N": 32383000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2090,
             "N": 9297
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2670,
             "N": 11877
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2450,
             "N": 10898
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2760,
             "N": 12277
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4940,
             "N": 21974
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4990,
             "N": 22197
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5570,
             "N": 24777
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5630,
             "N": 25043
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 7280000,
-        "N": 32383000
-      },
+      ],
       "source_page": 17
     },
     {
@@ -822,7 +1494,11 @@
         "in": 2.5,
         "mm": 63.5
       },
-      "flange_lumber": "2x3 2100f MSR",
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x3 2100f MSR",
       "web": "3/8 in. OSB",
       "weight": {
         "plf": 3.15,
@@ -840,52 +1516,115 @@
         "lbs": 2760,
         "N": 12277
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": 2900,
+        "N_per_mm": 42.32
+      },
+      "shear_deflection_K": {
+        "lbs": 7280000,
+        "N": 32383000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2120,
             "N": 9430
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2670,
             "N": 11877
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2450,
             "N": 10898
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2760,
             "N": 12277
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4960,
             "N": 22063
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5150,
             "N": 22908
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5590,
             "N": 24866
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5990,
             "N": 26645
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 7280000,
-        "N": 32383000
-      },
+      ],
       "source_page": 17
     },
     {
@@ -901,7 +1640,11 @@
         "in": 3.5,
         "mm": 88.9
       },
-      "flange_lumber": "2x4 2100f MSR",
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 2100f MSR",
       "web": "3/8 in. OSB",
       "weight": {
         "plf": 3.75,
@@ -919,52 +1662,115 @@
         "lbs": 2900,
         "N": 12900
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": 2900,
+        "N_per_mm": 42.32
+      },
+      "shear_deflection_K": {
+        "lbs": 7280000,
+        "N": 32383000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2300,
             "N": 10231
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2780,
             "N": 12366
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2530,
             "N": 11254
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2900,
             "N": 12900
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5260,
             "N": 23398
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5750,
             "N": 25577
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 6030,
             "N": 26823
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 6430,
             "N": 28602
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 7280000,
-        "N": 32383000
-      },
+      ],
       "source_page": 17
     },
     {
@@ -980,7 +1786,11 @@
         "in": 3.5,
         "mm": 88.9
       },
-      "flange_lumber": "2x4 2400f MSR",
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 2400f MSR",
       "web": "7/16 in. OSB",
       "weight": {
         "plf": 4.03,
@@ -998,52 +1808,115 @@
         "lbs": 3350,
         "N": 14902
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": 2900,
+        "N_per_mm": 42.32
+      },
+      "shear_deflection_K": {
+        "lbs": 7280000,
+        "N": 32383000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2300,
             "N": 10231
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2670,
             "N": 11877
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2980,
             "N": 13256
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3350,
             "N": 14902
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5300,
             "N": 23576
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5750,
             "N": 25577
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 6030,
             "N": 26823
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 6430,
             "N": 28602
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 7280000,
-        "N": 32383000
-      },
+      ],
       "source_page": 17
     },
     {
@@ -1059,7 +1932,11 @@
         "in": 2.5,
         "mm": 63.5
       },
-      "flange_lumber": "2x3 2100f MSR",
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x3 2100f MSR",
       "web": "3/8 in. OSB",
       "weight": {
         "plf": 3.46,
@@ -1077,52 +1954,115 @@
         "lbs": 3160,
         "N": 14056
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": 2900,
+        "N_per_mm": 42.32
+      },
+      "shear_deflection_K": {
+        "lbs": 8320000,
+        "N": 37009000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2230,
             "N": 9920
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2960,
             "N": 13167
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2450,
             "N": 10898
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3160,
             "N": 14056
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5150,
             "N": 22908
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 5430,
             "N": 24154
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5570,
             "N": 24777
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 6240,
             "N": 27757
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 8320000,
-        "N": 37009000
-      },
+      ],
       "source_page": 17
     },
     {
@@ -1138,7 +2078,11 @@
         "in": 3.5,
         "mm": 88.9
       },
-      "flange_lumber": "2x4 2100f MSR",
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 2100f MSR",
       "web": "3/8 in. OSB",
       "weight": {
         "plf": 3.95,
@@ -1156,52 +2100,115 @@
         "lbs": 3270,
         "N": 14546
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": 2900,
+        "N_per_mm": 42.32
+      },
+      "shear_deflection_K": {
+        "lbs": 8320000,
+        "N": 37009000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2450,
             "N": 10898
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3020,
             "N": 13434
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2530,
             "N": 11254
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3270,
             "N": 14546
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5750,
             "N": 25577
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 6200,
             "N": 27579
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 6250,
             "N": 27801
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 7030,
             "N": 31271
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 8320000,
-        "N": 37009000
-      },
+      ],
       "source_page": 17
     },
     {
@@ -1217,7 +2224,11 @@
         "in": 3.5,
         "mm": 88.9
       },
-      "flange_lumber": "2x4 2400f MSR",
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 2400f MSR",
       "web": "7/16 in. OSB",
       "weight": {
         "plf": 4.27,
@@ -1235,52 +2246,115 @@
         "lbs": 3680,
         "N": 16369
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": 2900,
+        "N_per_mm": 42.32
+      },
+      "shear_deflection_K": {
+        "lbs": 8320000,
+        "N": 37009000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2450,
             "N": 10898
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 2960,
             "N": 13167
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2980,
             "N": 13256
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3680,
             "N": 16369
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5750,
             "N": 25577
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 6200,
             "N": 27579
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 6250,
             "N": 27801
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 7030,
             "N": 31271
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 8320000,
-        "N": 37009000
-      },
+      ],
       "source_page": 17
     },
     {
@@ -1296,7 +2370,11 @@
         "in": 3.5,
         "mm": 88.9
       },
-      "flange_lumber": "2x4 2100f MSR",
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 2100f MSR",
       "web": "7/16 in. OSB",
       "weight": {
         "plf": 4.45,
@@ -1314,52 +2392,115 @@
         "lbs": 3730,
         "N": 16592
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": 2900,
+        "N_per_mm": 42.32
+      },
+      "shear_deflection_K": {
+        "lbs": 9360000,
+        "N": 41635000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2050,
             "N": 9119
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3000,
             "N": 13345
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2920,
             "N": 12989
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3730,
             "N": 16592
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 4920,
             "N": 21885
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 6030,
             "N": 26823
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5180,
             "N": 23042
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 6980,
             "N": 31049
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 9360000,
-        "N": 41635000
-      },
+      ],
       "source_page": 76
     },
     {
@@ -1375,7 +2516,11 @@
         "in": 3.5,
         "mm": 88.9
       },
-      "flange_lumber": "2x4 2100f MSR",
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 2100f MSR",
       "web": "7/16 in. OSB",
       "weight": {
         "plf": 4.75,
@@ -1393,52 +2538,115 @@
         "lbs": 3870,
         "N": 17215
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": 2900,
+        "N_per_mm": 42.32
+      },
+      "shear_deflection_K": {
+        "lbs": 10400000,
+        "N": 46262000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2080,
             "N": 9252
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3230,
             "N": 14368
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3000,
             "N": 13345
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3870,
             "N": 17215
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5040,
             "N": 22419
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 6500,
             "N": 28913
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5380,
             "N": 23931
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 7220,
             "N": 32116
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 10400000,
-        "N": 46262000
-      },
+      ],
       "source_page": 76
     },
     {
@@ -1454,7 +2662,11 @@
         "in": 3.5,
         "mm": 88.9
       },
-      "flange_lumber": "2x4 2100f MSR",
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 2100f MSR",
       "web": "7/16 in. OSB",
       "weight": {
         "plf": 5.05,
@@ -1472,52 +2684,115 @@
         "lbs": 3990,
         "N": 17748
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": 2900,
+        "N_per_mm": 42.32
+      },
+      "shear_deflection_K": {
+        "lbs": 11440000,
+        "N": 50888000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2120,
             "N": 9430
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3460,
             "N": 15391
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3080,
             "N": 13701
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3990,
             "N": 17748
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5150,
             "N": 22908
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 6980,
             "N": 31049
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5580,
             "N": 24821
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 7470,
             "N": 33228
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 11440000,
-        "N": 50888000
-      },
+      ],
       "source_page": 76
     },
     {
@@ -1533,7 +2808,11 @@
         "in": 3.5,
         "mm": 88.9
       },
-      "flange_lumber": "2x4 2100f MSR",
+      "flange_thickness": {
+        "in": 1.5,
+        "mm": 38.1
+      },
+      "flange_material": "2x4 2100f MSR",
       "web": "7/16 in. OSB",
       "weight": {
         "plf": 5.25,
@@ -1551,52 +2830,115 @@
         "lbs": 4100,
         "N": 18238
       },
-      "reactions": {
-        "end_1.75in": {
-          "no_web_stiffeners": {
+      "VLC": {
+        "plf": 2900,
+        "N_per_mm": 42.32
+      },
+      "shear_deflection_K": {
+        "lbs": 12480000,
+        "N": 55514000,
+        "derived": false
+      },
+      "shear_deflection_coefficient": null,
+      "web_stiffeners_required": null,
+      "reactions": [
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 2150,
             "N": 9564
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 1.75,
+            "mm": 44.4
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 3690,
             "N": 16414
           }
         },
-        "end_4in": {
-          "no_web_stiffeners": {
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 3160,
             "N": 14056
+          }
+        },
+        {
+          "type": "end",
+          "bearing_length": {
+            "in": 4,
+            "mm": 101.6
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 4100,
             "N": 18238
           }
         },
-        "intermediate_3.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5270,
             "N": 23442
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 3.5,
+            "mm": 88.9
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 7460,
             "N": 33184
           }
         },
-        "intermediate_5.5in": {
-          "no_web_stiffeners": {
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
+          },
+          "web_stiffeners": false,
+          "resistance": {
             "lbs": 5780,
             "N": 25711
+          }
+        },
+        {
+          "type": "intermediate",
+          "bearing_length": {
+            "in": 5.5,
+            "mm": 139.7
           },
-          "with_web_stiffeners": {
+          "web_stiffeners": true,
+          "resistance": {
             "lbs": 7710,
             "N": 34296
           }
         }
-      },
-      "shear_deflection_K": {
-        "lbs": 12480000,
-        "N": 55514000
-      },
+      ],
       "source_page": 76
     }
   ]

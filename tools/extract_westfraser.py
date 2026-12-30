@@ -12,15 +12,15 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ewp_common import RAW, DATA, check, modulus, num, page_text, stress, write_json  # noqa: E402
+from ewp_common import RAW, DATA, check, num, page_text, scl_grade, source_block, write_json  # noqa: E402
 
 PDF = RAW / "West Fraser" / "LVL-UsersGuide-CANADA-2025-v1.0.pdf"
 
-# (grade, stress class, page of the specified strengths table, widths covered by that section)
+# (grade, stress class, page of the specified strengths table, widths (in.) in the guide)
 SOURCES = [
-    ("2.0E", "3100Fb", 5, "1-3/4 in. and 3-1/2 in."),
-    ("1.9E", "3000Fb", 11, "1-3/4 in."),
-    ("1.8E", "3000Fb", 19, "1-3/4 in. and 3-1/2 in."),
+    ("2.0E", "3100Fb", 5, [1.75, 3.5]),
+    ("1.9E", "3000Fb", 11, [1.75]),
+    ("1.8E", "3000Fb", 19, [1.5, 1.75, 3.5]),
 ]
 # 1.8E also has a table on p.15 (1-1/2 in. section). It matches p.19 except E (see notes).
 CROSS_CHECK_1_8E_PAGE = 15
@@ -63,41 +63,34 @@ def extract() -> dict:
             )
         E_psi = round(float(v["E"]) * 10**6)
         grades.append(
-            {
-                "manufacturer": "West Fraser",
-                "product": "West Fraser LVL",
-                "material": "LVL",
-                "grade": grade,
-                "stress_class": f"{stress_class} {grade}",
-                "orientation": "beam",
-                "widths": widths,
-                "E": modulus(E_psi, notes.get("E")),
-                "G": None,
-                "f_b": stress(int(v["f_b"])),
-                "f_t": None,
-                "f_cp": stress(int(v["f_cp"]), "Joist (edgewise) orientation."),
-                "f_c": stress(int(v["f_c"])),
-                "f_v": stress(int(v["f_v"]), "Joist (edgewise) orientation."),
-                "SG": None,
-                "f_b_size_factor": {
-                    "formula": "f_b * (d_ref / d) ** exponent",
-                    "d_ref_in": 12,
-                    "d_ref_mm": 304.8,
-                    "exponent": round(1 / num(v["exponent"]), 4),
-                    "exponent_published": f"1/{v['exponent']}",
-                },
-                "source_page": page,
-            }
+            scl_grade(
+                manufacturer="West Fraser",
+                product="West Fraser LVL",
+                material="LVL",
+                grade=grade,
+                stress_class=f"{stress_class} {grade}",
+                orientation="beam",
+                widths_in=widths,
+                source_page=page,
+                E=(E_psi, notes.get("E")),
+                f_b=int(v["f_b"]),
+                f_cp=(int(v["f_cp"]), "Joist (edgewise) orientation."),
+                f_c=int(v["f_c"]),
+                f_v=(int(v["f_v"]), "Joist (edgewise) orientation."),
+                f_b_size_exponent=round(1 / num(v["exponent"]), 4),
+                f_b_size_exponent_published=f"1/{v['exponent']}",
+            )
         )
     return {
-        "source": {
-            "document": "West Fraser LVL User's Guide - Canada",
-            "doc_id": "LVL-UsersGuide-CANADA-2025-v1.0",
-            "edition": "2025-12-01",
-            "file": f"raw_materials/West Fraser/{PDF.name}",
-            "pages": [s[2] for s in SOURCES] + [CROSS_CHECK_1_8E_PAGE],
-            "table": "Specified Strengths (Standard Term)",
-        },
+        "source": source_block(
+            document="West Fraser LVL User's Guide - Canada",
+            doc_id="LVL-UsersGuide-CANADA-2025-v1.0",
+            edition="2025-12-01",
+            file=f"raw_materials/West Fraser/{PDF.name}",
+            pages=[s[2] for s in SOURCES],
+            table="Specified Strengths (Standard Term)",
+            cross_checked_against=f"1.8E: p.{CROSS_CHECK_1_8E_PAGE} (identical except E, see the 1.8E E note)",
+        ),
         "basis": "CSA O86 limit states design; specified strengths, standard term load duration",
         "notes": [
             "f_b is for a 12 in. depth; apply f_b_size_factor for other depths.",
