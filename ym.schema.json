@@ -345,7 +345,7 @@
                 ],
                 "enumDescriptions": [
                   "Deflection table. A partial: a document includes it with `_include: deflection_table`, and gives its parameters with `_include: {path: deflection_table, with: {name: value}}`. Its parameters, with their defaults. The comment on one describes it. Parameters: live_delta_span, live_abs_delta, live_ratio, dead_delta_span, dead_abs_delta, dead_ratio, total_delta_span, total_abs_delta, total_ratio, abs_delta_max.",
-                  "Design summary. A partial: a document includes it with `_include: design_summary`, and gives its parameters with `_include: {path: design_summary, with: {name: value}}`. Its parameters, with their defaults. The comment on one describes it. Parameters: abs_delta_max.",
+                  "Design summary. A partial: a document includes it with `_include: design_summary`, and gives its parameters with `_include: {path: design_summary, with: {name: value}}`. Its parameters, with their defaults. The comment on one describes it.",
                   "Forces table. A partial: a document includes it with `_include: forces_table`, and gives its parameters with `_include: {path: forces_table, with: {name: value}}`. Its parameters, with their defaults. The comment on one describes it. Parameters: v_f, v_r, v_units, v_dcr, v_combo, m_f, m_r, m_units, m_dcr, m_combo, n_f, n_r, n_units, n_dcr, n_combo, inter_dcr, inter_combo.",
                   "K values. A partial: a document includes it with `_include: k_values`, and gives its parameters with `_include: {path: k_values, with: {name: value}}`. Its parameters, with their defaults. The comment on one describes it. Parameters: F_v, F_b, F_b_neg, F_cp, E_s, K_H, K_Z, K_Z_cp, K_L, K_T, K_S, K_N, K_D, C_B."
                 ]
@@ -459,13 +459,8 @@
               "properties": {
                 "with": {
                   "type": "object",
-                  "description": "Design summary. A partial: a document includes it with `_include: design_summary`, and gives its parameters with `_include: {path: design_summary, with: {name: value}}`. Its parameters, with their defaults. The comment on one describes it. Parameters: abs_delta_max.",
-                  "properties": {
-                    "abs_delta_max": {
-                      "description": "A parameter of design_summary. Default: 10.",
-                      "default": 10
-                    }
-                  }
+                  "description": "Design summary. A partial: a document includes it with `_include: design_summary`, and gives its parameters with `_include: {path: design_summary, with: {name: value}}`. Its parameters, with their defaults. The comment on one describes it.",
+                  "properties": {}
                 }
               }
             }
@@ -653,7 +648,7 @@
             ],
             "enumDescriptions": [
               "Deflection table. A partial: a document includes it with `_include: deflection_table`, and gives its parameters with `_include: {path: deflection_table, with: {name: value}}`. Its parameters, with their defaults. The comment on one describes it. Parameters: live_delta_span, live_abs_delta, live_ratio, dead_delta_span, dead_abs_delta, dead_ratio, total_delta_span, total_abs_delta, total_ratio, abs_delta_max.",
-              "Design summary. A partial: a document includes it with `_include: design_summary`, and gives its parameters with `_include: {path: design_summary, with: {name: value}}`. Its parameters, with their defaults. The comment on one describes it. Parameters: abs_delta_max.",
+              "Design summary. A partial: a document includes it with `_include: design_summary`, and gives its parameters with `_include: {path: design_summary, with: {name: value}}`. Its parameters, with their defaults. The comment on one describes it.",
               "Forces table. A partial: a document includes it with `_include: forces_table`, and gives its parameters with `_include: {path: forces_table, with: {name: value}}`. Its parameters, with their defaults. The comment on one describes it. Parameters: v_f, v_r, v_units, v_dcr, v_combo, m_f, m_r, m_units, m_dcr, m_combo, n_f, n_r, n_units, n_dcr, n_combo, inter_dcr, inter_combo.",
               "K values. A partial: a document includes it with `_include: k_values`, and gives its parameters with `_include: {path: k_values, with: {name: value}}`. Its parameters, with their defaults. The comment on one describes it. Parameters: F_v, F_b, F_b_neg, F_cp, E_s, K_H, K_Z, K_Z_cp, K_L, K_T, K_S, K_N, K_D, C_B."
             ]
@@ -4369,6 +4364,21 @@
           "title": "Lines",
           "type": "array"
         },
+        "padding": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "$ref": "#/$defs/tablestyle.RowPadding"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Padding"
+        },
         "styles": {
           "additionalProperties": {
             "type": "string"
@@ -4419,6 +4429,21 @@
           },
           "title": "Lines",
           "type": "array"
+        },
+        "padding": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "$ref": "#/$defs/tablestyle.RowPadding"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Padding"
         }
       },
       "title": "HeaderRow",
@@ -4562,6 +4587,61 @@
         }
       },
       "title": "RowColors",
+      "type": "object"
+    },
+    "tablestyle.RowPadding": {
+      "description": "Padding for one kind of row, over `cell-padding`: only the sides given change.",
+      "properties": {
+        "top": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Top"
+        },
+        "left": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Left"
+        },
+        "right": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Right"
+        },
+        "bottom": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Bottom"
+        }
+      },
+      "title": "RowPadding",
       "type": "object"
     },
     "tablestyle.TextStyle": {
@@ -5156,7 +5236,7 @@
                     ],
                     "enumDescriptions": [
                       "Deflection table. A partial: a document includes it with `_include: deflection_table`, and gives its parameters with `_include: {path: deflection_table, with: {name: value}}`. Its parameters, with their defaults. The comment on one describes it. Parameters: live_delta_span, live_abs_delta, live_ratio, dead_delta_span, dead_abs_delta, dead_ratio, total_delta_span, total_abs_delta, total_ratio, abs_delta_max.",
-                      "Design summary. A partial: a document includes it with `_include: design_summary`, and gives its parameters with `_include: {path: design_summary, with: {name: value}}`. Its parameters, with their defaults. The comment on one describes it. Parameters: abs_delta_max.",
+                      "Design summary. A partial: a document includes it with `_include: design_summary`, and gives its parameters with `_include: {path: design_summary, with: {name: value}}`. Its parameters, with their defaults. The comment on one describes it.",
                       "Forces table. A partial: a document includes it with `_include: forces_table`, and gives its parameters with `_include: {path: forces_table, with: {name: value}}`. Its parameters, with their defaults. The comment on one describes it. Parameters: v_f, v_r, v_units, v_dcr, v_combo, m_f, m_r, m_units, m_dcr, m_combo, n_f, n_r, n_units, n_dcr, n_combo, inter_dcr, inter_combo.",
                       "K values. A partial: a document includes it with `_include: k_values`, and gives its parameters with `_include: {path: k_values, with: {name: value}}`. Its parameters, with their defaults. The comment on one describes it. Parameters: F_v, F_b, F_b_neg, F_cp, E_s, K_H, K_Z, K_Z_cp, K_L, K_T, K_S, K_N, K_D, C_B."
                     ]
@@ -5270,13 +5350,8 @@
                   "properties": {
                     "with": {
                       "type": "object",
-                      "description": "Design summary. A partial: a document includes it with `_include: design_summary`, and gives its parameters with `_include: {path: design_summary, with: {name: value}}`. Its parameters, with their defaults. The comment on one describes it. Parameters: abs_delta_max.",
-                      "properties": {
-                        "abs_delta_max": {
-                          "description": "A parameter of design_summary. Default: 10.",
-                          "default": 10
-                        }
-                      }
+                      "description": "Design summary. A partial: a document includes it with `_include: design_summary`, and gives its parameters with `_include: {path: design_summary, with: {name: value}}`. Its parameters, with their defaults. The comment on one describes it.",
+                      "properties": {}
                     }
                   }
                 }
@@ -5464,7 +5539,7 @@
                 ],
                 "enumDescriptions": [
                   "Deflection table. A partial: a document includes it with `_include: deflection_table`, and gives its parameters with `_include: {path: deflection_table, with: {name: value}}`. Its parameters, with their defaults. The comment on one describes it. Parameters: live_delta_span, live_abs_delta, live_ratio, dead_delta_span, dead_abs_delta, dead_ratio, total_delta_span, total_abs_delta, total_ratio, abs_delta_max.",
-                  "Design summary. A partial: a document includes it with `_include: design_summary`, and gives its parameters with `_include: {path: design_summary, with: {name: value}}`. Its parameters, with their defaults. The comment on one describes it. Parameters: abs_delta_max.",
+                  "Design summary. A partial: a document includes it with `_include: design_summary`, and gives its parameters with `_include: {path: design_summary, with: {name: value}}`. Its parameters, with their defaults. The comment on one describes it.",
                   "Forces table. A partial: a document includes it with `_include: forces_table`, and gives its parameters with `_include: {path: forces_table, with: {name: value}}`. Its parameters, with their defaults. The comment on one describes it. Parameters: v_f, v_r, v_units, v_dcr, v_combo, m_f, m_r, m_units, m_dcr, m_combo, n_f, n_r, n_units, n_dcr, n_combo, inter_dcr, inter_combo.",
                   "K values. A partial: a document includes it with `_include: k_values`, and gives its parameters with `_include: {path: k_values, with: {name: value}}`. Its parameters, with their defaults. The comment on one describes it. Parameters: F_v, F_b, F_b_neg, F_cp, E_s, K_H, K_Z, K_Z_cp, K_L, K_T, K_S, K_N, K_D, C_B."
                 ]

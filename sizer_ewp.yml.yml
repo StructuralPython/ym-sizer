@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=ym.schema.json
+_vars:
+  b: ~
+  d: null
+  ewp_status: True
+  manufacturer: null
+  material: null
+  grade: null
+Sizer EWP:
+  - _py:
+      source: |-
+        import jsonchain
+        if manufacturer == "weyerheauser":
+            if material == "PSL" and grade == "1.8E":
+                material_data = jsonchain.load_json(weyer_18E_psl)
+            elif material == "LSL": 
+                material_data = jsonchain.load_json(weyer_lsl)
+            elif material == "LVL":
+                material_data = jsonchain.load_json(weyer_lvl)
+        elif manufacturer = "roseburg":
+            if material 
+  - _include: design_summary

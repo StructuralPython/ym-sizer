@@ -20,6 +20,11 @@ _vars:
   K_D: 20
   C_B: 20
 Intermediate values:
+  - _py:
+      source: |-
+        import sizer.lumber_ewp as ewp
+        F_b = ewp.calc_Fb(f_b, K_T, K_H, K_D, K_S)
+        K_Z = ewp.calc_KZ(b, d, ewp=True, )
   - _table:
       data:
         - Stress Mode: Fv

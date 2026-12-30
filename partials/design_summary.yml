@@ -5,14 +5,47 @@
 
 # Its parameters, with their defaults. The comment on one describes it.
 _vars:
-  abs_delta_max: 10
-_tablestyle:
-  body:
-    text:
-      size: 9
-    rows:
-      color:
-        even: "#fafafa"
+  v_f: 1010
+  v_r: 1010
+  v_units: kN
+  v_dcr: 1010
+  v_combo: 1.0 D
+  m_f: 1010
+  m_r: 1010
+  m_units: kN-m
+  m_dcr: 1010
+  m_combo: 1.0 D
+  n_f: 1010
+  n_r: 1010
+  n_units: kN
+  n_dcr: 1010
+  n_combo: 1.0 D
+  inter_dcr: 1010
+  inter_combo: 1.0 D
+  live_delta_span: 10
+  live_abs_delta: 10
+  live_ratio: 10
+  dead_delta_span: 10
+  dead_abs_delta: 10
+  dead_ratio: 10
+  total_delta_span: 10
+  total_abs_delta: 10
+  total_ratio: 10
+  abs_delta_max: null
+  F_v: 1010
+  F_b: 1010
+  F_b_neg: 1010
+  F_cp: 1010
+  E_s: 1010
+  K_H: 20
+  K_Z: 20
+  K_Z_cp: 20
+  K_L: 20
+  K_T: 20
+  K_S: 20
+  K_N: 20
+  K_D: 20
+  C_B: 20
 Design summary:
   - _include: forces_table
   - _include: deflection_table
