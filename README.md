@@ -18,8 +18,12 @@ Python resistance calculations to CSA O86.
 | `partials/forces_table.yml` | Demand, capacity, DCR and critical combo for shear, moment, axial and interaction |
 | `partials/deflection_table.yml` | Live, dead and total load deflections |
 | `partials/k_values.yml` | Specified strengths and modification factors |
-| `py/lumber_ewp.py` | Moment, shear and perpendicular-to-grain bearing resistances |
+| `sizer/lumber_ewp.py` | CSA O86 resistances for lumber and EWP: moment, shear, bearing, compression, combined bending and axial, and K_D |
+| `sizer/wood_beam_columns.py` | `WoodBeamColumn`: demands, resistances and DCRs per load combination from beamz9000 results |
+| `sizer/beamz_results.py` | Reads factored demands and K_D out of beamz9000 results (the `_beam` block's variable or `beam.analyze()`) |
+| `sizer/section_calcs.py` | Rectangular section properties and the Euler buckling load |
 | `tests/report.yml` | Document that exercises the partials |
+| `tests/test_*.py` | Tests of the `sizer` calculations; `tests/data/` holds their beamz9000 results |
 | `data/` | EWP reference data (specified strengths, I-joist properties) as YAML; see `data/README.md` |
 | `tools/` | Scripts that extract `data/` from the manufacturer PDFs in `raw_materials/` |
 
@@ -36,6 +40,12 @@ Render one document, or build the whole project:
 ```bash
 ym convert tests/report.yml
 ym build
+```
+
+Run the calculation tests (with beamz9000 0.17 or later, pytest and PyYAML installed):
+
+```bash
+python -m pytest tests
 ```
 
 Include a partial in a document and set its parameters:

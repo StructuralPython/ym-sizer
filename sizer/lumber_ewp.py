@@ -1,5 +1,6 @@
-from math import sqrt
+from math import inf, log10, sqrt
 from typing import Optional
+from sizer.section_calcs import area_rect, euler_buckling_load, section_modulus_rect
 import forallpeople as si
 
 si.environment("structural")
@@ -105,7 +106,7 @@ def calc_Mr(F_b: float, S: float, K_Zb: float, K_L: float, phi: float = 0.9) -> 
     return phi * F_b * S * K_Zb * K_L
 
 
-def calc_Vr(F_v: float, A_n: float, K_Zv: float, K_L: float, phi: float = 0.9) -> float:
+def calc_Vr(F_v: float, A_n: float, K_Zv: float, phi: float = 0.9) -> float:
     """
     Returns M_r for lumber and EWP as determined by Cl. 6.5.3.1
     'F_v': bending resistance
@@ -284,3 +285,203 @@ def calc_KB(L_b: float) -> float:
     then the implementation can be updated.
     """
     return 1.0
+
+
+def calculate_compressive_resistance(
+    b: float,
+    d: float,
+    f_c: float,
+    E_05: float,
+    L: float,
+    L_x: float,
+    L_y: float,
+    k_x: float = 1.0,
+    k_y: float = 1.0,
+    K_D: float = 1.0,
+    K_H: float = 1.0,
+    K_S: float = 1.0,
+    K_T: float = 1.0,
+    phi: float = 0.8,
+    ewp: bool = True,
+) -> float:
+    """
+    Returns the compressive resistance parallel to grain, P_r, of a rectangular lumber
+    or EWP member (EWP IS ASSUMED, which affects K_Zc) about its governing axis.
+
+    'b': Member width (MUST BE millimeters)
+    'd': Member depth (MUST BE millimeters)
+    'f_c': Compressive strength parallel to grain; Must be MPa
+    'E_05': 5th percentile elastic modulus; Must be MPa
+    'L': Overall member length (MUST BE millimeters), used for the EWP size factor
+    'L_x': Unsupported length for buckling about the x-axis (in the direction of 'd')
+    'L_y': Unsupported length for buckling about the y-axis (in the direction of 'b')
+    'k_x', 'k_y': Effective length factors about each axis
+    'ewp': if True, the member volume size factor is used, see calc_KZc_volume()
+    """
+    A = area_rect(b, d)
+    F_c = calc_Fc(f_c, K_T, K_H, K_D, K_S)
+    P_r_axes = []
+    for depth, unsupported_length, k in ((d, L_x, k_x), (b, L_y, k_y)):
+        if ewp:
+            K_Zc = calc_KZc_volume(b, d, L)
+        else:
+            K_Zc = calc_KZc(depth, unsupported_length)
+        C_c = calc_Cc(unsupported_length, depth, k)
+        K_C = calc_KC(F_c, K_Zc, C_c, E_05, K_S, K_T)
+        P_r_axes.append(calc_Pr(F_c, A, K_Zc, K_C, phi))
+    return min(P_r_axes)
+
+
+def calc_Pr(F_c: float, A: float, K_Zc: float, K_C: float, phi: float = 0.8) -> float:
+    """
+    Returns P_r for lumber and EWP as determined by Cl. 6.5.5
+    'F_c': compressive resistance parallel to grain
+    'A': gross cross-sectional area
+    'K_Zc': size factor
+    'K_C': slenderness factor
+    'phi': material resistance factor
+    """
+    return phi * F_c * A * K_Zc * K_C
+
+
+def calc_Fc(
+    f_c: float, K_T: float = 1.0, K_H: float = 1.0, K_D: float = 1.0, K_S: float = 1.0
+) -> float:
+    """
+    Returns F_c as per cl. 6.5.5
+    """
+    return f_c * K_T * K_H * K_D * K_S
+
+
+def calc_Cc(L: float, depth: float, k: float = 1.0) -> float:
+    """
+    Returns the slenderness ratio of a rectangular member as per cl. 6.5.5
+
+    'L': unsupported length for the axis under consideration
+    'depth': member dimension in the direction of buckling
+    'k': effective length factor
+    """
+    return k * L / depth
+
+
+def calc_KZc(depth: float, L: float) -> float:
+    """
+    Returns the sawn lumber size factor for compression parallel to grain as per cl. 6.5.5
+
+    'depth': member dimension in the direction of buckling (MUST BE millimeters)
+    'L': unsupported length associated with 'depth' (MUST BE millimeters)
+    """
+    return min(6.3 * (depth * L) ** -0.13, 1.3)
+
+
+def calc_KZc_volume(b: float, d: float, L: float) -> float:
+    """
+    Returns the volume-based size factor for compression parallel to grain, K_Zcg, which is
+    the glulam expression of cl. 7.5.8.
+    Dimensions MUST BE millimeters.
+
+    Also applied to EWP in calculate_compressive_resistance() because it does not exceed 1.0.
+    EWP size factors are proprietary to some products: VERIFY against the product's
+    evaluation report.
+    """
+    volume = b * d * L / 1e9  # m3
+    return min(0.68 * volume**-0.13, 1.0)
+
+
+def calc_KC(
+    F_c: float,
+    K_Zc: float,
+    C_c: float,
+    E_05: float,
+    K_S: float = 1.0,
+    K_T: float = 1.0,
+) -> float:
+    """
+    Returns the slenderness factor for compression members as per cl. 6.5.5 and cl. 7.5.8.
+
+    Returns 0 when the slenderness ratio, 'C_c', exceeds the permitted maximum of 50.
+    """
+    if C_c > 50:
+        return 0.0
+    return (1 + (F_c * K_Zc * C_c**3) / (35 * E_05 * K_S * K_T)) ** -1
+
+
+def calc_PE(
+    E_05: float,
+    I: float,
+    L: float,
+    k: float = 1.0,
+    K_S: float = 1.0,
+    K_T: float = 1.0,
+) -> float:
+    """
+    Returns the Euler buckling load, P_E, used to amplify the moment in the combined
+    bending and axial check (Cl. 6.5.9 and Cl. 7.5.12).
+
+    'I': moment of inertia about the axis of the applied moment
+    'L': unsupported length in the plane of the applied moment
+    """
+    return euler_buckling_load(L, E_05 * K_S * K_T, I, k)
+
+
+def calc_axial_bending_interaction(
+    P_f: float, P_r: float, M_f: float, M_r: float, P_E: float
+) -> float:
+    """
+    Returns the combined bending and axial COMPRESSION ratio (Cl. 6.5.9 and Cl. 7.5.12):
+
+        (P_f / P_r)**2 + (M_f / M_r) * 1 / (1 - P_f / P_E)
+
+    'P_f' and 'M_f' are magnitudes (i.e. not negative). Returns math.inf if there is no
+    resistance, or if 'P_f' reaches the Euler buckling load, 'P_E'.
+    """
+    if P_f < 0 or M_f < 0:
+        raise ValueError(f"P_f and M_f must be magnitudes, not {P_f=}, {M_f=}")
+    if P_r <= 0 or M_r <= 0 or P_f >= P_E:
+        return inf
+    return (P_f / P_r) ** 2 + (M_f / M_r) / (1 - P_f / P_E)
+
+
+def calc_KD(P_L: float, P_S: float, short_term: bool = False) -> float:
+    """
+    Returns the load duration factor as per cl. 5.3.2
+
+    'P_L': specified (unfactored) long-term load
+    'P_S': specified (unfactored) standard-term load, see calc_PS()
+    'short_term': True if the load combination includes short-term loads
+    """
+    if short_term:
+        return 1.15
+    if P_S <= 0:
+        return 0.65
+    if P_L <= P_S:
+        return 1.0
+    return max(1.0 - 0.50 * log10(P_L / P_S), 0.65)
+
+
+def calc_PS(standard_loads: list[float]) -> float:
+    """
+    Returns the specified standard-term load, P_S, as per cl. 5.3.2: the largest of the
+    loads acting alone or with half of the others (e.g. S, L, S + 0.5L, or 0.5S + L)
+
+    'standard_loads': the magnitude of each specified standard-term load
+    """
+    if not standard_loads:
+        return 0.0
+    largest = max(standard_loads)
+    return largest + 0.5 * (sum(standard_loads) - largest)
+
+
+def calc_Qr_from_published(
+    Q_r: float, L_b_published: Optional[float] = None, L_b: Optional[float] = None
+) -> float:
+    """
+    Returns the bearing resistance at a bearing length of 'L_b', back-calculated from a
+    published resistance, 'Q_r', at a bearing length of 'L_b_published'.
+
+    The resistance reduces in proportion to the bearing length but is not increased above
+    'Q_r' for longer bearings. If either length is None, 'Q_r' is returned.
+    """
+    if L_b_published is None or L_b is None:
+        return Q_r
+    return Q_r * min(L_b / L_b_published, 1.0)
