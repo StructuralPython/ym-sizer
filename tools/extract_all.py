@@ -1,4 +1,4 @@
-"""Regenerate every data/ JSON file from the PDFs in raw_materials/.
+"""Regenerate every data/ YAML file from the PDFs in raw_materials/.
 
 Usage (needs pdfplumber: pip install -r tools/requirements.txt):
     python tools/extract_all.py

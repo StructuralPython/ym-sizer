@@ -1,8 +1,8 @@
-"""Extract Nordic Joist design properties (Canada) into JSON.
+"""Extract Nordic Joist design properties (Canada) into YAML.
 
 Source: raw_materials/Nordic/NS-GT3-CA-en_Nordic_Joist_Technical_Guide_2024-08-01_0.pdf
         p.17 (residential, NI-20 to NI-90) and p.76 (light-commercial, NI-80x)
-Output: data/nordic/ni_joists.json
+Output: data/nordic/ni_joists.yml
 
 Usage (needs pdfplumber, a dev-only dependency):
     python tools/extract_nordic.py
@@ -14,7 +14,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ewp_common import (  # noqa: E402
-    RAW, DATA, check, depth_in, ijoist, num, page_text, reaction_pair, source_block, write_json,
+    RAW, DATA, check, depth_in, ijoist, num, page_text, reaction_pair, source_block, write_yaml,
 )
 
 PDF = RAW / "Nordic" / "NS-GT3-CA-en_Nordic_Joist_Technical_Guide_2024-08-01_0.pdf"
@@ -109,4 +109,4 @@ def extract() -> dict:
 
 
 if __name__ == "__main__":
-    write_json(DATA / "nordic" / "ni_joists.json", extract())
+    write_yaml(DATA / "nordic" / "ni_joists.yml", extract())

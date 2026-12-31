@@ -1,1 +1,2 @@
 pdfplumber>=0.11
+pyyaml>=6

@@ -1,10 +1,10 @@
-"""Extract Roseburg (Canada) design values into JSON.
+"""Extract Roseburg (Canada) design values into YAML.
 
 Sources (raw_materials/Roseburg/):
-  - Canadian-I-Joist-Span-Tables-LSD-0125.pdf, p.2               -> data/roseburg/rfpi_joists.json
+  - Canadian-I-Joist-Span-Tables-LSD-0125.pdf, p.2               -> data/roseburg/rfpi_joists.yml
     (cross-checked against the same table in the Residential Design Guide, p.8)
   - RFP_EWP_Canadian_ResidentialDesignGuide_042622_Digital (RigidLam LVL).pdf, p.36
-                                                                  -> data/roseburg/rigidlam_lvl_specified_strengths.json
+                                                                  -> data/roseburg/rigidlam_lvl_specified_strengths.yml
     (2.1E cross-checked against the column specified strengths on p.43)
 
 Usage (needs pdfplumber, a dev-only dependency):
@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ewp_common import (  # noqa: E402
-    RAW, DATA, check, depth_in, ijoist, num, page_text, scl_grade, source_block, write_json,
+    RAW, DATA, check, depth_in, ijoist, num, page_text, scl_grade, source_block, write_yaml,
 )
 
 SPAN_PDF = RAW / "Roseburg" / "Canadian-I-Joist-Span-Tables-LSD-0125.pdf"
@@ -232,5 +232,5 @@ def extract_lvl() -> dict:
 
 
 if __name__ == "__main__":
-    write_json(DATA / "roseburg" / "rfpi_joists.json", extract_joists())
-    write_json(DATA / "roseburg" / "rigidlam_lvl_specified_strengths.json", extract_lvl())
+    write_yaml(DATA / "roseburg" / "rfpi_joists.yml", extract_joists())
+    write_yaml(DATA / "roseburg" / "rigidlam_lvl_specified_strengths.yml", extract_lvl())

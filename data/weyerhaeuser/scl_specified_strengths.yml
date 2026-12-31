@@ -1,0 +1,349 @@
+source:
+  document: Trus Joist Beam, Header, and Column Specifier's Guide (W. Canada)
+  doc_id: TJ-9505
+  edition: April 2023
+  file: raw_materials/Weyerheauser/TJ-9505 (LVL PSL LSL).pdf
+  pages:
+  - 4
+  table: Specified Strengths and Moduli of Elasticity (Standard Term)
+  evaluation: null
+  cross_checked_against: null
+basis: CSA O86 limit states design; specified strengths, standard term load duration; dry service only
+notes:
+- To obtain factored resistances, apply the appropriate formulae from CSA O86 to the specified strengths shown.
+- f_b is for a 12 in. depth; apply f_b_size_factor for other depths.
+- f_t has been adjusted to reflect the volume effects for most standard applications.
+- SG is the equivalent specific gravity for lateral connection design only.
+- 'E is the modulus used with a separate shear deflection term: delta = 270 w L^4 / (E b d^3) + 28.8 w L^2 / (E b d) (simple span UDL; w plf, L ft, b and d in., E psi).'
+- widths_in lists the beam widths in the Factored Resistances table; null where none are tabulated (1.8E PSL column).
+grades:
+- manufacturer: Weyerhaeuser
+  product: TimberStrand LSL
+  material: LSL
+  grade: 1.55E
+  stress_class: null
+  mill: null
+  species: null
+  orientation: beam
+  widths_in:
+  - 1.75
+  - 3.5
+  E:
+    psi: 1550000
+    MPa: 10687
+    note: null
+  E_apparent:
+    psi: null
+    MPa: null
+    note: null
+  E_min:
+    psi: null
+    MPa: null
+    note: null
+  G:
+    psi: 96875
+    MPa: 668
+    note: null
+  f_b:
+    psi: 4295
+    MPa: 29.61
+    note: null
+  f_b_flat:
+    psi: null
+    MPa: null
+    note: null
+  f_t:
+    psi: 1975
+    MPa: 13.62
+    note: Value accounts for large hole capabilities. See Allowable Holes on page 12.
+  f_cp:
+    psi: 1635
+    MPa: 11.27
+    note: null
+  f_cp_flat:
+    psi: null
+    MPa: null
+    note: null
+  f_c:
+    psi: 3465
+    MPa: 23.89
+    note: null
+  f_v:
+    psi: 575
+    MPa: 3.96
+    note: Value accounts for large hole capabilities. See Allowable Holes on page 12.
+  f_v_flat:
+    psi: null
+    MPa: null
+    note: null
+  SG:
+    value: 0.5
+    note: Specific gravity of 0.58 may be used for bolts installed perpendicular to face and loaded perpendicular to grain.
+  f_b_size_factor:
+    formula: f_b * (d_ref / d) ** exponent
+    d_ref_in: 12
+    d_ref_mm: 304.8
+    exponent: 0.092
+    exponent_published: '0.092'
+    d_less_than_3.5in_factor: null
+  f_b_flat_size_factor:
+    formula: null
+    t_ref_in: null
+    t_ref_mm: null
+    exponent: null
+    exponent_published: null
+  f_t_length_factor:
+    formula: null
+    L_ref_ft: null
+    L_ref_mm: null
+    exponent: null
+    exponent_published: null
+    L_less_than_4ft_factor: null
+  source_page: 4
+- manufacturer: Weyerhaeuser
+  product: Microllam LVL
+  material: LVL
+  grade: 2.0E
+  stress_class: null
+  mill: null
+  species: null
+  orientation: beam
+  widths_in:
+  - 1.75
+  E:
+    psi: 2000000
+    MPa: 13790
+    note: null
+  E_apparent:
+    psi: null
+    MPa: null
+    note: null
+  E_min:
+    psi: null
+    MPa: null
+    note: null
+  G:
+    psi: 125000
+    MPa: 862
+    note: null
+  f_b:
+    psi: 4805
+    MPa: 33.13
+    note: null
+  f_b_flat:
+    psi: null
+    MPa: null
+    note: null
+  f_t:
+    psi: 2870
+    MPa: 19.79
+    note: null
+  f_cp:
+    psi: 1365
+    MPa: 9.41
+    note: null
+  f_cp_flat:
+    psi: null
+    MPa: null
+    note: null
+  f_c:
+    psi: 4005
+    MPa: 27.61
+    note: null
+  f_v:
+    psi: 530
+    MPa: 3.65
+    note: null
+  f_v_flat:
+    psi: null
+    MPa: null
+    note: null
+  SG:
+    value: 0.5
+    note: null
+  f_b_size_factor:
+    formula: f_b * (d_ref / d) ** exponent
+    d_ref_in: 12
+    d_ref_mm: 304.8
+    exponent: 0.136
+    exponent_published: '0.136'
+    d_less_than_3.5in_factor: null
+  f_b_flat_size_factor:
+    formula: null
+    t_ref_in: null
+    t_ref_mm: null
+    exponent: null
+    exponent_published: null
+  f_t_length_factor:
+    formula: null
+    L_ref_ft: null
+    L_ref_mm: null
+    exponent: null
+    exponent_published: null
+    L_less_than_4ft_factor: null
+  source_page: 4
+- manufacturer: Weyerhaeuser
+  product: Parallam PSL
+  material: PSL
+  grade: 1.8E
+  stress_class: null
+  mill: null
+  species: null
+  orientation: column
+  widths_in: null
+  E:
+    psi: 1800000
+    MPa: 12411
+    note: null
+  E_apparent:
+    psi: null
+    MPa: null
+    note: null
+  E_min:
+    psi: null
+    MPa: null
+    note: null
+  G:
+    psi: 112500
+    MPa: 776
+    note: null
+  f_b:
+    psi: 4435
+    MPa: 30.58
+    note: Value shown is for plank orientation.
+  f_b_flat:
+    psi: null
+    MPa: null
+    note: null
+  f_t:
+    psi: 3245
+    MPa: 22.37
+    note: null
+  f_cp:
+    psi: 990
+    MPa: 6.83
+    note: Value shown is for plank orientation.
+  f_cp_flat:
+    psi: null
+    MPa: null
+    note: null
+  f_c:
+    psi: 3990
+    MPa: 27.51
+    note: null
+  f_v:
+    psi: 355
+    MPa: 2.45
+    note: Value shown is for plank orientation.
+  f_v_flat:
+    psi: null
+    MPa: null
+    note: null
+  SG:
+    value: 0.5
+    note: null
+  f_b_size_factor:
+    formula: f_b * (d_ref / d) ** exponent
+    d_ref_in: 12
+    d_ref_mm: 304.8
+    exponent: 0.111
+    exponent_published: '0.111'
+    d_less_than_3.5in_factor: null
+  f_b_flat_size_factor:
+    formula: null
+    t_ref_in: null
+    t_ref_mm: null
+    exponent: null
+    exponent_published: null
+  f_t_length_factor:
+    formula: null
+    L_ref_ft: null
+    L_ref_mm: null
+    exponent: null
+    exponent_published: null
+    L_less_than_4ft_factor: null
+  source_page: 4
+- manufacturer: Weyerhaeuser
+  product: Parallam PSL
+  material: PSL
+  grade: 2.2E
+  stress_class: null
+  mill: null
+  species: null
+  orientation: beam
+  widths_in:
+  - 3.5
+  - 5.25
+  - 7.0
+  E:
+    psi: 2200000
+    MPa: 15168
+    note: null
+  E_apparent:
+    psi: null
+    MPa: null
+    note: null
+  E_min:
+    psi: null
+    MPa: null
+    note: null
+  G:
+    psi: 137500
+    MPa: 948
+    note: null
+  f_b:
+    psi: 5360
+    MPa: 36.96
+    note: null
+  f_b_flat:
+    psi: null
+    MPa: null
+    note: null
+  f_t:
+    psi: 3750
+    MPa: 25.86
+    note: null
+  f_cp:
+    psi: 1135
+    MPa: 7.83
+    note: null
+  f_cp_flat:
+    psi: null
+    MPa: null
+    note: null
+  f_c:
+    psi: 4630
+    MPa: 31.92
+    note: For column applications, use a specified strength of 800 psi. Alternatively, refer to CCMC 11161-R, Table 4.4.1, footnote 9.
+  f_v:
+    psi: 540
+    MPa: 3.72
+    note: null
+  f_v_flat:
+    psi: null
+    MPa: null
+    note: null
+  SG:
+    value: 0.5
+    note: null
+  f_b_size_factor:
+    formula: f_b * (d_ref / d) ** exponent
+    d_ref_in: 12
+    d_ref_mm: 304.8
+    exponent: 0.111
+    exponent_published: '0.111'
+    d_less_than_3.5in_factor: null
+  f_b_flat_size_factor:
+    formula: null
+    t_ref_in: null
+    t_ref_mm: null
+    exponent: null
+    exponent_published: null
+  f_t_length_factor:
+    formula: null
+    L_ref_ft: null
+    L_ref_mm: null
+    exponent: null
+    exponent_published: null
+    L_less_than_4ft_factor: null
+  source_page: 4

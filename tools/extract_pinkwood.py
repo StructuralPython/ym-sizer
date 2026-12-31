@@ -1,7 +1,7 @@
-"""Extract Pinkwood PKI joist design properties (Canada) into JSON.
+"""Extract Pinkwood PKI joist design properties (Canada) into YAML.
 
 Source: raw_materials/Pink Wood/24-06_SpecifierGuide_CDN+rev2 (PK Joists).pdf, p.2
-Output: data/pinkwood/pki_joists.json
+Output: data/pinkwood/pki_joists.yml
 
 Usage (needs pdfplumber, a dev-only dependency):
     python tools/extract_pinkwood.py
@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ewp_common import (  # noqa: E402
-    RAW, DATA, check, depth_in, ijoist, num, page_text, reaction_pair, source_block, write_json,
+    RAW, DATA, check, depth_in, ijoist, num, page_text, reaction_pair, source_block, write_yaml,
 )
 
 PDF = RAW / "Pink Wood" / "24-06_SpecifierGuide_CDN+rev2 (PK Joists).pdf"
@@ -108,4 +108,4 @@ def extract() -> dict:
 
 
 if __name__ == "__main__":
-    write_json(DATA / "pinkwood" / "pki_joists.json", extract())
+    write_yaml(DATA / "pinkwood" / "pki_joists.yml", extract())

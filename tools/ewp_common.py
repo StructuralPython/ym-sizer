@@ -4,12 +4,12 @@ Every quantity is stored as published (imperial) alongside its conversion to the
 units used by sizer/lumber_ewp.py (N, mm, MPa).
 """
 
-import json
 import re
 from collections import defaultdict
 from pathlib import Path
 
 import pdfplumber
+import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "raw_materials"
@@ -306,9 +306,11 @@ def scl_grade(
     }
 
 
-def write_json(path: Path, data: dict) -> None:
+def write_yaml(path: Path, data: dict) -> None:
+    """Write 'data' as YAML, keys in the order built, one value a line."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    text = yaml.safe_dump(data, sort_keys=False, allow_unicode=True, width=1000, default_flow_style=False)
+    path.write_text(text, encoding="utf-8")
     print(f"wrote {path.relative_to(ROOT)}")
 
 

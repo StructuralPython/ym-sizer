@@ -1,0 +1,1161 @@
+source:
+  document: Canadian RFPI-Joist Span Tables (LSD)
+  doc_id: RFPCO-2305
+  edition: Effective 01/2025
+  file: raw_materials/Roseburg/Canadian-I-Joist-Span-Tables-LSD-0125.pdf
+  pages:
+  - 2
+  table: RFPI-Joist Design Properties - Factored Resistance Values, Standard Term
+  evaluation: null
+  cross_checked_against: raw_materials/Roseburg/RFP_EWP_Canadian_ResidentialDesignGuide_042622_Digital (RigidLam LVL).pdf, p.8 (identical)
+basis: CSA O86-14 limit states design; factored resistances, standard term load duration
+notes:
+- All resistance values include the resistance factor and reliability normalization factor (K_r).
+- Design values shall not be increased for load-sharing.
+- Duration of load, service and treatment factors = 1.0.
+- Full lateral support of the compression flange is required.
+- VLC is the vertical load capacity when continuously supported.
+- 'Deflection: delta = 5 w l^4 / (384 EI) + w l^2 / K (uniform load) or P l^3 / (48 EI) + 2 P l / K (centre-point load); w lb/in., l in.'
+- No end or intermediate reaction resistances are published in this table, so reactions is empty.
+- The page also carries hidden text for deep-depth RFPI 700 and RFPI 900 joists, but no values for them are shown.
+joists:
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 20
+  application: null
+  depth:
+    in: 9.5
+    mm: 241.3
+  flange_width:
+    in: 1.75
+    mm: 44.4
+  flange_thickness:
+    in: 1.375
+    mm: 34.9
+  flange_material: LVL
+  web: 3/8 in. OSB
+  weight:
+    plf: 2.06
+    kg_per_m: 3.07
+  EI:
+    lb_in2: 165000000
+    N_mm2: 473519000000
+  M_r:
+    ft_lbs: 4690
+    N_mm: 6359000
+  V_r:
+    lbs: 1926
+    N: 8567
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 4940000
+    N: 21974000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 40S
+  application: null
+  depth:
+    in: 9.5
+    mm: 241.3
+  flange_width:
+    in: 2.5
+    mm: 63.5
+  flange_thickness:
+    in: 1.5
+    mm: 38.1
+  flange_material: solid sawn
+  web: 3/8 in. OSB
+  weight:
+    plf: 2.56
+    kg_per_m: 3.81
+  EI:
+    lb_in2: 193000000
+    N_mm2: 553874000000
+  M_r:
+    ft_lbs: 4426
+    N_mm: 6001000
+  V_r:
+    lbs: 1768
+    N: 7864
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 4940000
+    N: 21974000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 400
+  application: null
+  depth:
+    in: 9.5
+    mm: 241.3
+  flange_width:
+    in: 2.0625
+    mm: 52.4
+  flange_thickness:
+    in: 1.375
+    mm: 34.9
+  flange_material: LVL
+  web: 3/8 in. OSB
+  weight:
+    plf: 2.29
+    kg_per_m: 3.41
+  EI:
+    lb_in2: 193000000
+    N_mm2: 553874000000
+  M_r:
+    ft_lbs: 5563
+    N_mm: 7542000
+  V_r:
+    lbs: 1926
+    N: 8567
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 4940000
+    N: 21974000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 40
+  application: null
+  depth:
+    in: 9.5
+    mm: 241.3
+  flange_width:
+    in: 2.3125
+    mm: 58.7
+  flange_thickness:
+    in: 1.375
+    mm: 34.9
+  flange_material: LVL
+  web: 3/8 in. OSB
+  weight:
+    plf: 2.56
+    kg_per_m: 3.81
+  EI:
+    lb_in2: 215000000
+    N_mm2: 617010000000
+  M_r:
+    ft_lbs: 6254
+    N_mm: 8479000
+  V_r:
+    lbs: 2099
+    N: 9337
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 4940000
+    N: 21974000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 60S
+  application: null
+  depth:
+    in: 9.5
+    mm: 241.3
+  flange_width:
+    in: 2.5
+    mm: 63.5
+  flange_thickness:
+    in: 1.5
+    mm: 38.1
+  flange_material: solid sawn
+  web: 3/8 in. OSB
+  weight:
+    plf: 2.56
+    kg_per_m: 3.81
+  EI:
+    lb_in2: 231000000
+    N_mm2: 662927000000
+  M_r:
+    ft_lbs: 5644
+    N_mm: 7652000
+  V_r:
+    lbs: 1768
+    N: 7864
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 4940000
+    N: 21974000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 70
+  application: null
+  depth:
+    in: 9.5
+    mm: 241.3
+  flange_width:
+    in: 2.3125
+    mm: 58.7
+  flange_thickness:
+    in: 1.5
+    mm: 38.1
+  flange_material: LVL
+  web: 3/8 in. OSB
+  weight:
+    plf: 2.57
+    kg_per_m: 3.82
+  EI:
+    lb_in2: 266000000
+    N_mm2: 763371000000
+  M_r:
+    ft_lbs: 8532
+    N_mm: 11568000
+  V_r:
+    lbs: 2099
+    N: 9337
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 4940000
+    N: 21974000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 90
+  application: null
+  depth:
+    in: 9.5
+    mm: 241.3
+  flange_width:
+    in: 3.5
+    mm: 88.9
+  flange_thickness:
+    in: 1.5
+    mm: 38.1
+  flange_material: LVL
+  web: 7/16 in. OSB
+  weight:
+    plf: 3.7
+    kg_per_m: 5.51
+  EI:
+    lb_in2: 398000000
+    N_mm2: 1142186000000
+  M_r:
+    ft_lbs: 13023
+    N_mm: 17657000
+  V_r:
+    lbs: 2983
+    N: 13269
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 4940000
+    N: 21974000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 20
+  application: null
+  depth:
+    in: 11.875
+    mm: 301.6
+  flange_width:
+    in: 1.75
+    mm: 44.4
+  flange_thickness:
+    in: 1.375
+    mm: 34.9
+  flange_material: LVL
+  web: 3/8 in. OSB
+  weight:
+    plf: 2.37
+    kg_per_m: 3.53
+  EI:
+    lb_in2: 283000000
+    N_mm2: 812158000000
+  M_r:
+    ft_lbs: 6054
+    N_mm: 8208000
+  V_r:
+    lbs: 2241
+    N: 9968
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 6180000
+    N: 27490000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 40S
+  application: null
+  depth:
+    in: 11.875
+    mm: 301.6
+  flange_width:
+    in: 2.5
+    mm: 63.5
+  flange_thickness:
+    in: 1.5
+    mm: 38.1
+  flange_material: solid sawn
+  web: 3/8 in. OSB
+  weight:
+    plf: 2.83
+    kg_per_m: 4.21
+  EI:
+    lb_in2: 330000000
+    N_mm2: 947039000000
+  M_r:
+    ft_lbs: 5686
+    N_mm: 7709000
+  V_r:
+    lbs: 2241
+    N: 9968
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 6180000
+    N: 27490000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 400
+  application: null
+  depth:
+    in: 11.875
+    mm: 301.6
+  flange_width:
+    in: 2.0625
+    mm: 52.4
+  flange_thickness:
+    in: 1.375
+    mm: 34.9
+  flange_material: LVL
+  web: 3/8 in. OSB
+  weight:
+    plf: 2.6
+    kg_per_m: 3.87
+  EI:
+    lb_in2: 330000000
+    N_mm2: 947039000000
+  M_r:
+    ft_lbs: 7177
+    N_mm: 9731000
+  V_r:
+    lbs: 2336
+    N: 10391
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 6180000
+    N: 27490000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 40
+  application: null
+  depth:
+    in: 11.875
+    mm: 301.6
+  flange_width:
+    in: 2.3125
+    mm: 58.7
+  flange_thickness:
+    in: 1.375
+    mm: 34.9
+  flange_material: LVL
+  web: 3/8 in. OSB
+  weight:
+    plf: 2.81
+    kg_per_m: 4.18
+  EI:
+    lb_in2: 366000000
+    N_mm2: 1050352000000
+  M_r:
+    ft_lbs: 8075
+    N_mm: 10948000
+  V_r:
+    lbs: 2447
+    N: 10885
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 6180000
+    N: 27490000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 60S
+  application: null
+  depth:
+    in: 11.875
+    mm: 301.6
+  flange_width:
+    in: 2.5
+    mm: 63.5
+  flange_thickness:
+    in: 1.5
+    mm: 38.1
+  flange_material: solid sawn
+  web: 3/8 in. OSB
+  weight:
+    plf: 2.83
+    kg_per_m: 4.21
+  EI:
+    lb_in2: 396000000
+    N_mm2: 1136447000000
+  M_r:
+    ft_lbs: 7311
+    N_mm: 9912000
+  V_r:
+    lbs: 2241
+    N: 9968
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 6180000
+    N: 27490000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 70
+  application: null
+  depth:
+    in: 11.875
+    mm: 301.6
+  flange_width:
+    in: 2.3125
+    mm: 58.7
+  flange_thickness:
+    in: 1.5
+    mm: 38.1
+  flange_material: LVL
+  web: 3/8 in. OSB
+  weight:
+    plf: 2.95
+    kg_per_m: 4.39
+  EI:
+    lb_in2: 455000000
+    N_mm2: 1305766000000
+  M_r:
+    ft_lbs: 11052
+    N_mm: 14984000
+  V_r:
+    lbs: 2447
+    N: 10885
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 6180000
+    N: 27490000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 80S
+  application: null
+  depth:
+    in: 11.875
+    mm: 301.6
+  flange_width:
+    in: 3.5
+    mm: 88.9
+  flange_thickness:
+    in: 1.5
+    mm: 38.1
+  flange_material: solid sawn
+  web: 3/8 in. OSB
+  weight:
+    plf: 3.79
+    kg_per_m: 5.64
+  EI:
+    lb_in2: 547000000
+    N_mm2: 1569789000000
+  M_r:
+    ft_lbs: 11593
+    N_mm: 15718000
+  V_r:
+    lbs: 2510
+    N: 11165
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 6180000
+    N: 27490000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 90
+  application: null
+  depth:
+    in: 11.875
+    mm: 301.6
+  flange_width:
+    in: 3.5
+    mm: 88.9
+  flange_thickness:
+    in: 1.5
+    mm: 38.1
+  flange_material: LVL
+  web: 7/16 in. OSB
+  weight:
+    plf: 4.17
+    kg_per_m: 6.21
+  EI:
+    lb_in2: 676000000
+    N_mm2: 1939995000000
+  M_r:
+    ft_lbs: 16873
+    N_mm: 22877000
+  V_r:
+    lbs: 3236
+    N: 14394
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 6180000
+    N: 27490000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 20
+  application: null
+  depth:
+    in: 14.0
+    mm: 355.6
+  flange_width:
+    in: 1.75
+    mm: 44.4
+  flange_thickness:
+    in: 1.375
+    mm: 34.9
+  flange_material: LVL
+  web: 3/8 in. OSB
+  weight:
+    plf: 2.6
+    kg_per_m: 3.87
+  EI:
+    lb_in2: 420000000
+    N_mm2: 1205322000000
+  M_r:
+    ft_lbs: 7202
+    N_mm: 9765000
+  V_r:
+    lbs: 2541
+    N: 11303
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 7280000
+    N: 32383000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 40S
+  application: null
+  depth:
+    in: 14.0
+    mm: 355.6
+  flange_width:
+    in: 2.5
+    mm: 63.5
+  flange_thickness:
+    in: 1.5
+    mm: 38.1
+  flange_material: solid sawn
+  web: 3/8 in. OSB
+  weight:
+    plf: 3.07
+    kg_per_m: 4.57
+  EI:
+    lb_in2: 482000000
+    N_mm2: 1383251000000
+  M_r:
+    ft_lbs: 7102
+    N_mm: 9629000
+  V_r:
+    lbs: 2699
+    N: 12006
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 7280000
+    N: 32383000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 400
+  application: null
+  depth:
+    in: 14.0
+    mm: 355.6
+  flange_width:
+    in: 2.0625
+    mm: 52.4
+  flange_thickness:
+    in: 1.375
+    mm: 34.9
+  flange_material: LVL
+  web: 3/8 in. OSB
+  weight:
+    plf: 2.98
+    kg_per_m: 4.43
+  EI:
+    lb_in2: 486000000
+    N_mm2: 1394730000000
+  M_r:
+    ft_lbs: 8549
+    N_mm: 11591000
+  V_r:
+    lbs: 2699
+    N: 12006
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 7280000
+    N: 32383000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 40
+  application: null
+  depth:
+    in: 14.0
+    mm: 355.6
+  flange_width:
+    in: 2.3125
+    mm: 58.7
+  flange_thickness:
+    in: 1.375
+    mm: 34.9
+  flange_material: LVL
+  web: 3/8 in. OSB
+  weight:
+    plf: 3.13
+    kg_per_m: 4.66
+  EI:
+    lb_in2: 540000000
+    N_mm2: 1549700000000
+  M_r:
+    ft_lbs: 9622
+    N_mm: 13046000
+  V_r:
+    lbs: 2794
+    N: 12428
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 7280000
+    N: 32383000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 60S
+  application: null
+  depth:
+    in: 14.0
+    mm: 355.6
+  flange_width:
+    in: 2.5
+    mm: 63.5
+  flange_thickness:
+    in: 1.5
+    mm: 38.1
+  flange_material: solid sawn
+  web: 3/8 in. OSB
+  weight:
+    plf: 3.07
+    kg_per_m: 4.57
+  EI:
+    lb_in2: 584000000
+    N_mm2: 1675972000000
+  M_r:
+    ft_lbs: 8803
+    N_mm: 11935000
+  V_r:
+    lbs: 2699
+    N: 12006
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 7280000
+    N: 32383000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 70
+  application: null
+  depth:
+    in: 14.0
+    mm: 355.6
+  flange_width:
+    in: 2.3125
+    mm: 58.7
+  flange_thickness:
+    in: 1.5
+    mm: 38.1
+  flange_material: LVL
+  web: 3/8 in. OSB
+  weight:
+    plf: 3.21
+    kg_per_m: 4.78
+  EI:
+    lb_in2: 672000000
+    N_mm2: 1928515000000
+  M_r:
+    ft_lbs: 13181
+    N_mm: 17871000
+  V_r:
+    lbs: 2794
+    N: 12428
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 7280000
+    N: 32383000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 80S
+  application: null
+  depth:
+    in: 14.0
+    mm: 355.6
+  flange_width:
+    in: 3.5
+    mm: 88.9
+  flange_thickness:
+    in: 1.5
+    mm: 38.1
+  flange_material: solid sawn
+  web: 3/8 in. OSB
+  weight:
+    plf: 4.03
+    kg_per_m: 6.0
+  EI:
+    lb_in2: 802000000
+    N_mm2: 2301591000000
+  M_r:
+    ft_lbs: 13954
+    N_mm: 18919000
+  V_r:
+    lbs: 2896
+    N: 12882
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 7280000
+    N: 32383000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 90
+  application: null
+  depth:
+    in: 14.0
+    mm: 355.6
+  flange_width:
+    in: 3.5
+    mm: 88.9
+  flange_thickness:
+    in: 1.5
+    mm: 38.1
+  flange_material: LVL
+  web: 7/16 in. OSB
+  weight:
+    plf: 4.51
+    kg_per_m: 6.71
+  EI:
+    lb_in2: 992000000
+    N_mm2: 2846856000000
+  M_r:
+    ft_lbs: 20125
+    N_mm: 27286000
+  V_r:
+    lbs: 3465
+    N: 15413
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 7280000
+    N: 32383000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 40S
+  application: null
+  depth:
+    in: 16.0
+    mm: 406.4
+  flange_width:
+    in: 2.5
+    mm: 63.5
+  flange_thickness:
+    in: 1.5
+    mm: 38.1
+  flange_material: solid sawn
+  web: 3/8 in. OSB
+  weight:
+    plf: 3.31
+    kg_per_m: 4.93
+  EI:
+    lb_in2: 657000000
+    N_mm2: 1885468000000
+  M_r:
+    ft_lbs: 8233
+    N_mm: 11162000
+  V_r:
+    lbs: 3109
+    N: 13830
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 8320000
+    N: 37009000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 400
+  application: null
+  depth:
+    in: 16.0
+    mm: 406.4
+  flange_width:
+    in: 2.0625
+    mm: 52.4
+  flange_thickness:
+    in: 1.375
+    mm: 34.9
+  flange_material: LVL
+  web: 3/8 in. OSB
+  weight:
+    plf: 3.19
+    kg_per_m: 4.75
+  EI:
+    lb_in2: 665000000
+    N_mm2: 1908427000000
+  M_r:
+    ft_lbs: 9780
+    N_mm: 13260000
+  V_r:
+    lbs: 3109
+    N: 13830
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 8320000
+    N: 37009000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 40
+  application: null
+  depth:
+    in: 16.0
+    mm: 406.4
+  flange_width:
+    in: 2.3125
+    mm: 58.7
+  flange_thickness:
+    in: 1.375
+    mm: 34.9
+  flange_material: LVL
+  web: 3/8 in. OSB
+  weight:
+    plf: 3.34
+    kg_per_m: 4.97
+  EI:
+    lb_in2: 737000000
+    N_mm2: 2115053000000
+  M_r:
+    ft_lbs: 11002
+    N_mm: 14917000
+  V_r:
+    lbs: 3109
+    N: 13830
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 8320000
+    N: 37009000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 60S
+  application: null
+  depth:
+    in: 16.0
+    mm: 406.4
+  flange_width:
+    in: 2.5
+    mm: 63.5
+  flange_thickness:
+    in: 1.5
+    mm: 38.1
+  flange_material: solid sawn
+  web: 3/8 in. OSB
+  weight:
+    plf: 3.31
+    kg_per_m: 4.93
+  EI:
+    lb_in2: 799000000
+    N_mm2: 2292982000000
+  M_r:
+    ft_lbs: 10207
+    N_mm: 13839000
+  V_r:
+    lbs: 3109
+    N: 13830
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 8320000
+    N: 37009000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 70
+  application: null
+  depth:
+    in: 16.0
+    mm: 406.4
+  flange_width:
+    in: 2.3125
+    mm: 58.7
+  flange_thickness:
+    in: 1.5
+    mm: 38.1
+  flange_material: LVL
+  web: 3/8 in. OSB
+  weight:
+    plf: 3.48
+    kg_per_m: 5.18
+  EI:
+    lb_in2: 918000000
+    N_mm2: 2634490000000
+  M_r:
+    ft_lbs: 15102
+    N_mm: 20476000
+  V_r:
+    lbs: 3109
+    N: 13830
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 8320000
+    N: 37009000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 80S
+  application: null
+  depth:
+    in: 16.0
+    mm: 406.4
+  flange_width:
+    in: 3.5
+    mm: 88.9
+  flange_thickness:
+    in: 1.5
+    mm: 38.1
+  flange_material: solid sawn
+  web: 3/8 in. OSB
+  weight:
+    plf: 4.26
+    kg_per_m: 6.34
+  EI:
+    lb_in2: 1092000000
+    N_mm2: 3133838000000
+  M_r:
+    ft_lbs: 16183
+    N_mm: 21941000
+  V_r:
+    lbs: 3267
+    N: 14532
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 8320000
+    N: 37009000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2
+- manufacturer: Roseburg
+  product: RFPI
+  series: RFPI 90
+  application: null
+  depth:
+    in: 16.0
+    mm: 406.4
+  flange_width:
+    in: 3.5
+    mm: 88.9
+  flange_thickness:
+    in: 1.5
+    mm: 38.1
+  flange_material: LVL
+  web: 7/16 in. OSB
+  weight:
+    plf: 4.8
+    kg_per_m: 7.14
+  EI:
+    lb_in2: 1350000000
+    N_mm2: 3874250000000
+  M_r:
+    ft_lbs: 23060
+    N_mm: 31265000
+  V_r:
+    lbs: 3678
+    N: 16361
+  VLC:
+    plf: 2900
+    N_per_mm: 42.32
+  shear_deflection_K:
+    lbs: 8320000
+    N: 37009000
+    derived: false
+  shear_deflection_coefficient: null
+  web_stiffeners_required: null
+  reactions: []
+  source_page: 2

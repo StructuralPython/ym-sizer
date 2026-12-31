@@ -1,7 +1,7 @@
-"""Extract West Fraser LVL (Canada) specified strengths into JSON.
+"""Extract West Fraser LVL (Canada) specified strengths into YAML.
 
 Source: raw_materials/West Fraser/LVL-UsersGuide-CANADA-2025-v1.0.pdf, pp.5, 11, 15, 19
-Output: data/westfraser/lvl_specified_strengths.json
+Output: data/westfraser/lvl_specified_strengths.yml
 
 Usage (needs pdfplumber, a dev-only dependency):
     python tools/extract_westfraser.py
@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ewp_common import RAW, DATA, check, num, page_text, scl_grade, source_block, write_json  # noqa: E402
+from ewp_common import RAW, DATA, check, num, page_text, scl_grade, source_block, write_yaml  # noqa: E402
 
 PDF = RAW / "West Fraser" / "LVL-UsersGuide-CANADA-2025-v1.0.pdf"
 
@@ -104,4 +104,4 @@ def extract() -> dict:
 
 
 if __name__ == "__main__":
-    write_json(DATA / "westfraser" / "lvl_specified_strengths.json", extract())
+    write_yaml(DATA / "westfraser" / "lvl_specified_strengths.yml", extract())

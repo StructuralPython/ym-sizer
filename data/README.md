@@ -11,13 +11,13 @@ edit these files by hand: fix the extraction script and regenerate.
 
 | File | Contents | Basis |
 | --- | --- | --- |
-| `weyerhaeuser/scl_specified_strengths.json` | TimberStrand LSL, Microllam LVL, Parallam PSL | CSA O86 specified strengths |
-| `weyerhaeuser/tji_joists.json` | TJI 110–560D, 9-1/2" to 24" | CSA O86 factored resistances |
-| `roseburg/rigidlam_lvl_specified_strengths.json` | RigidLam LVL 1.6E, 2.1E, 2.3E (per mill) | CSA O86 specified strengths |
-| `roseburg/rfpi_joists.json` | RFPI 20–90, 9-1/2" to 16" | CSA O86 factored resistances |
-| `westfraser/lvl_specified_strengths.json` | West Fraser LVL 2.0E, 1.9E, 1.8E | CSA O86 specified strengths |
-| `pinkwood/pki_joists.json` | PKI 10–50, 9-1/2" to 24" | CSA O86 factored resistances |
-| `nordic/ni_joists.json` | NI-20 to NI-90, NI-80x, 9-1/2" to 24" | CSA O86 factored resistances |
+| `weyerhaeuser/scl_specified_strengths.yml` | TimberStrand LSL, Microllam LVL, Parallam PSL | CSA O86 specified strengths |
+| `weyerhaeuser/tji_joists.yml` | TJI 110–560D, 9-1/2" to 24" | CSA O86 factored resistances |
+| `roseburg/rigidlam_lvl_specified_strengths.yml` | RigidLam LVL 1.6E, 2.1E, 2.3E (per mill) | CSA O86 specified strengths |
+| `roseburg/rfpi_joists.yml` | RFPI 20–90, 9-1/2" to 16" | CSA O86 factored resistances |
+| `westfraser/lvl_specified_strengths.yml` | West Fraser LVL 2.0E, 1.9E, 1.8E | CSA O86 specified strengths |
+| `pinkwood/pki_joists.yml` | PKI 10–50, 9-1/2" to 24" | CSA O86 factored resistances |
+| `nordic/ni_joists.yml` | NI-20 to NI-90, NI-80x, 9-1/2" to 24" | CSA O86 factored resistances |
 
 ## Format
 
@@ -26,7 +26,7 @@ Every quantity is stored as published (imperial) and converted to the units used
 
 **Every file of a kind has exactly the same shape**, checked by `tools/check_shapes.py`
 (run automatically by `extract_all.py`). Nothing is ever omitted: a value a manufacturer
-does not publish keeps its keys with null leaves, e.g. `"G": {"psi": null, "MPa": null, "note": null}`,
+does not publish keeps its keys with null leaves, e.g. `G: {psi: null, MPa: null, note: null}`,
 so a path such as `G.MPa` always resolves.
 
 All files: `{source, basis, notes, <records>}` where `source` is

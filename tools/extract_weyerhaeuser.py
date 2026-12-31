@@ -1,8 +1,8 @@
-"""Extract Weyerhaeuser (Canada) design values from the manufacturer PDFs into JSON.
+"""Extract Weyerhaeuser (Canada) design values from the manufacturer PDFs into YAML.
 
 Sources (raw_materials/Weyerheauser/):
-  - TJ-9505 (LVL PSL LSL).pdf  -> data/weyerhaeuser/scl_specified_strengths.json
-  - TJ-4500 (TJI Joists).pdf   -> data/weyerhaeuser/tji_joists.json
+  - TJ-9505 (LVL PSL LSL).pdf  -> data/weyerhaeuser/scl_specified_strengths.yml
+  - TJ-4500 (TJI Joists).pdf   -> data/weyerhaeuser/tji_joists.yml
 
 Each value is stored as published (imperial) and converted to the units used by
 sizer/lumber_ewp.py (N, mm, MPa). Verify against the source PDF before use.
@@ -18,7 +18,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ewp_common import (  # noqa: E402
     RAW as RAW_ROOT, DATA, check, depth_in, ijoist, num, page_text, reaction_pair, scl_grade,
-    source_block, write_json,
+    source_block, write_yaml,
 )
 
 RAW = RAW_ROOT / "Weyerheauser"
@@ -227,8 +227,8 @@ def extract_tji() -> dict:
 
 
 def main() -> None:
-    write_json(OUT / "scl_specified_strengths.json", extract_scl())
-    write_json(OUT / "tji_joists.json", extract_tji())
+    write_yaml(OUT / "scl_specified_strengths.yml", extract_scl())
+    write_yaml(OUT / "tji_joists.yml", extract_tji())
 
 
 if __name__ == "__main__":

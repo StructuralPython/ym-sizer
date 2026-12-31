@@ -1,7 +1,7 @@
 """Check that all data files of a kind share one shape.
 
-Every I-joist file (data/*/*joists.json) and every specified-strength file
-(data/*/*strengths.json) must have identical key paths: in the file wrapper, in the
+Every I-joist file (data/*/*joists.yml) and every specified-strength file
+(data/*/*strengths.yml) must have identical key paths: in the file wrapper, in the
 source block, and in every record (including every item of list values such as
 reactions). Unknown values are null leaves, never missing keys.
 
@@ -13,9 +13,11 @@ import json
 import sys
 from pathlib import Path
 
+import yaml
+
 ROOT = Path(__file__).resolve().parent.parent
 
-KINDS = {"I-joist": ("*joists.json", "joists"), "specified strength": ("*strengths.json", "grades")}
+KINDS = {"I-joist": ("*joists.yml", "joists"), "specified strength": ("*strengths.yml", "grades")}
 
 
 def shape(obj):
@@ -64,7 +66,7 @@ def main() -> int:
         ref, ref_name = None, None
         n_records = 0
         for f in files:
-            data = json.loads(f.read_text(encoding="utf-8"))
+            data = yaml.safe_load(f.read_text(encoding="utf-8"))
             records = data[list_key]
             n_records += len(records)
             wrapper = {k: v for k, v in data.items() if k != list_key}
