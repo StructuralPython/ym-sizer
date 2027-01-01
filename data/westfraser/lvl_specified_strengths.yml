@@ -12,7 +12,7 @@ source:
   cross_checked_against: '1.8E: p.15 (identical except E, see the 1.8E E note)'
 basis: CSA O86 limit states design; specified strengths, standard term load duration
 notes:
-- f_b is for a 12 in. depth; apply f_b_size_factor for other depths.
+- f_b is for a 12 in. depth; for other depths apply the K_Zb depth factor in each grade's factors.
 - f_cp and E shall not be increased for duration of load.
 - f_t, G and SG are not published in this guide.
 - 2750Fb 1.7E LVL (pp.24-25) has factored resistance tables only; no specified strengths are published, so it is not included.
@@ -80,26 +80,23 @@ grades:
   SG:
     value: null
     note: null
-  f_b_size_factor:
-    formula: f_b * (d_ref / d) ** exponent
-    d_ref_in: 12
-    d_ref_mm: 304.8
-    exponent: 0.1111
-    exponent_published: 1/9
-    d_less_than_3.5in_factor: null
-  f_b_flat_size_factor:
-    formula: null
-    t_ref_in: null
-    t_ref_mm: null
-    exponent: null
-    exponent_published: null
-  f_t_length_factor:
-    formula: null
-    L_ref_ft: null
-    L_ref_mm: null
-    exponent: null
-    exponent_published: null
-    L_less_than_4ft_factor: null
+  factors:
+  - name: K_Zb
+    strength: f_b
+    mode: replace
+    description: Depth factor for edgewise bending (f_b is for a 12 in. depth)
+    cases:
+    - when: null
+      formula: (d_ref / d) ** exponent
+    constants:
+    - name: d_ref
+      value: 305
+      published: 12 in.
+    - name: exponent
+      value: 0.111111
+      published: 1/9
+    source: West Fraser LVL User's Guide, p. 5, note 1
+    note: null
   source_page: 5
 - manufacturer: West Fraser
   product: West Fraser LVL
@@ -162,26 +159,23 @@ grades:
   SG:
     value: null
     note: null
-  f_b_size_factor:
-    formula: f_b * (d_ref / d) ** exponent
-    d_ref_in: 12
-    d_ref_mm: 304.8
-    exponent: 0.1361
-    exponent_published: 1/7.35
-    d_less_than_3.5in_factor: null
-  f_b_flat_size_factor:
-    formula: null
-    t_ref_in: null
-    t_ref_mm: null
-    exponent: null
-    exponent_published: null
-  f_t_length_factor:
-    formula: null
-    L_ref_ft: null
-    L_ref_mm: null
-    exponent: null
-    exponent_published: null
-    L_less_than_4ft_factor: null
+  factors:
+  - name: K_Zb
+    strength: f_b
+    mode: replace
+    description: Depth factor for edgewise bending (f_b is for a 12 in. depth)
+    cases:
+    - when: null
+      formula: (d_ref / d) ** exponent
+    constants:
+    - name: d_ref
+      value: 305
+      published: 12 in.
+    - name: exponent
+      value: 0.136054
+      published: 1/7.35
+    source: West Fraser LVL User's Guide, p. 11, note 1
+    note: null
   source_page: 11
 - manufacturer: West Fraser
   product: West Fraser LVL
@@ -246,24 +240,21 @@ grades:
   SG:
     value: null
     note: null
-  f_b_size_factor:
-    formula: f_b * (d_ref / d) ** exponent
-    d_ref_in: 12
-    d_ref_mm: 304.8
-    exponent: 0.1361
-    exponent_published: 1/7.35
-    d_less_than_3.5in_factor: null
-  f_b_flat_size_factor:
-    formula: null
-    t_ref_in: null
-    t_ref_mm: null
-    exponent: null
-    exponent_published: null
-  f_t_length_factor:
-    formula: null
-    L_ref_ft: null
-    L_ref_mm: null
-    exponent: null
-    exponent_published: null
-    L_less_than_4ft_factor: null
+  factors:
+  - name: K_Zb
+    strength: f_b
+    mode: replace
+    description: Depth factor for edgewise bending (f_b is for a 12 in. depth)
+    cases:
+    - when: null
+      formula: (d_ref / d) ** exponent
+    constants:
+    - name: d_ref
+      value: 305
+      published: 12 in.
+    - name: exponent
+      value: 0.136054
+      published: 1/7.35
+    source: West Fraser LVL User's Guide, p. 19, note 1
+    note: null
   source_page: 19

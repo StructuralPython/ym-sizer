@@ -26,10 +26,10 @@ joists:
   application: null
   depth:
     in: 9.5
-    mm: 241.3
+    mm: 241
   flange_width:
     in: 1.75
-    mm: 44.4
+    mm: 44
   flange_thickness:
     in: null
     mm: null
@@ -60,7 +60,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1435
@@ -68,7 +68,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: null
@@ -76,7 +76,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 3055
@@ -84,7 +84,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: null
@@ -92,7 +92,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: 3705
@@ -100,7 +100,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: null
@@ -112,10 +112,10 @@ joists:
   application: null
   depth:
     in: 9.5
-    mm: 241.3
+    mm: 241
   flange_width:
     in: 2.0625
-    mm: 52.4
+    mm: 52
   flange_thickness:
     in: null
     mm: null
@@ -146,7 +146,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1585
@@ -154,7 +154,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: null
@@ -162,7 +162,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 3385
@@ -170,7 +170,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: null
@@ -178,7 +178,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: 4050
@@ -186,7 +186,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: null
@@ -198,10 +198,10 @@ joists:
   application: null
   depth:
     in: 9.5
-    mm: 241.3
+    mm: 241
   flange_width:
     in: 2.3125
-    mm: 58.7
+    mm: 59
   flange_thickness:
     in: null
     mm: null
@@ -232,7 +232,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1675
@@ -240,7 +240,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: null
@@ -248,7 +248,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 3800
@@ -256,7 +256,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: null
@@ -264,7 +264,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: 4405
@@ -272,7 +272,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: null
@@ -284,10 +284,10 @@ joists:
   application: null
   depth:
     in: 9.5
-    mm: 241.3
+    mm: 241
   flange_width:
     in: 2.3125
-    mm: 58.7
+    mm: 59
   flange_thickness:
     in: null
     mm: null
@@ -318,7 +318,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1705
@@ -326,7 +326,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: null
@@ -334,7 +334,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 3885
@@ -342,7 +342,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: null
@@ -350,7 +350,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: 4740
@@ -358,7 +358,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: null
@@ -370,10 +370,10 @@ joists:
   application: null
   depth:
     in: 9.5
-    mm: 241.3
+    mm: 241
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: null
     mm: null
@@ -404,7 +404,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1995
@@ -412,7 +412,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: null
@@ -420,7 +420,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 4735
@@ -428,7 +428,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: null
@@ -436,7 +436,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: 5455
@@ -444,7 +444,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: null
@@ -456,10 +456,10 @@ joists:
   application: null
   depth:
     in: 11.875
-    mm: 301.6
+    mm: 302
   flange_width:
     in: 1.75
-    mm: 44.4
+    mm: 44
   flange_thickness:
     in: null
     mm: null
@@ -490,7 +490,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1435
@@ -498,7 +498,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 1885
@@ -506,7 +506,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 3055
@@ -514,7 +514,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 3575
@@ -522,7 +522,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: 3705
@@ -530,7 +530,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: 4225
@@ -542,10 +542,10 @@ joists:
   application: null
   depth:
     in: 11.875
-    mm: 301.6
+    mm: 302
   flange_width:
     in: 2.0625
-    mm: 52.4
+    mm: 52
   flange_thickness:
     in: null
     mm: null
@@ -576,7 +576,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1585
@@ -584,7 +584,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2105
@@ -592,7 +592,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 3385
@@ -600,7 +600,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 3905
@@ -608,7 +608,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: 4050
@@ -616,7 +616,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: 4570
@@ -628,10 +628,10 @@ joists:
   application: null
   depth:
     in: 11.875
-    mm: 301.6
+    mm: 302
   flange_width:
     in: 2.3125
-    mm: 58.7
+    mm: 59
   flange_thickness:
     in: null
     mm: null
@@ -662,7 +662,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1675
@@ -670,7 +670,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2190
@@ -678,7 +678,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 3800
@@ -686,7 +686,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 4320
@@ -694,7 +694,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: 4405
@@ -702,7 +702,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: 4925
@@ -714,10 +714,10 @@ joists:
   application: null
   depth:
     in: 11.875
-    mm: 301.6
+    mm: 302
   flange_width:
     in: 2.3125
-    mm: 58.7
+    mm: 59
   flange_thickness:
     in: null
     mm: null
@@ -748,7 +748,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1705
@@ -756,7 +756,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2225
@@ -764,7 +764,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 3885
@@ -772,7 +772,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 4400
@@ -780,7 +780,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: 4740
@@ -788,7 +788,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: 5255
@@ -800,10 +800,10 @@ joists:
   application: null
   depth:
     in: 11.875
-    mm: 301.6
+    mm: 302
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: null
     mm: null
@@ -834,7 +834,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1995
@@ -842,7 +842,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2680
@@ -850,7 +850,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 4735
@@ -858,7 +858,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 5425
@@ -866,7 +866,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: 5455
@@ -874,7 +874,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: 6140
@@ -886,10 +886,10 @@ joists:
   application: null
   depth:
     in: 14.0
-    mm: 355.6
+    mm: 356
   flange_width:
     in: 1.75
-    mm: 44.4
+    mm: 44
   flange_thickness:
     in: null
     mm: null
@@ -920,7 +920,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1435
@@ -928,7 +928,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 1885
@@ -936,7 +936,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 3055
@@ -944,7 +944,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 3575
@@ -952,7 +952,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: 3705
@@ -960,7 +960,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: 4225
@@ -972,10 +972,10 @@ joists:
   application: null
   depth:
     in: 14.0
-    mm: 355.6
+    mm: 356
   flange_width:
     in: 2.0625
-    mm: 52.4
+    mm: 52
   flange_thickness:
     in: null
     mm: null
@@ -1006,7 +1006,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1585
@@ -1014,7 +1014,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2105
@@ -1022,7 +1022,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 3385
@@ -1030,7 +1030,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 3905
@@ -1038,7 +1038,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: 4050
@@ -1046,7 +1046,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: 4570
@@ -1058,10 +1058,10 @@ joists:
   application: null
   depth:
     in: 14.0
-    mm: 355.6
+    mm: 356
   flange_width:
     in: 2.3125
-    mm: 58.7
+    mm: 59
   flange_thickness:
     in: null
     mm: null
@@ -1092,7 +1092,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1675
@@ -1100,7 +1100,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2190
@@ -1108,7 +1108,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 3800
@@ -1116,7 +1116,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 4320
@@ -1124,7 +1124,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: 4405
@@ -1132,7 +1132,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: 4925
@@ -1144,10 +1144,10 @@ joists:
   application: null
   depth:
     in: 14.0
-    mm: 355.6
+    mm: 356
   flange_width:
     in: 2.3125
-    mm: 58.7
+    mm: 59
   flange_thickness:
     in: null
     mm: null
@@ -1178,7 +1178,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1705
@@ -1186,7 +1186,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2225
@@ -1194,7 +1194,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 3885
@@ -1202,7 +1202,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 4400
@@ -1210,7 +1210,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: 4740
@@ -1218,7 +1218,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: 5255
@@ -1230,10 +1230,10 @@ joists:
   application: null
   depth:
     in: 14.0
-    mm: 355.6
+    mm: 356
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: null
     mm: null
@@ -1264,7 +1264,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1995
@@ -1272,7 +1272,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2680
@@ -1280,7 +1280,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 4735
@@ -1288,7 +1288,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 5425
@@ -1296,7 +1296,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: 5455
@@ -1304,7 +1304,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: 6140
@@ -1316,10 +1316,10 @@ joists:
   application: null
   depth:
     in: 16.0
-    mm: 406.4
+    mm: 406
   flange_width:
     in: 2.0625
-    mm: 52.4
+    mm: 52
   flange_thickness:
     in: null
     mm: null
@@ -1350,7 +1350,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1585
@@ -1358,7 +1358,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2105
@@ -1366,7 +1366,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 3385
@@ -1374,7 +1374,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 3905
@@ -1382,7 +1382,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: 4050
@@ -1390,7 +1390,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: 4570
@@ -1402,10 +1402,10 @@ joists:
   application: null
   depth:
     in: 16.0
-    mm: 406.4
+    mm: 406
   flange_width:
     in: 2.3125
-    mm: 58.7
+    mm: 59
   flange_thickness:
     in: null
     mm: null
@@ -1436,7 +1436,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1675
@@ -1444,7 +1444,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2190
@@ -1452,7 +1452,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 3800
@@ -1460,7 +1460,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 4320
@@ -1468,7 +1468,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: 4405
@@ -1476,7 +1476,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: 4925
@@ -1488,10 +1488,10 @@ joists:
   application: null
   depth:
     in: 16.0
-    mm: 406.4
+    mm: 406
   flange_width:
     in: 2.3125
-    mm: 58.7
+    mm: 59
   flange_thickness:
     in: null
     mm: null
@@ -1522,7 +1522,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1705
@@ -1530,7 +1530,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2225
@@ -1538,7 +1538,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 3885
@@ -1546,7 +1546,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 4400
@@ -1554,7 +1554,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: 4740
@@ -1562,7 +1562,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: 5255
@@ -1574,10 +1574,10 @@ joists:
   application: null
   depth:
     in: 16.0
-    mm: 406.4
+    mm: 406
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: null
     mm: null
@@ -1608,7 +1608,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1995
@@ -1616,7 +1616,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2680
@@ -1624,7 +1624,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 4735
@@ -1632,7 +1632,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 5425
@@ -1640,7 +1640,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: 5455
@@ -1648,7 +1648,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: 6140
@@ -1660,10 +1660,10 @@ joists:
   application: null
   depth:
     in: 18.0
-    mm: 457.2
+    mm: 457
   flange_width:
     in: 2.3125
-    mm: 58.7
+    mm: 59
   flange_thickness:
     in: null
     mm: null
@@ -1694,7 +1694,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1705
@@ -1702,7 +1702,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2225
@@ -1710,7 +1710,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 3885
@@ -1718,7 +1718,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 4400
@@ -1726,7 +1726,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: 4740
@@ -1734,7 +1734,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: 5255
@@ -1746,10 +1746,10 @@ joists:
   application: null
   depth:
     in: 18.0
-    mm: 457.2
+    mm: 457
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: null
     mm: null
@@ -1780,7 +1780,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1995
@@ -1788,7 +1788,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2680
@@ -1796,7 +1796,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 4735
@@ -1804,7 +1804,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 5425
@@ -1812,7 +1812,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: 5455
@@ -1820,7 +1820,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: 6140
@@ -1832,10 +1832,10 @@ joists:
   application: null
   depth:
     in: 20.0
-    mm: 508.0
+    mm: 508
   flange_width:
     in: 2.3125
-    mm: 58.7
+    mm: 59
   flange_thickness:
     in: null
     mm: null
@@ -1866,7 +1866,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1705
@@ -1874,7 +1874,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2225
@@ -1882,7 +1882,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 3885
@@ -1890,7 +1890,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 4400
@@ -1898,7 +1898,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: 4740
@@ -1906,7 +1906,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: 5255
@@ -1918,10 +1918,10 @@ joists:
   application: null
   depth:
     in: 20.0
-    mm: 508.0
+    mm: 508
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: null
     mm: null
@@ -1952,7 +1952,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1995
@@ -1960,7 +1960,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2680
@@ -1968,7 +1968,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 4735
@@ -1976,7 +1976,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 5425
@@ -1984,7 +1984,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: 5455
@@ -1992,7 +1992,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: 6140
@@ -2004,10 +2004,10 @@ joists:
   application: null
   depth:
     in: 22.0
-    mm: 558.8
+    mm: 559
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: null
     mm: null
@@ -2038,7 +2038,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: null
@@ -2046,7 +2046,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 3370
@@ -2054,7 +2054,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: null
@@ -2062,7 +2062,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 7255
@@ -2070,7 +2070,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: null
@@ -2078,7 +2078,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: 7975
@@ -2090,10 +2090,10 @@ joists:
   application: null
   depth:
     in: 24.0
-    mm: 609.6
+    mm: 610
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: null
     mm: null
@@ -2124,7 +2124,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: null
@@ -2132,7 +2132,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 3370
@@ -2140,7 +2140,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: null
@@ -2148,7 +2148,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 7715
@@ -2156,7 +2156,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: false
     resistance:
       lbs: null
@@ -2164,7 +2164,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.25
-      mm: 133.3
+      mm: 133
     web_stiffeners: true
     resistance:
       lbs: 8430

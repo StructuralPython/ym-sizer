@@ -30,12 +30,43 @@ def calculate_moment_resistance(
     'E': Elastic modulus; Must be MPa
     'units': if True, uses a units-aware calculation for K_Zb
     """
+    return moment_resistance_details(
+        b, d, f_b, E, K_D, K_H, K_S, K_T, phi, L_u, ewp, units
+    )[0]
+
+
+def moment_resistance_details(
+    b: float,
+    d: float,
+    f_b: float,
+    E: float,
+    K_D: float = 1.0,
+    K_H: float = 1.0,
+    K_S: float = 1.0,
+    K_T: float = 1.0,
+    phi: float = 0.9,
+    L_u: Optional[float] = None,
+    ewp: bool = True,
+    units: bool = False,
+    overrides: Optional[dict[str, float]] = None,
+    multipliers: Optional[dict[str, float]] = None,
+) -> tuple[float, dict[str, float]]:
+    """
+    Returns (M_r, factors) where 'factors' is every modification factor used, by name.
+    Arguments as calculate_moment_resistance(), and:
+
+    'overrides': values to use instead of the calculated K_Zb or K_L
+    'multipliers': additional factors that multiply f_b, as K_D, K_H, K_S and K_T do
+    """
+    overrides = check_overrides(overrides, ("K_Zb", "K_L"))
+    multipliers = dict(multipliers or {})
     S = section_modulus_rect(b, d)
-    F_b = calc_Fb(f_b, K_T, K_H, K_D, K_S)
-    K_Zb = calc_KZ(b, d, ewp, units=units)
-    K_L = calc_KL(b, d, E, F_b, K_S, K_T, L_u)
+    F_b = calc_Fb(f_b, K_T, K_H, K_D, K_S) * product(multipliers)
+    K_Zb = overrides["K_Zb"] if "K_Zb" in overrides else calc_KZ(b, d, ewp, units=units)
+    K_L = overrides["K_L"] if "K_L" in overrides else calc_KL(b, d, E, F_b, K_S, K_T, L_u)
     M_r = calc_Mr(F_b, S, K_Zb, K_L, phi)
-    return M_r
+    factors = {"K_D": K_D, "K_H": K_H, "K_S": K_S, "K_T": K_T, **multipliers, "K_Zb": K_Zb, "K_L": K_L}
+    return M_r, factors
 
 
 def calculate_shear_resistance(
@@ -59,11 +90,38 @@ def calculate_shear_resistance(
     'f_b': Bendign stress resistance; Must be MPa
     'E': Elastic modulus; Must be MPa
     """
+    return shear_resistance_details(b, d, f_v, K_D, K_H, K_S, K_T, phi, ewp, units)[0]
+
+
+def shear_resistance_details(
+    b: float,
+    d: float,
+    f_v: float,
+    K_D: float = 1.0,
+    K_H: float = 1.0,
+    K_S: float = 1.0,
+    K_T: float = 1.0,
+    phi: float = 0.9,
+    ewp: bool = True,
+    units: bool = False,
+    overrides: Optional[dict[str, float]] = None,
+    multipliers: Optional[dict[str, float]] = None,
+) -> tuple[float, dict[str, float]]:
+    """
+    Returns (V_r, factors) where 'factors' is every modification factor used, by name.
+    Arguments as calculate_shear_resistance(), and:
+
+    'overrides': a value to use instead of the calculated K_Zv
+    'multipliers': additional factors that multiply f_v, as K_D, K_H, K_S and K_T do
+    """
+    overrides = check_overrides(overrides, ("K_Zv",))
+    multipliers = dict(multipliers or {})
     A_n = area_rect(b, d)
-    F_v = calc_Fv(f_v, K_T, K_H, K_D, K_S)
-    K_Zv = calc_KZ(b, d, ewp, units)
+    F_v = calc_Fv(f_v, K_T, K_H, K_D, K_S) * product(multipliers)
+    K_Zv = overrides["K_Zv"] if "K_Zv" in overrides else calc_KZ(b, d, ewp, units)
     V_r = calc_Vr(F_v, A_n, K_Zv, phi)
-    return V_r
+    factors = {"K_D": K_D, "K_H": K_H, "K_S": K_S, "K_T": K_T, **multipliers, "K_Zv": K_Zv}
+    return V_r, factors
 
 
 def calculate_perp_compressive_resistance(
@@ -87,12 +145,43 @@ def calculate_perp_compressive_resistance(
     'd': Member depth (MUST BE millimeters)
     'f_b': Bendign stress resistance; Must be MPa
     """
+    return perp_compressive_resistance_details(
+        b, d, f_cp, K_D, K_H, K_S, K_T, phi, ewp, L_b, d_plate, units
+    )[0]
+
+
+def perp_compressive_resistance_details(
+    b: float,
+    d: float,
+    f_cp: float,
+    K_D: float = 1.0,
+    K_H: float = 1.0,
+    K_S: float = 1.0,
+    K_T: float = 1.0,
+    phi: float = 0.9,
+    ewp: bool = True,
+    L_b: float = 0.0,
+    d_plate: float = 0.0,
+    units: bool = False,
+    overrides: Optional[dict[str, float]] = None,
+    multipliers: Optional[dict[str, float]] = None,
+) -> tuple[float, dict[str, float]]:
+    """
+    Returns (Q_r, factors) where 'factors' is every modification factor used, by name.
+    Arguments as calculate_perp_compressive_resistance(), and:
+
+    'overrides': values to use instead of the calculated K_B or K_Zcp
+    'multipliers': additional factors that multiply f_cp, as K_D, K_H, K_S and K_T do
+    """
+    overrides = check_overrides(overrides, ("K_B", "K_Zcp"))
+    multipliers = dict(multipliers or {})
     A_b = area_rect(b, d)
-    F_cp = calc_Fcp(f_cp, K_T, K_H, K_D, K_S)
-    K_B = calc_KB(L_b)
-    K_Zcp = calc_KZcp(L_b, d_plate, units)
+    F_cp = calc_Fcp(f_cp, K_T, K_H, K_D, K_S) * product(multipliers)
+    K_B = overrides["K_B"] if "K_B" in overrides else calc_KB(L_b)
+    K_Zcp = overrides["K_Zcp"] if "K_Zcp" in overrides else calc_KZcp(L_b, d_plate, units)
     Q_r = calc_Qr(F_cp, A_b, K_B, K_Zcp, phi)
-    return Q_r
+    factors = {"K_D": K_D, "K_H": K_H, "K_S": K_S, "K_T": K_T, **multipliers, "K_B": K_B, "K_Zcp": K_Zcp}
+    return Q_r, factors
 
 
 def calc_Mr(F_b: float, S: float, K_Zb: float, K_L: float, phi: float = 0.9) -> float:
@@ -165,6 +254,7 @@ def calc_KL(
     K_S: float = 1.0,
     K_T: float = 1.0,
     L_u: Optional[float] = None,
+    max_ratio: float = 4.0,
 ) -> float:
     """
     Returns KL as per cl. 6.5.3.2 and cl. 7.5.6.4.
@@ -176,10 +266,12 @@ def calc_KL(
 
     if L_u is None then 1.0 is returned
 
+    'max_ratio': the d/b ratio up to which K_L is 1.0 regardless of L_u. Use 2.5 for glulam.
+
     Assumes that member is blocked at each support to take advantage of
     Cl. 6.5.3.2.3 a)
     """
-    if d / b <= 4.0 or L_u is None:
+    if d / b <= max_ratio or L_u is None:
         return 1.0
     if L_u is not None:
         L_e = 1.92 * L_u
@@ -318,18 +410,100 @@ def calculate_compressive_resistance(
     'k_x', 'k_y': Effective length factors about each axis
     'ewp': if True, the member volume size factor is used, see calc_KZc_volume()
     """
+    return compressive_resistance_details(
+        b, d, f_c, E_05, L, L_x, L_y, k_x, k_y, K_D, K_H, K_S, K_T, phi, ewp
+    )[0]
+
+
+def compressive_resistance_details(
+    b: float,
+    d: float,
+    f_c: float,
+    E_05: float,
+    L: float,
+    L_x: float,
+    L_y: float,
+    k_x: float = 1.0,
+    k_y: float = 1.0,
+    K_D: float = 1.0,
+    K_H: float = 1.0,
+    K_S: float = 1.0,
+    K_T: float = 1.0,
+    phi: float = 0.8,
+    ewp: bool = True,
+    overrides: Optional[dict[str, float]] = None,
+    multipliers: Optional[dict[str, float]] = None,
+) -> tuple[float, dict[str, float]]:
+    """
+    Returns (P_r, factors) where 'factors' is every modification factor used, by name, for
+    the governing axis. Arguments as calculate_compressive_resistance(), and:
+
+    'overrides': a value to use instead of the calculated K_Zc, about both axes
+    'multipliers': additional factors that multiply f_c, as K_D, K_H, K_S and K_T do
+    """
+    overrides = check_overrides(overrides, ("K_Zc",))
+    multipliers = dict(multipliers or {})
     A = area_rect(b, d)
-    F_c = calc_Fc(f_c, K_T, K_H, K_D, K_S)
-    P_r_axes = []
+    F_c = calc_Fc(f_c, K_T, K_H, K_D, K_S) * product(multipliers)
+    axes = []
     for depth, unsupported_length, k in ((d, L_x, k_x), (b, L_y, k_y)):
-        if ewp:
+        if "K_Zc" in overrides:
+            K_Zc = overrides["K_Zc"]
+        elif ewp:
             K_Zc = calc_KZc_volume(b, d, L)
         else:
             K_Zc = calc_KZc(depth, unsupported_length)
-        C_c = calc_Cc(unsupported_length, depth, k)
-        K_C = calc_KC(F_c, K_Zc, C_c, E_05, K_S, K_T)
-        P_r_axes.append(calc_Pr(F_c, A, K_Zc, K_C, phi))
-    return min(P_r_axes)
+        K_C = calc_KC(F_c, K_Zc, calc_Cc(unsupported_length, depth, k), E_05, K_S, K_T)
+        axes.append((calc_Pr(F_c, A, K_Zc, K_C, phi), K_Zc, K_C))
+    P_r, K_Zc, K_C = min(axes, key=lambda axis: axis[0])
+    factors = {"K_D": K_D, "K_H": K_H, "K_S": K_S, "K_T": K_T, **multipliers, "K_Zc": K_Zc, "K_C": K_C}
+    return P_r, factors
+
+
+def check_overrides(overrides: Optional[dict[str, float]], allowed: tuple[str, ...]) -> dict:
+    """
+    Returns 'overrides' as a dict after checking that it only names factors in 'allowed'
+    """
+    overrides = dict(overrides or {})
+    unknown = set(overrides) - set(allowed)
+    if unknown:
+        raise ValueError(
+            f"Cannot override {sorted(unknown)} here; the factors that can be are {list(allowed)}"
+        )
+    return overrides
+
+
+def product(factors: dict[str, float]) -> float:
+    """
+    Returns the product of the values in 'factors' (1.0 if there are none)
+    """
+    result = 1.0
+    for value in factors.values():
+        result *= value
+    return result
+
+
+def calc_Pr_axis(
+    F_c: float,
+    A: float,
+    K_Zc: float,
+    E_05: float,
+    depth: float,
+    L: float,
+    k: float = 1.0,
+    K_S: float = 1.0,
+    K_T: float = 1.0,
+    phi: float = 0.8,
+) -> float:
+    """
+    Returns P_r for buckling about one axis
+
+    'depth': member dimension in the direction of buckling
+    'L': unsupported length associated with 'depth'
+    """
+    C_c = calc_Cc(L, depth, k)
+    K_C = calc_KC(F_c, K_Zc, C_c, E_05, K_S, K_T)
+    return calc_Pr(F_c, A, K_Zc, K_C, phi)
 
 
 def calc_Pr(F_c: float, A: float, K_Zc: float, K_C: float, phi: float = 0.8) -> float:
@@ -485,3 +659,174 @@ def calc_Qr_from_published(
     if L_b_published is None or L_b is None:
         return Q_r
     return Q_r * min(L_b / L_b_published, 1.0)
+
+
+### Built-up lumber: 'n_plies' vertical plies of 'b_ply' x 'd', side by side
+
+# Compressive resistance of a built-up column buckling perpendicular to the faces of its
+# plies, relative to a solid column of the same overall size (Cl. 6.5.5)
+BUILTUP_COLUMN_FACTORS = {"nailed": 0.60, "bolted": 0.75, "split ring": 0.80}
+
+
+def calculate_builtup_moment_resistance(
+    b_ply: float,
+    d: float,
+    n_plies: int,
+    f_b: float,
+    E: float,
+    K_D: float = 1.0,
+    K_H: float = 1.0,
+    K_S: float = 1.0,
+    K_T: float = 1.0,
+    phi: float = 0.9,
+    L_u: Optional[float] = None,
+    fastening: Optional[str] = None,
+) -> float:
+    """
+    Returns the moment resistance of a built-up (or, with one ply, a solid) lumber member.
+    Dimensions MUST BE millimeters and stresses MPa.
+
+    K_Zb is that of a single ply. K_L is based on the overall width if the plies are
+    fastened together, otherwise on the width of a single ply.
+    """
+    return builtup_moment_resistance_details(
+        b_ply, d, n_plies, f_b, E, K_D, K_H, K_S, K_T, phi, L_u, fastening
+    )[0]
+
+
+def builtup_moment_resistance_details(
+    b_ply: float,
+    d: float,
+    n_plies: int,
+    f_b: float,
+    E: float,
+    K_D: float = 1.0,
+    K_H: float = 1.0,
+    K_S: float = 1.0,
+    K_T: float = 1.0,
+    phi: float = 0.9,
+    L_u: Optional[float] = None,
+    fastening: Optional[str] = None,
+    overrides: Optional[dict[str, float]] = None,
+    multipliers: Optional[dict[str, float]] = None,
+) -> tuple[float, dict[str, float]]:
+    """
+    Returns (M_r, factors), see calculate_builtup_moment_resistance() and
+    moment_resistance_details() for 'overrides' (K_Zb, K_L) and 'multipliers'
+    """
+    overrides = check_overrides(overrides, ("K_Zb", "K_L"))
+    multipliers = dict(multipliers or {})
+    S = n_plies * section_modulus_rect(b_ply, d)
+    F_b = calc_Fb(f_b, K_T, K_H, K_D, K_S) * product(multipliers)
+    K_Zb = overrides["K_Zb"] if "K_Zb" in overrides else calc_KZ(b_ply, d, ewp=False)
+    b_lateral = b_ply if fastening is None else n_plies * b_ply
+    K_L = overrides["K_L"] if "K_L" in overrides else calc_KL(b_lateral, d, E, F_b, K_S, K_T, L_u)
+    M_r = calc_Mr(F_b, S, K_Zb, K_L, phi)
+    factors = {"K_D": K_D, "K_H": K_H, "K_S": K_S, "K_T": K_T, **multipliers, "K_Zb": K_Zb, "K_L": K_L}
+    return M_r, factors
+
+
+def calculate_builtup_shear_resistance(
+    b_ply: float, d: float, n_plies: int, f_v: float, **kwargs
+) -> float:
+    """
+    Returns the shear resistance of a built-up (or, with one ply, a solid) lumber member,
+    which is the sum of the resistances of its plies.
+
+    'kwargs': the modification factors and phi, see calculate_shear_resistance()
+    """
+    return n_plies * calculate_shear_resistance(b_ply, d, f_v, ewp=False, **kwargs)
+
+
+def builtup_shear_resistance_details(
+    b_ply: float, d: float, n_plies: int, f_v: float, **kwargs
+) -> tuple[float, dict[str, float]]:
+    """
+    Returns (V_r, factors), see calculate_builtup_shear_resistance() and
+    shear_resistance_details()
+    """
+    V_r, factors = shear_resistance_details(b_ply, d, f_v, ewp=False, **kwargs)
+    return n_plies * V_r, factors
+
+
+def calculate_builtup_compressive_resistance(
+    b_ply: float,
+    d: float,
+    n_plies: int,
+    f_c: float,
+    E_05: float,
+    L_x: float,
+    L_y: float,
+    k_x: float = 1.0,
+    k_y: float = 1.0,
+    K_D: float = 1.0,
+    K_H: float = 1.0,
+    K_S: float = 1.0,
+    K_T: float = 1.0,
+    phi: float = 0.8,
+    fastening: Optional[str] = None,
+) -> float:
+    """
+    Returns the compressive resistance parallel to grain of a built-up (or, with one ply,
+    a solid) lumber member about its governing axis, as per Cl. 6.5.5.
+
+    Buckling in the direction of 'd': the plies each act over their full depth, so there is
+        no reduction.
+    Buckling perpendicular to the faces of the plies: the greater of the plies acting
+        independently and, if they are fastened, a solid member of the same overall size
+        multiplied by the factor in BUILTUP_COLUMN_FACTORS.
+
+    'fastening': one of {'nailed', 'bolted', 'split ring'} or None if the plies are not
+        fastened. It is assumed that the fasteners meet the requirements of the clause.
+    """
+    return builtup_compressive_resistance_details(
+        b_ply, d, n_plies, f_c, E_05, L_x, L_y, k_x, k_y, K_D, K_H, K_S, K_T, phi, fastening
+    )[0]
+
+
+def builtup_compressive_resistance_details(
+    b_ply: float,
+    d: float,
+    n_plies: int,
+    f_c: float,
+    E_05: float,
+    L_x: float,
+    L_y: float,
+    k_x: float = 1.0,
+    k_y: float = 1.0,
+    K_D: float = 1.0,
+    K_H: float = 1.0,
+    K_S: float = 1.0,
+    K_T: float = 1.0,
+    phi: float = 0.8,
+    fastening: Optional[str] = None,
+    overrides: Optional[dict[str, float]] = None,
+    multipliers: Optional[dict[str, float]] = None,
+) -> tuple[float, dict[str, float]]:
+    """
+    Returns (P_r, factors) for the governing case, see
+    calculate_builtup_compressive_resistance(). 'overrides' may give K_Zc (for every axis).
+    When the fastened plies acting as a solid member govern, 'factors' includes
+    K_built_up, the factor in BUILTUP_COLUMN_FACTORS.
+    """
+    overrides = check_overrides(overrides, ("K_Zc",))
+    multipliers = dict(multipliers or {})
+    F_c = calc_Fc(f_c, K_T, K_H, K_D, K_S) * product(multipliers)
+    b = n_plies * b_ply
+    A = area_rect(b, d)
+
+    def axis(depth: float, L: float, k: float, built_up: float = 1.0) -> tuple:
+        K_Zc = overrides["K_Zc"] if "K_Zc" in overrides else calc_KZc(depth, L)
+        K_C = calc_KC(F_c, K_Zc, calc_Cc(L, depth, k), E_05, K_S, K_T)
+        factors = {"K_Zc": K_Zc, "K_C": K_C}
+        if built_up != 1.0:
+            factors["K_built_up"] = built_up
+        return built_up * calc_Pr(F_c, A, K_Zc, K_C, phi), factors
+
+    x = axis(d, L_x, k_x)
+    y = axis(b_ply, L_y, k_y)
+    if n_plies > 1 and fastening is not None:
+        y = max(y, axis(b, L_y, k_y, BUILTUP_COLUMN_FACTORS[fastening]), key=lambda a: a[0])
+    P_r, axis_factors = min(x, y, key=lambda a: a[0])
+    factors = {"K_D": K_D, "K_H": K_H, "K_S": K_S, "K_T": K_T, **multipliers, **axis_factors}
+    return P_r, factors

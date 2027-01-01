@@ -1,0 +1,34 @@
+[project]
+name = "ym-sizer"
+version = "0.1.0"
+description = "Lumber and EWP member design to CSA O86, with ymprint documents"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.14"
+dependencies = [
+    "forallpeople>=4.0.0",
+    "numpy>=2.6.0",
+    "pandas>=3.1.2",
+    "ymprint>=0.47.1",
+]
+
+[project.optional-dependencies]
+test = [
+    "beamz9000[pycba,ymprint]>=0.17",
+    "pytest>=9.2.0",
+    "pyyaml>=6.0.5",
+]
+tools = [
+    "pdfplumber>=0.11.11",
+    "pyyaml>=6.0.5",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.16,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "sizer"
+module-root = ""
+wheel-exclude = ["*.pdf"]
+source-exclude = ["*.pdf", "raw_materials"]

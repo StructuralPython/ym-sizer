@@ -1,9 +1,8 @@
 """
 Functions for reading factored demands out of beamz9000 analysis results.
 
-The results are what the ymprint `_beam` block puts in the document's variables, or the
-BeamResults that `beam.analyze()` returns in Python (beamz9000 0.17 or later), or its
-`to_dict()`. Reactions are one entry per support, in order (beamz9000 0.13 or later). This
+The results are the BeamResults returned by beamz9000's beam.analyze() or the equivalent
+plain dict, which is what the ymprint `_beam` block puts in the document's variables. This
 module does not import beamz9000.
 
 All demands are returned in N and N*mm, as dicts keyed by load combination name.
@@ -11,7 +10,9 @@ All demands are returned in N and N*mm, as dicts keyed by load combination name.
 
 import math
 from collections.abc import Mapping
-from typing import Optional
+from typing import Any, Optional
+
+import numpy as np
 
 from sizer.lumber_ewp import calc_KD, calc_PS
 
@@ -57,9 +58,8 @@ def select_combos(results: Mapping, combos: Optional[list[str]] = None) -> list[
     """
     if not isinstance(results, Mapping):
         raise TypeError(
-            "analysis_results must be beamz9000 results (the `_beam` block's variable or "
-            f"beam.analyze()), not {type(results).__name__}. Convert an AnalysisResult with "
-            "beamz9000.results.results_dict(beam, result)."
+            "analysis_results must be a beamz9000 BeamResults or results dict, not "
+            f"{type(results).__name__}. Get one with beam.analyze()."
         )
     available = results["combos"].get("forces", [])
     if combos is not None:
@@ -150,6 +150,17 @@ def factored_tensions(
     return {k: max(hi, 0.0) * factor for k, (hi, lo) in extremes.items()}
 
 
+def support_reactions(results: Mapping) -> list[Mapping]:
+    """
+    Returns the reactions of each support, left to right, keyed by load case and combination
+    """
+    reactions = results["reactions"]
+    if "by_node" in reactions:
+        return reactions["by_node"]
+    # beamz9000 before 0.13.0 keyed the reactions by support label
+    return list(reactions.values())
+
+
 def factored_bearings(
     results: Mapping, combos: Optional[list[str]] = None
 ) -> dict[str, float]:
@@ -159,32 +170,40 @@ def factored_bearings(
     """
     names = select_combos(results, combos)
     factor = force_factor(results)
-    supports = supports_of(results)
+    supports = support_reactions(results)
     return {
         name: max([0.0, *(support[name]["Fy"] for support in supports)]) * factor
         for name in names
     }
 
 
-def combo_cases(results: Mapping, name: str) -> list[str]:
+def combo_factors(results: Mapping, name: str) -> dict[str, float]:
     """
-    Returns the load cases in the load combination, 'name', which are read from the
-    analysed model in 'results' (or its exported JSON data). If 'name' is a load case then
-    it is the only one.
+    Returns the factor on each load case in the load combination, 'name', which are read
+    from the analysed model in 'results' (or its exported JSON data). If 'name' is a load
+    case then it is the only one.
     """
     if name in results["cases"]:
-        return [name]
+        return {name: 1.0}
     model = results.get("model")
     exported = isinstance(model, dict)
     load_combos = model.get("load_combos") if exported else getattr(model, "load_combos", None)
     if not load_combos or name not in load_combos:
         raise ValueError(
             f"The load cases in {name!r} are not known because the analysis results do not "
-            "include their 'model'. Keep the model in the results or provide K_D."
+            "include their 'model'. Keep the model in the results (or, if only K_D is "
+            "needed, provide K_D)."
         )
     combo = load_combos[name]
     factors = combo["factors"] if exported else combo.factors
-    return [case for case, factor in factors.items() if factor]
+    return {case: factor for case, factor in factors.items() if factor}
+
+
+def combo_cases(results: Mapping, name: str) -> list[str]:
+    """
+    Returns the load cases in the load combination, 'name'
+    """
+    return list(combo_factors(results, name))
 
 
 def total_load(results: Mapping, case: str, direction: str) -> float:
@@ -194,20 +213,7 @@ def total_load(results: Mapping, case: str, direction: str) -> float:
 
     'direction': one of {'Fy', 'Fx'}, transverse to or along the member
     """
-    return abs(sum(support[case][direction] for support in supports_of(results)))
-
-
-def supports_of(results: Mapping) -> list:
-    """
-    Returns the reactions at each support, in order: {case or combination: {Fy, Mz, Fx}}
-    """
-    reactions = results["reactions"]
-    if "by_node" not in reactions:
-        raise ValueError(
-            "The reactions are not in the form of beamz9000 0.13 or later (a 'by_node' list "
-            "with one entry per support). Analyse the beam again with a current beamz9000."
-        )
-    return list(reactions["by_node"])
+    return abs(sum(support[case][direction] for support in support_reactions(results)))
 
 
 def load_duration_factors(
@@ -283,3 +289,170 @@ def governing_dcr(dcrs: dict[str, float]) -> tuple[str, float]:
     Returns the name of the governing load combination and its demand/capacity ratio
     """
     return max(dcrs.items(), key=lambda item: item[1])
+
+
+### Shear along the member, for the glulam C_V. 'beam' is a beamz9000 scheme Beam.
+
+def shear_arrays(
+    results: Mapping, beam: Any, combos: Optional[list[str]] = None
+) -> dict[str, np.ndarray]:
+    """
+    Returns a 2xn array of x (mm) and shear force (N) along the member for each load
+    combination.
+
+    The arrays are read from results["arrays"], which beamz9000 includes when the beam's
+    'results' list has 'arrays'. If they are not there, or have too few stations to describe
+    the shear between the loads and supports, they are calculated by the live model.
+    """
+    extremes = extreme_values(results, "shear", combos)
+    to_N = force_factor(results)
+    breaks = shear_break_locations(beam, results)
+    arrays = {}
+    for name, (hi, lo) in extremes.items():
+        array = result_shear_array(results, name)
+        if array is None or not describes_shear(array, breaks, hi * to_N, lo * to_N):
+            array = model_shear_array(results, breaks, name)
+            if not describes_shear(array, breaks, hi * to_N, lo * to_N):
+                raise ValueError(
+                    f"The shear along the member in {name!r} does not match its max and min "
+                    "in the analysis results. If the model was read from a file, analyse the "
+                    "beam again with 'arrays' in its 'results'."
+                )
+        arrays[name] = array
+    return arrays
+
+
+def result_shear_array(results: Mapping, name: str) -> Optional[np.ndarray]:
+    """
+    Returns the 2xn array of x (mm) and shear force (N) for one load combination in
+    results["arrays"], or None if it is not there
+    """
+    arrays = results.get("arrays")
+    if arrays is None or name not in arrays.get("shear", {}):
+        return None
+    units = results["units"]
+    to_mm = 1.0 if units is None else LENGTH_UNITS[units["x"]]
+    x, V = np.array(arrays["x"], dtype=float), np.array(arrays["shear"][name], dtype=float)
+    return np.array([x * to_mm, V * force_factor(results)])
+
+
+def describes_shear(array: np.ndarray, breaks: list[float], hi: float, lo: float) -> bool:
+    """
+    Returns True if 'array' has the max and min shear, 'hi' and 'lo' (within 1%), and at
+    least two stations inside of each segment between 'breaks'
+    """
+    x, V = array
+    margin = 1e-7 * (breaks[-1] - breaks[0])
+    counts = [
+        np.count_nonzero((x > start + margin) & (x < end - margin))
+        for start, end in zip(breaks, breaks[1:])
+    ]
+    tolerance = 0.01 * max(abs(hi), abs(lo))
+    return min(counts) >= 2 and np.allclose(
+        [V.max(), V.min()], [hi, lo], rtol=0, atol=tolerance
+    )
+
+
+def model_shear_array(
+    results: Mapping, breaks: list[float], name: str
+) -> tuple[np.ndarray, np.ndarray]:
+    """
+    Returns x (mm) and shear force (N) from the live model in 'results', including at points
+    just to each side of 'breaks' (mm).
+    """
+    model = results.get("model")
+    if model is None or isinstance(model, dict):
+        raise ValueError(
+            "The analysis results do not include arrays of the shear along the member with "
+            "enough stations, or the live model to calculate them from. Add 'arrays' to "
+            "the beam's 'results'."
+        )
+    # The models are in N and m or, without units, in the same units as the results
+    m_to_mm = 1.0 if results["units"] is None else 1000.0
+    L = breaks[-1]
+    offset = 1e-6 * L
+    x = np.concatenate([np.linspace(0, L, 241), *([a - offset, a + offset] for a in breaks)])
+    x = np.unique(x[(x >= 0) & (x <= L)])
+    member = next(iter(model.members.values()))
+    V = member.shear_array("Fy", len(x), name, x_array=x / m_to_mm)[1]
+    return x, np.asarray(V, dtype=float)
+
+
+def si_magnitude(value: Any) -> float:
+    """
+    Returns 'value' in SI base units if it is a forallpeople Physical, otherwise as a float
+    """
+    return float(getattr(value, "value", value))
+
+
+def shear_break_locations(beam: Any, results: Mapping) -> list[float]:
+    """
+    Returns the sorted locations, in mm, of the ends and supports of 'beam', its point
+    loads, and the ends of its distributed loads
+    """
+    to_mm = 1.0 if results["units"] is None else 1000.0
+    locations = [si_magnitude(node) for node in beam.nodes]
+    for load in beam.resolved_loads:
+        if load.kind == "point":
+            locations.append(si_magnitude(load.x1))
+        elif load.kind == "line":
+            locations += [si_magnitude(load.x1), si_magnitude(load.x2)]
+    # Rounded to remove duplicates that differ by floating point error
+    return sorted({round(location * to_mm, 6) for location in locations})
+
+
+def check_beam_matches(beam: Any, results: Mapping) -> None:
+    """
+    Raises a ValueError if the load cases of 'beam' are not those in 'results'
+    """
+    cases = {"uncased" if load.case is None else load.case for load in beam.resolved_loads}
+    if not set(results["cases"]) <= cases:
+        raise ValueError(
+            f"The beam has load cases {sorted(cases)} but the analysis results have "
+            f"{sorted(results['cases'])}. Are the results from this beam?"
+        )
+
+
+def factored_total_loads(
+    results: Mapping, beam: Any, combos: Optional[list[str]] = None
+) -> dict[str, float]:
+    """
+    Returns W_f, the sum of the magnitudes of the factored transverse loads on 'beam', for
+    each load combination, in N
+    """
+    check_beam_matches(beam, results)
+    totals = {}
+    for name in select_combos(results, combos):
+        factors = combo_factors(results, name)
+        total = 0.0
+        for load in beam.resolved_loads:
+            factor = factors.get("uncased" if load.case is None else load.case, 0.0)
+            if load.kind == "point":
+                P = si_magnitude(load.mag1) * math.cos(math.radians(load.angle))
+            elif load.kind == "line":
+                w = (si_magnitude(load.mag1) + si_magnitude(load.mag2)) / 2
+                P = w * (si_magnitude(load.x2) - si_magnitude(load.x1))
+            else:
+                P = 0.0
+            total += abs(factor * P)
+        # cos(90 degrees) is not exactly 0
+        totals[name] = total if total > 1e-9 else 0.0
+    return totals
+
+
+def factored_signed_moments(
+    results: Mapping, sign: str, combos: Optional[list[str]] = None
+) -> dict[str, float]:
+    """
+    Returns the magnitude of the largest positive (sagging) or negative (hogging) moment for
+    each load combination, in N*mm
+
+    'sign': one of {'positive', 'negative'}
+    """
+    if sign not in ("positive", "negative"):
+        raise ValueError("sign must be one of {'positive', 'negative'}.")
+    extremes = extreme_values(results, "moment", combos)
+    factor = moment_factor(results)
+    if sign == "positive":
+        return {k: max(hi, 0.0) * factor for k, (hi, lo) in extremes.items()}
+    return {k: max(-lo, 0.0) * factor for k, (hi, lo) in extremes.items()}

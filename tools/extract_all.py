@@ -1,7 +1,8 @@
 """Regenerate every data/ YAML file from the PDFs in raw_materials/.
 
-Usage (needs pdfplumber: pip install -r tools/requirements.txt):
-    python tools/extract_all.py
+Usage (needs the tools extra):
+    uv sync --extra tools
+    uv run python tools/extract_all.py
 """
 
 import runpy

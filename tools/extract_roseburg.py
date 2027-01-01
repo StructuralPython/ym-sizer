@@ -17,7 +17,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ewp_common import (  # noqa: E402
-    RAW, DATA, check, depth_in, ijoist, num, page_text, scl_grade, source_block, write_yaml,
+    RAW, DATA, check, depth_factor, depth_in, flat_thickness_factor, ijoist, num, page_text, scl_grade,
+    source_block, tension_length_factor, write_yaml,
 )
 
 SPAN_PDF = RAW / "Roseburg" / "Canadian-I-Joist-Span-Tables-LSD-0125.pdf"
@@ -27,6 +28,7 @@ GUIDE_JOIST_PAGE = 8
 GUIDE_JOIST_CROP = (120, 330, 570, 650)
 LVL_PAGE = 36
 LVL_COLUMN_PAGE = 43
+LVL_SOURCE = f"Roseburg Residential Design Guide, p. {LVL_PAGE}"
 
 # --------------------------------------------------------------------------
 # RFPI joists
@@ -199,12 +201,23 @@ def extract_lvl() -> dict:
                     f_c=v["f_c"],
                     f_v=(v["f_v"], "Edgewise."),
                     f_v_flat=(v["f_v_flat"], "Flatwise."),
-                    f_b_size_exponent=mill["exponent"],
-                    f_b_size_exponent_published=mill["exponent_published"],
-                    f_b_size_small_depth_factor=mill["small_depth_factor"],
-                    f_b_flat_size={"t_ref_in": 1.75, "exponent": 0.2, "exponent_published": "1/5"},
-                    f_t_length={"L_ref_ft": 20, "exponent": round(1 / 9, 4), "exponent_published": "1/9",
-                                "L_less_than_4ft_factor": 1.196},
+                    factors=[
+                        depth_factor(
+                            exponent=mill["exponent"],
+                            exponent_published=mill["exponent_published"],
+                            small_depth_factor=mill["small_depth_factor"],
+                            source=f"{LVL_SOURCE}, note 4",
+                            note=f"For {mill['species']} LVL (Mill #{mill['mill']}).",
+                        ),
+                        flat_thickness_factor(
+                            t_ref_in=1.75, t_ref_published="1-3/4 in.", exponent=0.2,
+                            exponent_published="1/5", source=f"{LVL_SOURCE}, note 5",
+                        ),
+                        tension_length_factor(
+                            L_ref_ft=20, exponent=round(1 / 9, 6), exponent_published="1/9",
+                            short_length_factor=1.196, source=f"{LVL_SOURCE}, note 6",
+                        ),
+                    ],
                 )
             )
     return {
@@ -222,7 +235,7 @@ def extract_lvl() -> dict:
             "Tabulated values do not include the resistance factor.",
             "Specified strengths may be adjusted for load duration in accordance with the code, except modulus of elasticity.",
             "Each grade is listed once per producing mill because the edgewise f_b depth factor differs: (12/d)^(1/8) for Douglas fir LVL (Mill #1055), (12/d)^(1/5) for Southern pine LVL (Mill #1125). The strengths themselves are the same.",
-            "For depths less than 3-1/2 in., multiply edgewise f_b by d_less_than_3.5in_factor instead of applying the depth factor.",
+            "The edgewise depth factor (K_Zb), flatwise thickness factor (K_Zb_flat) and tension length factor (K_Zt) are in each grade's factors.",
             "f_b, f_cp and f_v are edgewise (beam) values; flatwise values are in f_b_flat, f_cp_flat and f_v_flat.",
             "G and SG are not published in this table.",
             "Not all grades/sizes are available in all markets.",

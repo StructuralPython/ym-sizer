@@ -11,7 +11,7 @@ source:
 basis: CSA O86 limit states design; specified strengths, standard term load duration; dry service only
 notes:
 - To obtain factored resistances, apply the appropriate formulae from CSA O86 to the specified strengths shown.
-- f_b is for a 12 in. depth; apply f_b_size_factor for other depths.
+- f_b is for a 12 in. depth; for other depths apply the K_Zb depth factor in each grade's factors.
 - f_t has been adjusted to reflect the volume effects for most standard applications.
 - SG is the equivalent specific gravity for lateral connection design only.
 - 'E is the modulus used with a separate shear deflection term: delta = 270 w L^4 / (E b d^3) + 28.8 w L^2 / (E b d) (simple span UDL; w plf, L ft, b and d in., E psi).'
@@ -79,26 +79,23 @@ grades:
   SG:
     value: 0.5
     note: Specific gravity of 0.58 may be used for bolts installed perpendicular to face and loaded perpendicular to grain.
-  f_b_size_factor:
-    formula: f_b * (d_ref / d) ** exponent
-    d_ref_in: 12
-    d_ref_mm: 304.8
-    exponent: 0.092
-    exponent_published: '0.092'
-    d_less_than_3.5in_factor: null
-  f_b_flat_size_factor:
-    formula: null
-    t_ref_in: null
-    t_ref_mm: null
-    exponent: null
-    exponent_published: null
-  f_t_length_factor:
-    formula: null
-    L_ref_ft: null
-    L_ref_mm: null
-    exponent: null
-    exponent_published: null
-    L_less_than_4ft_factor: null
+  factors:
+  - name: K_Zb
+    strength: f_b
+    mode: replace
+    description: Depth factor for edgewise bending (f_b is for a 12 in. depth)
+    cases:
+    - when: null
+      formula: (d_ref / d) ** exponent
+    constants:
+    - name: d_ref
+      value: 305
+      published: 12 in.
+    - name: exponent
+      value: 0.092
+      published: '0.092'
+    source: Weyerhaeuser TJ-9505, p. 4, note 3
+    note: null
   source_page: 4
 - manufacturer: Weyerhaeuser
   product: Microllam LVL
@@ -161,26 +158,23 @@ grades:
   SG:
     value: 0.5
     note: null
-  f_b_size_factor:
-    formula: f_b * (d_ref / d) ** exponent
-    d_ref_in: 12
-    d_ref_mm: 304.8
-    exponent: 0.136
-    exponent_published: '0.136'
-    d_less_than_3.5in_factor: null
-  f_b_flat_size_factor:
-    formula: null
-    t_ref_in: null
-    t_ref_mm: null
-    exponent: null
-    exponent_published: null
-  f_t_length_factor:
-    formula: null
-    L_ref_ft: null
-    L_ref_mm: null
-    exponent: null
-    exponent_published: null
-    L_less_than_4ft_factor: null
+  factors:
+  - name: K_Zb
+    strength: f_b
+    mode: replace
+    description: Depth factor for edgewise bending (f_b is for a 12 in. depth)
+    cases:
+    - when: null
+      formula: (d_ref / d) ** exponent
+    constants:
+    - name: d_ref
+      value: 305
+      published: 12 in.
+    - name: exponent
+      value: 0.136
+      published: '0.136'
+    source: Weyerhaeuser TJ-9505, p. 4, note 3
+    note: null
   source_page: 4
 - manufacturer: Weyerhaeuser
   product: Parallam PSL
@@ -242,26 +236,23 @@ grades:
   SG:
     value: 0.5
     note: null
-  f_b_size_factor:
-    formula: f_b * (d_ref / d) ** exponent
-    d_ref_in: 12
-    d_ref_mm: 304.8
-    exponent: 0.111
-    exponent_published: '0.111'
-    d_less_than_3.5in_factor: null
-  f_b_flat_size_factor:
-    formula: null
-    t_ref_in: null
-    t_ref_mm: null
-    exponent: null
-    exponent_published: null
-  f_t_length_factor:
-    formula: null
-    L_ref_ft: null
-    L_ref_mm: null
-    exponent: null
-    exponent_published: null
-    L_less_than_4ft_factor: null
+  factors:
+  - name: K_Zb
+    strength: f_b
+    mode: replace
+    description: Depth factor for edgewise bending (f_b is for a 12 in. depth)
+    cases:
+    - when: null
+      formula: (d_ref / d) ** exponent
+    constants:
+    - name: d_ref
+      value: 305
+      published: 12 in.
+    - name: exponent
+      value: 0.111
+      published: '0.111'
+    source: Weyerhaeuser TJ-9505, p. 4, note 3
+    note: null
   source_page: 4
 - manufacturer: Weyerhaeuser
   product: Parallam PSL
@@ -326,24 +317,21 @@ grades:
   SG:
     value: 0.5
     note: null
-  f_b_size_factor:
-    formula: f_b * (d_ref / d) ** exponent
-    d_ref_in: 12
-    d_ref_mm: 304.8
-    exponent: 0.111
-    exponent_published: '0.111'
-    d_less_than_3.5in_factor: null
-  f_b_flat_size_factor:
-    formula: null
-    t_ref_in: null
-    t_ref_mm: null
-    exponent: null
-    exponent_published: null
-  f_t_length_factor:
-    formula: null
-    L_ref_ft: null
-    L_ref_mm: null
-    exponent: null
-    exponent_published: null
-    L_less_than_4ft_factor: null
+  factors:
+  - name: K_Zb
+    strength: f_b
+    mode: replace
+    description: Depth factor for edgewise bending (f_b is for a 12 in. depth)
+    cases:
+    - when: null
+      formula: (d_ref / d) ** exponent
+    constants:
+    - name: d_ref
+      value: 305
+      published: 12 in.
+    - name: exponent
+      value: 0.111
+      published: '0.111'
+    source: Weyerhaeuser TJ-9505, p. 4, note 3
+    note: null
   source_page: 4

@@ -1,9 +1,63 @@
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from typing import Callable, Optional
+from typing import Any, Callable, ClassVar, Optional
 
-from sizer import beamz_results, lumber_ewp
+import numpy as np
+
+from sizer import beamz_results, glulam, lumber_ewp
+from sizer.factors import CustomFactor, Evaluation, FactorError, factors_for
 from sizer.section_calcs import area_rect, calculate_EI, moi_rect
+from sizer.section_data.o86_glulam import GLULAM
+from sizer.section_data.o86_lumber import LIGHT_FRAMING
+
+# The check each specified strength is used in, and the CSA O86 factors of that check that
+# a custom factor in 'replace' mode may take the place of
+CHECKS = {"moment": "f_b", "shear": "f_v", "compression": "f_c", "bearing": "f_cp"}
+REPLACEABLE = {
+    "moment": ("K_Zb", "K_L"),
+    "shear": ("K_Zv",),
+    "compression": ("K_Zc",),
+    "bearing": ("K_B", "K_Zcp"),
+}
+GENERAL_FACTORS = ("K_D", "K_H", "K_S", "K_T")
+
+# The CSA O86 clause that each factor is calculated to in sizer.lumber_ewp, with ewp=False
+# and ewp=True
+O86_ORIGINS = {
+    "K_Zb": ("CSA O86 cl. 6.4.5.1", "CSA O86 cl. 6.4.5.3"),
+    "K_Zv": ("CSA O86 cl. 6.4.5.1", "CSA O86 cl. 6.4.5.3"),
+    "K_L": ("CSA O86 cl. 6.5.3.2", "CSA O86 cl. 6.5.3.2"),
+    "K_Zc": ("CSA O86 cl. 6.5.5", "CSA O86 cl. 7.5.8"),
+    "K_C": ("CSA O86 cl. 6.5.5", "CSA O86 cl. 6.5.5"),
+    "K_B": ("CSA O86 cl. 6.5.6.5", "CSA O86 cl. 6.5.6.5"),
+    "K_Zcp": ("CSA O86 cl. 6.5.6.4", "CSA O86 cl. 6.5.6.4"),
+    "K_built_up": ("CSA O86 cl. 6.5.5", "CSA O86 cl. 6.5.5"),
+}
+
+
+@dataclass(frozen=True)
+class FactorRecord:
+    """
+    One modification factor used in a resistance, kept for review.
+
+    'mode': 'O86' (calculated to CSA O86), 'input' (given to the member), 'replace' (a
+        custom factor used instead of the O86 factor of the same name) or 'multiply' (a
+        custom factor that multiplies the specified strength)
+    'origin': the CSA O86 clause, 'input', or the custom factor's source
+    'formula': the custom factor's formula as stored, 'when': the condition of the case used
+    'substituted': the formula with the values put in
+    'replaced': the O86 value that a 'replace' factor took the place of
+    """
+
+    name: str
+    value: float
+    mode: str
+    origin: Optional[str] = None
+    formula: Optional[str] = None
+    substituted: Optional[str] = None
+    when: Optional[str] = None
+    replaced: Optional[float] = None
+    note: Optional[str] = None
 
 
 @dataclass(kw_only=True)
@@ -19,7 +73,8 @@ class WoodBeamColumn:
 
     'analysis_results': beamz9000 results: the variable populated by the ymprint `_beam`
         block, or in Python the BeamResults of `beam.analyze()` (beamz9000 0.17 or later)
-        or its `to_dict()`. Must include 'axial' for the axial and interaction checks, and
+        or its `to_dict()`. Reactions keyed by support label (beamz9000 before 0.13) are
+        also read. Must include 'axial' for the axial and interaction checks, and
         'model' to calculate K_D.
     'L': overall member length
     'f_b', 'f_v', 'f_c', 'f_cp': specified strengths in bending, longitudinal shear,
@@ -43,12 +98,25 @@ class WoodBeamColumn:
         'analysis_results' that are of long-term (e.g. dead), standard-term (e.g. live and
         snow), and short-term (e.g. wind and earthquake) duration. Used to calculate K_D for
         each load combination, so every load case in the combinations must be listed.
+        Any short-term load in a combination, including a companion load, gives K_D = 1.15.
+        It is the engineer's responsibility to also include the combination without the
+        short-term load.
     'K_D': load duration factor. If provided, it is used for every load combination
         instead of being calculated.
     'K_H', 'K_S', 'K_T': system, service, and treatment factors. One value of each is
         applied to every strength.
     'ewp': if True, the lumber size factors are not used
     'combos': the load combinations to check (default = all force combinations)
+    'custom_factors': manufacturer or situation-specific modification factors (see
+        sizer/factors.py): a grade record from a data file (its 'factors' are used), or a
+        list of CustomFactors or of factor mappings. A factor for f_b, f_v, f_c or f_cp is
+        applied in the moment, shear, compression or bearing resistance. Factors for other
+        strengths (e.g. f_t, f_b_flat) are kept in 'inapplicable_factors' and not applied.
+        Custom factors cannot be used with a published M_r, V_r or Q_r.
+
+    After a resistance is calculated, 'factors[check][combo][name]' holds a FactorRecord for
+    every modification factor used ('check' is one of 'moment', 'shear', 'compression',
+    'bearing'), and 'factor_table(check)' gives them as a table.
     """
 
     analysis_results: Mapping
@@ -86,8 +154,43 @@ class WoodBeamColumn:
     ewp: bool = False
     combos: Optional[list[str]] = None
     tag: Optional[str] = None
+    custom_factors: Any = None
+    factors: dict = field(init=False, default_factory=dict, repr=False, compare=False)
+    inapplicable_factors: list = field(init=False, default_factory=list, repr=False, compare=False)
+
+    # The strength each check uses, the O86 factors in each check that a custom factor in
+    # 'replace' mode may take the place of, and where factors other than those of
+    # O86_ORIGINS come from. Subclasses change these.
+    checks: ClassVar[dict[str, str]] = CHECKS
+    replaceable_factors: ClassVar[dict[str, tuple[str, ...]]] = REPLACEABLE
+    origins: ClassVar[dict[str, str]] = {}
 
     def __post_init__(self):
+        self.custom_factors = factors_for(self.custom_factors)
+        self.inapplicable_factors = [
+            f for f in self.custom_factors if self.check_of(f.strength) is None
+        ]
+        published = {"moment": self.M_r, "shear": self.V_r, "bearing": self.Q_r}
+        REPLACEABLE = self.replaceable_factors
+        for factor in self.custom_factors:
+            check = self.check_of(factor.strength)
+            if check is None:
+                continue
+            if published.get(check) is not None:
+                raise FactorError(
+                    f"Custom factor {factor.name!r} modifies {factor.strength}, but a published "
+                    f"resistance is given for the {check} check"
+                )
+            if factor.mode == "replace" and factor.name not in REPLACEABLE[check]:
+                raise FactorError(
+                    f"Custom factor {factor.name!r} replaces a factor that the {check} check does "
+                    f"not use; it can replace {list(REPLACEABLE[check])}, or use mode: multiply"
+                )
+            if factor.mode == "multiply" and factor.name in GENERAL_FACTORS + REPLACEABLE[check]:
+                raise FactorError(
+                    f"Custom factor {factor.name!r} has the name of a factor the {check} check "
+                    "already uses; give it another name, or use mode: replace"
+                )
         if self.EI is None:
             require_values("EI", b=self.b, d=self.d, E=self.E)
         if self.M_r is None:
@@ -150,10 +253,10 @@ class WoodBeamColumn:
         Returns M_r about the strong axis for each load combination, in N*mm
         """
         if self.M_r is not None:
-            return scale_by_KD(self.M_r, self.load_duration_factors())
-        return calculate_per_combo(
-            lumber_ewp.calculate_moment_resistance,
-            self.load_duration_factors(),
+            return self._published("moment", self.M_r)
+        return self._calculate(
+            "moment",
+            lumber_ewp.moment_resistance_details,
             b=self.b,
             d=self.d,
             f_b=self.f_b,
@@ -171,10 +274,10 @@ class WoodBeamColumn:
         Returns V_r for each load combination, in N
         """
         if self.V_r is not None:
-            return scale_by_KD(self.V_r, self.load_duration_factors())
-        return calculate_per_combo(
-            lumber_ewp.calculate_shear_resistance,
-            self.load_duration_factors(),
+            return self._published("shear", self.V_r)
+        return self._calculate(
+            "shear",
+            lumber_ewp.shear_resistance_details,
             b=self.b,
             d=self.d,
             f_v=self.f_v,
@@ -190,9 +293,9 @@ class WoodBeamColumn:
         Returns P_r about the governing axis for each load combination, in N
         """
         require_values("P_r", b=self.b, d=self.d, f_c=self.f_c, E_05=self.E_05)
-        return calculate_per_combo(
-            lumber_ewp.calculate_compressive_resistance,
-            self.load_duration_factors(),
+        return self._calculate(
+            "compression",
+            lumber_ewp.compressive_resistance_details,
             b=self.b,
             d=self.d,
             f_c=self.f_c,
@@ -215,14 +318,14 @@ class WoodBeamColumn:
         compression perpendicular to grain.
         """
         if self.Q_r is not None:
-            return scale_by_KD(
+            return self._published(
+                "bearing",
                 lumber_ewp.calc_Qr_from_published(self.Q_r, self.L_b_published, self.L_b),
-                self.load_duration_factors(),
             )
         require_values("Q_r", b=self.b, L_b=self.L_b, f_cp=self.f_cp)
-        return calculate_per_combo(
-            lumber_ewp.calculate_perp_compressive_resistance,
-            self.load_duration_factors(),
+        return self._calculate(
+            "bearing",
+            lumber_ewp.perp_compressive_resistance_details,
             b=self.b,
             d=self.L_b,
             f_cp=self.f_cp,
@@ -233,6 +336,207 @@ class WoodBeamColumn:
             ewp=self.ewp,
             L_b=self.L_b,
         )
+
+    # Modification factors
+
+    def check_of(self, strength: str) -> Optional[str]:
+        """
+        Returns the check that 'strength' is used in, or None
+        """
+        for check, used in self.checks.items():
+            if used == strength:
+                return check
+        return None
+
+    def _calculate(
+        self,
+        check: str,
+        details: Callable,
+        per_combo: Optional[dict[str, dict]] = None,
+        **kwargs,
+    ) -> dict[str, float]:
+        """
+        Returns the resistance from 'details' (a *_details function of sizer.lumber_ewp or
+        sizer.glulam) for each load combination, with the custom factors for 'check'
+        applied, and records every factor used in self.factors[check]
+
+        'per_combo': arguments of 'details' that differ by load combination
+        'kwargs': the arguments that do not; K_D, overrides, and multipliers are added
+        """
+        resistances, records = {}, {}
+        for combo, K_D in self.load_duration_factors().items():
+            args = {**kwargs, **(per_combo or {}).get(combo, {})}
+            custom = self._evaluate_custom(check, K_D, args["K_H"])
+            overrides = {n: e.value for n, (f, e) in custom.items() if f.mode == "replace"}
+            multipliers = {n: e.value for n, (f, e) in custom.items() if f.mode == "multiply"}
+            resistance, used = details(
+                K_D=K_D, overrides=overrides, multipliers=multipliers, **args
+            )
+            o86 = details(K_D=K_D, multipliers=multipliers, **args)[1] if overrides else used
+            resistances[combo] = resistance
+            records[combo] = {
+                name: self._record(check, name, value, custom.get(name), o86.get(name))
+                for name, value in used.items()
+            }
+        self.factors[check] = records
+        return resistances
+
+    def _published(self, check: str, resistance: float) -> dict[str, float]:
+        """
+        Returns a published resistance (for K_D = 1.0) scaled by K_D for each load
+        combination, and records K_D in self.factors[check]
+        """
+        K_Ds = self.load_duration_factors()
+        self.factors[check] = {
+            combo: {
+                "K_D": FactorRecord(
+                    "K_D", K_D, *self._general_origin("K_D"),
+                    note="on the published resistance (for K_D = 1.0)",
+                )
+            }
+            for combo, K_D in K_Ds.items()
+        }
+        return scale_by_KD(resistance, K_Ds)
+
+    def member_variables(self, K_D: Optional[float] = None, K_H: Optional[float] = None) -> dict:
+        """
+        Returns the values of the member variables that custom factor formulas may use
+        (sizer.factors.VARIABLES)
+        """
+        return {
+            "b": self.b,
+            "d": self.d,
+            "t": self.b,
+            "L": self.L,
+            "L_u": self.L_u,
+            "L_x": default_length(self.L_x, self.L),
+            "L_y": default_length(self.L_y, self.L),
+            "L_b": self.L_b,
+            "K_D": K_D,
+            "K_H": self.K_H if K_H is None else K_H,
+            "K_S": self.K_S,
+            "K_T": self.K_T,
+        }
+
+    def _evaluate_custom(
+        self, check: str, K_D: float, K_H: float
+    ) -> dict[str, tuple[CustomFactor, Evaluation]]:
+        """
+        Returns {name: (factor, evaluation)} for the custom factors that apply to 'check'
+        """
+        variables = self.member_variables(K_D, K_H)
+        out = {}
+        for factor in self.custom_factors:
+            if self.check_of(factor.strength) == check:
+                try:
+                    out[factor.name] = (factor, factor.evaluate(**variables))
+                except FactorError as error:
+                    raise FactorError(f"Custom factor {factor.name!r} ({check}): {error}") from None
+        return out
+
+    def _general_origin(self, name: str) -> tuple[str, str]:
+        """
+        Returns (mode, origin) of K_D, K_H, K_S or K_T
+        """
+        if name == "K_D" and self.K_D is None:
+            return "O86", "CSA O86 cl. 5.3.2"
+        return "input", "input"
+
+    def _record(
+        self,
+        check: str,
+        name: str,
+        value: float,
+        custom: Optional[tuple[CustomFactor, Evaluation]],
+        o86_value: Optional[float],
+    ) -> FactorRecord:
+        """
+        Returns the FactorRecord of one factor used in 'check'
+        """
+        if custom is not None:
+            factor, evaluation = custom
+            return FactorRecord(
+                name,
+                value,
+                factor.mode,
+                factor.source,
+                evaluation.formula,
+                evaluation.substituted,
+                evaluation.when,
+                o86_value if factor.mode == "replace" else None,
+                factor.note,
+            )
+        if name in GENERAL_FACTORS:
+            if check == "bearing" and name == "K_H":
+                return FactorRecord(
+                    name, value, "O86", "CSA O86",
+                    note="not applied to bearing",
+                )
+            return FactorRecord(name, value, *self._general_origin(name))
+        return FactorRecord(name, value, "O86", self.o86_origin(name))
+
+    def o86_origin(self, name: str) -> str:
+        """
+        Returns the CSA O86 clause that the factor 'name' is calculated to
+        """
+        if name in self.origins:
+            return self.origins[name]
+        if name in O86_ORIGINS:
+            return O86_ORIGINS[name][self.ewp]
+        return "CSA O86"
+
+    def factor_table(self, check: str, combo: Optional[str] = None, decimals: int = 3):
+        """
+        Returns a pandas DataFrame of the modification factors used in 'check' (one of
+        'moment', 'shear', 'compression', 'bearing', and 'negative_moment' for glulam) for
+        the load combination 'combo' (default = the one with the largest DCR for that
+        check). Use it as a `_table` in a
+        ymprint document, or print it in Python.
+
+        Columns: Factor, Value, Applied as, Source, Calculation. A custom factor's note is
+        not shown; it is in member.factors[check][combo][name].note.
+        """
+        try:
+            import pandas as pd
+        except ImportError:
+            raise ImportError(
+                "factor_table() needs pandas: install it in the Python environment "
+                "(e.g. `pip install pandas`), or read member.factors directly"
+            ) from None
+        if check not in self.checks:
+            raise ValueError(f"check must be one of {list(self.checks)}, not {check!r}")
+        # The DCRs calculate the resistance that the check uses, which records its factors
+        dcrs = getattr(self, f"{check}_dcrs")()
+        if combo is None:
+            combo = beamz_results.governing_dcr(dcrs)[0]
+        records = self.factors.get(check)
+        if not records:
+            raise ValueError(f"No factors were used in the {check} check for this member")
+        if combo not in records:
+            raise ValueError(f"{combo!r} is not one of the load combinations {list(records)}")
+        rows = []
+        for record in records[combo].values():
+            if record.mode == "replace":
+                applied = f"replaces {record.replaced:.{decimals}f}"
+            elif record.mode == "multiply":
+                applied = f"multiplies {self.checks[check]}"
+            else:
+                applied = record.mode
+            calculation = record.substituted or ""
+            if record.when:
+                calculation = f"{calculation}  (where {record.when})"
+            if record.note and record.mode not in ("replace", "multiply"):
+                calculation = f"{calculation}  {record.note}".strip()
+            rows.append(
+                {
+                    "Factor": record.name,
+                    "Value": round(record.value, decimals),
+                    "Applied as": applied,
+                    "Source": record.origin or "",
+                    "Calculation": calculation,
+                }
+            )
+        return pd.DataFrame(rows, columns=["Factor", "Value", "Applied as", "Source", "Calculation"])
 
     def critical_buckling_load(self) -> float:
         """
@@ -363,16 +667,6 @@ def require_values(purpose: str, **values: Optional[float]) -> None:
         raise ValueError(f"{', '.join(missing)} must be provided to calculate {purpose}.")
 
 
-def calculate_per_combo(
-    resistance_function: Callable, K_Ds: dict[str, float], **kwargs
-) -> dict[str, float]:
-    """
-    Returns the result of 'resistance_function' for each load combination, called with its
-    K_D and 'kwargs'
-    """
-    return {name: resistance_function(K_D=K_D, **kwargs) for name, K_D in K_Ds.items()}
-
-
 def scale_by_KD(resistance: float, K_Ds: dict[str, float]) -> dict[str, float]:
     """
     Returns 'resistance', a factored resistance for K_D = 1.0, adjusted to the K_D of
@@ -433,3 +727,420 @@ def calculate_interaction_dcrs(
         )
         for name, P_f in compressions.items()
     }
+
+
+@dataclass(kw_only=True)
+class LumberBeamColumn(WoodBeamColumn):
+    """
+    A WoodBeamColumn of visually graded sawn lumber, either a single piece or built-up from
+    plies which are side by side (i.e. bending about the strong axis of every ply).
+
+    'b': OVERALL width of all plies
+    'n_plies': number of plies, each with a width of 'b' / 'n_plies'
+    'fastening': one of {'nailed', 'bolted', 'split ring'}, or None if the plies are not
+        fastened together, in which case they do not brace each other. The spacing, size,
+        and number of the fasteners are not checked.
+    'species', 'grade': for reference only. Use create_lumber_beam_column() to look up the
+        specified strengths.
+
+    'K_H' is not adjusted for the number of plies. When the fastened plies acting as a
+    solid column govern P_r, the factor from lumber_ewp.BUILTUP_COLUMN_FACTORS is recorded
+    as K_built_up.
+    """
+
+    n_plies: int = 1
+    fastening: Optional[str] = None
+    species: Optional[str] = None
+    grade: Optional[str] = None
+    ewp: bool = field(default=False, init=False)
+
+    def __post_init__(self):
+        super().__post_init__()
+        check_plies(self.n_plies, self.fastening)
+
+    def ply_width(self) -> float:
+        """
+        Returns the width of a single ply
+        """
+        require_values("ply width", b=self.b)
+        return self.b / self.n_plies
+
+    def factored_moment_resistances(self) -> dict[str, float]:
+        """
+        Returns M_r about the strong axis for each load combination, in N*mm
+        """
+        if self.M_r is not None:
+            return super().factored_moment_resistances()
+        return self._calculate(
+            "moment",
+            lumber_ewp.builtup_moment_resistance_details,
+            b_ply=self.ply_width(),
+            d=self.d,
+            n_plies=self.n_plies,
+            f_b=self.f_b,
+            E=self.E,
+            K_H=self.K_H,
+            K_S=self.K_S,
+            K_T=self.K_T,
+            phi=self.phi_b,
+            L_u=self.L_u,
+            fastening=self.fastening,
+        )
+
+    def factored_shear_resistances(self) -> dict[str, float]:
+        """
+        Returns V_r for each load combination, in N
+        """
+        if self.V_r is not None:
+            return super().factored_shear_resistances()
+        return self._calculate(
+            "shear",
+            lumber_ewp.builtup_shear_resistance_details,
+            b_ply=self.ply_width(),
+            d=self.d,
+            n_plies=self.n_plies,
+            f_v=self.f_v,
+            K_H=self.K_H,
+            K_S=self.K_S,
+            K_T=self.K_T,
+            phi=self.phi_v,
+        )
+
+    def factored_compressive_resistances(self) -> dict[str, float]:
+        """
+        Returns P_r about the governing axis for each load combination, in N
+        """
+        require_values("P_r", b=self.b, d=self.d, f_c=self.f_c, E_05=self.E_05)
+        return self._calculate(
+            "compression",
+            lumber_ewp.builtup_compressive_resistance_details,
+            b_ply=self.ply_width(),
+            d=self.d,
+            n_plies=self.n_plies,
+            f_c=self.f_c,
+            E_05=self.E_05,
+            L_x=default_length(self.L_x, self.L),
+            L_y=default_length(self.L_y, self.L),
+            k_x=self.k_x,
+            k_y=self.k_y,
+            K_H=self.K_H,
+            K_S=self.K_S,
+            K_T=self.K_T,
+            phi=self.phi_c,
+            fastening=self.fastening,
+        )
+
+
+@dataclass(kw_only=True)
+class GlulamBeamColumn(WoodBeamColumn):
+    """
+    A WoodBeamColumn of straight, prismatic, unnotched glulam. For manufacturer grades,
+    provide the strengths directly; for grades in sizer.section_data.o86_glulam, use
+    create_glulam_beam_column().
+
+    'beam': the beamz9000 scheme Beam that 'analysis_results' are from, for the locations of
+        its loads and supports. Include 'arrays' in its 'results' for the C_V check.
+    'f_b_neg': bending strength for negative moment. Required if there is negative moment.
+    'b_lam': width of the widest piece in the laminations, for K_Zbg (default = b)
+    'use_Cv': if True, shear is checked with C_V (W_f / W_r). If False, it is checked with
+        V_f / V_r, which is only permitted for volumes under 2.0 m3. If None, V_f / V_r is
+        used where it is permitted.
+    'E_05' is 0.87 * E for glulam.
+
+    Custom factors: those for f_b apply to positive moment, and those for f_b_neg to
+    negative moment (check 'negative_moment'); in bending they may replace K_Zbg or K_L.
+    Those for f_v can only multiply, because shear is checked with C_V or with V_r.
+    """
+
+    beam: Any
+    f_b_neg: Optional[float] = None
+    b_lam: Optional[float] = None
+    use_Cv: Optional[bool] = None
+    grade: Optional[str] = None
+    # Selects K_Zv = 1.0 and K_Zcg in the inherited shear and compression resistances
+    ewp: bool = field(default=True, init=False)
+
+    checks: ClassVar[dict[str, str]] = {**CHECKS, "negative_moment": "f_b_neg"}
+    replaceable_factors: ClassVar[dict[str, tuple[str, ...]]] = {
+        **REPLACEABLE,
+        "moment": ("K_Zbg", "K_L"),
+        "negative_moment": ("K_Zbg", "K_L"),
+        "shear": (),
+    }
+    origins: ClassVar[dict[str, str]] = {
+        "K_Zbg": "CSA O86 cl. 7.5.6.5",
+        "K_L": "CSA O86 cl. 7.5.6.4",
+        "K_Zv": "CSA O86 (taken as 1.0 for glulam)",
+        "C_V": "CSA O86 cl. 7.5.7.3",
+        "Z": "CSA O86 cl. 7.5.7.2.1",
+    }
+
+    def factored_moment_resistances(self) -> dict[str, float]:
+        """
+        Returns M_r for positive moment for each load combination, in N*mm
+        """
+        if self.M_r is not None:
+            return super().factored_moment_resistances()
+        return self._calculate(
+            "moment",
+            glulam.glulam_moment_resistance_details,
+            f_b=self.f_b,
+            **self._moment_inputs(),
+        )
+
+    def factored_negative_moment_resistances(self) -> dict[str, float]:
+        """
+        Returns M_r for negative moment for each load combination, in N*mm
+        """
+        require_values("M_r for negative moment", f_b_neg=self.f_b_neg)
+        return self._calculate(
+            "negative_moment",
+            glulam.glulam_moment_resistance_details,
+            f_b=self.f_b_neg,
+            **self._moment_inputs(),
+        )
+
+    def _moment_inputs(self) -> dict:
+        """
+        Returns the inputs which are the same for positive and negative moment
+        """
+        require_values("M_r", b=self.b, d=self.d, E=self.E)
+        return dict(
+            b=self.b,
+            d=self.d,
+            L=self.L,
+            E=self.E,
+            K_H=self.K_H,
+            K_S=self.K_S,
+            K_T=self.K_T,
+            phi=self.phi_b,
+            L_u=self.L_u,
+            b_lam=self.b_lam,
+        )
+
+    def factored_positive_moments(self) -> dict[str, float]:
+        """
+        Returns the largest positive moment in each load combination, in N*mm
+        """
+        return beamz_results.factored_signed_moments(
+            self.analysis_results, "positive", self.combos
+        )
+
+    def factored_negative_moments(self) -> dict[str, float]:
+        """
+        Returns the magnitude of the largest negative moment in each combination, in N*mm
+        """
+        return beamz_results.factored_signed_moments(
+            self.analysis_results, "negative", self.combos
+        )
+
+    def negative_moment_dcrs(self) -> dict[str, float]:
+        """
+        Returns M_f / M_r for negative moment for each load combination
+        """
+        return beamz_results.calculate_dcrs(
+            self.factored_negative_moments(), self.factored_negative_moment_resistances()
+        )
+
+    def moment_dcrs(self) -> dict[str, float]:
+        """
+        Returns the greater M_f / M_r of positive and negative moment for each combination
+        """
+        positive = beamz_results.calculate_dcrs(
+            self.factored_positive_moments(), self.factored_moment_resistances()
+        )
+        if not any(self.factored_negative_moments().values()):
+            return positive
+        negative = self.negative_moment_dcrs()
+        return {name: max(positive[name], negative[name]) for name in positive}
+
+    def interaction_dcrs(self) -> dict[str, float]:
+        """
+        Returns the combined bending and axial compression ratio for each load combination.
+        Raises NotImplementedError if any of the combinations cause tension.
+        """
+        if self.f_c is None:
+            return super().interaction_dcrs()
+        # M_f / M_r is already the greater of positive and negative moment
+        moment_ratios = self.moment_dcrs()
+        return calculate_interaction_dcrs(
+            self.factored_compressions(),
+            self.factored_tensions(),
+            moment_ratios,
+            self.factored_compressive_resistances(),
+            dict.fromkeys(moment_ratios, 1.0),
+            self.critical_buckling_load(),
+        )
+
+    # Shear with C_V
+
+    def volume(self) -> float:
+        """
+        Returns the volume of the member, in m3
+        """
+        require_values("volume", b=self.b, d=self.d)
+        return area_rect(self.b, self.d) * self.L / 1e9
+
+    def shear_arrays(self) -> dict[str, np.ndarray]:
+        """
+        Returns x (mm) and shear force (N) along the member for each load combination
+        """
+        return beamz_results.shear_arrays(self.analysis_results, self.beam, self.combos)
+
+    def factored_total_loads(self) -> dict[str, float]:
+        """
+        Returns W_f, the total factored transverse load, for each load combination, in N
+        """
+        return beamz_results.factored_total_loads(
+            self.analysis_results, self.beam, self.combos
+        )
+
+    def factored_total_load_resistances(self) -> dict[str, float]:
+        """
+        Returns W_r, the total transverse load that can be resisted in shear, for each load
+        combination, in N (math.inf if the combination does not cause shear)
+        """
+        require_values("W_r", b=self.b, d=self.d, f_v=self.f_v)
+        arrays = self.shear_arrays()
+        total_loads = self.factored_total_loads()
+        return self._calculate(
+            "shear",
+            glulam.shear_resistance_details,
+            per_combo={
+                name: {"shear_force_arrays": arrays[name], "Wf": total_loads[name]}
+                for name in arrays
+            },
+            b=self.b,
+            d=self.d,
+            l=self.L,
+            f_v=self.f_v,
+            beam_force_node_locs=beamz_results.shear_break_locations(
+                self.beam, self.analysis_results
+            ),
+            phi=self.phi_v,
+            K_H=self.K_H,
+            K_S=self.K_S,
+            K_T=self.K_T,
+        )
+
+    def shear_dcrs(self) -> dict[str, float]:
+        """
+        Returns W_f / W_r or V_f / V_r for each load combination, see 'use_Cv'
+        """
+        if self.V_r is None and requires_Cv(self.volume(), self.use_Cv):
+            return beamz_results.calculate_dcrs(
+                self.factored_total_loads(), self.factored_total_load_resistances()
+            )
+        return super().shear_dcrs()
+
+
+def create_glulam_beam_column(
+    grade: str,
+    b: float,
+    d: float,
+    L: float,
+    analysis_results: Mapping,
+    beam: Any,
+    **kwargs,
+) -> GlulamBeamColumn:
+    """
+    Returns a GlulamBeamColumn with the specified strengths of 'grade' from
+    sizer.section_data.o86_glulam
+
+    'kwargs': any other attributes of GlulamBeamColumn
+    """
+    return GlulamBeamColumn(
+        grade=grade,
+        b=b,
+        d=d,
+        L=L,
+        analysis_results=analysis_results,
+        beam=beam,
+        **{**glulam_strengths(grade), **kwargs},
+    )
+
+
+def glulam_strengths(grade: str) -> dict[str, float]:
+    """
+    Returns the specified strengths and moduli of 'grade', in MPa, keyed by the names of the
+    GlulamBeamColumn attributes
+    """
+    for record in GLULAM:
+        if record["Grade"].lower() == grade.lower():
+            strengths = {k: v for k, v in record.items() if k != "Grade"}
+            return {**strengths, "E_05": 0.87 * record["E"]}
+    available = [record["Grade"] for record in GLULAM]
+    raise ValueError(f"No glulam data for {grade!r}. Available: {available}")
+
+
+def requires_Cv(volume: float, use_Cv: Optional[bool]) -> bool:
+    """
+    Returns True if glulam shear is to be checked with C_V
+
+    'volume': in m3
+    """
+    if use_Cv is False and volume >= 2.0:
+        raise ValueError(f"C_V is required for glulam of 2.0 m3 or more, not {volume=:.2f}")
+    return volume >= 2.0 if use_Cv is None else use_Cv
+
+
+def create_lumber_beam_column(
+    species: str,
+    grade: str,
+    b_ply: float,
+    d: float,
+    L: float,
+    analysis_results: Mapping,
+    n_plies: int = 1,
+    **kwargs,
+) -> LumberBeamColumn:
+    """
+    Returns a LumberBeamColumn with the specified strengths of 'species' and 'grade' from
+    the 38 mm to 89 mm thick lumber in sizer.section_data.o86_lumber
+
+    'species': e.g. 'S-P-F' or 'D-L'
+    'grade': e.g. 'SS' or 'No. 1/No. 2'
+    'b_ply', 'd': dimensions of one ply, in mm
+    'kwargs': any other attributes of LumberBeamColumn
+    """
+    if b_ply > 89:
+        raise ValueError(
+            f"The strengths are for lumber up to 89 mm thick, not {b_ply=}. Timbers have "
+            "different strengths; provide them to LumberBeamColumn directly."
+        )
+    strengths = lumber_strengths(species, grade)
+    return LumberBeamColumn(
+        species=species,
+        grade=grade,
+        b=b_ply * n_plies,
+        d=d,
+        L=L,
+        analysis_results=analysis_results,
+        n_plies=n_plies,
+        **{**strengths, **kwargs},
+    )
+
+
+def lumber_strengths(species: str, grade: str) -> dict[str, float]:
+    """
+    Returns the specified strengths and moduli of 'species' and 'grade', in MPa, keyed by
+    the names of the WoodBeamColumn attributes
+    """
+    for record in LIGHT_FRAMING:
+        if record["Species"] == species and record["Grade"] == grade:
+            return {k: record[k] for k in ("f_b", "f_v", "f_c", "f_cp", "E", "E_05")}
+    available = [(record["Species"], record["Grade"]) for record in LIGHT_FRAMING]
+    raise ValueError(f"No lumber data for {(species, grade)}. Available: {available}")
+
+
+def check_plies(n_plies: int, fastening: Optional[str]) -> None:
+    """
+    Raises a ValueError if 'n_plies' or 'fastening' is not valid
+    """
+    if n_plies != int(n_plies) or n_plies < 1:
+        raise ValueError(f"n_plies must be a whole number of at least 1, not {n_plies}")
+    if fastening is not None and fastening not in lumber_ewp.BUILTUP_COLUMN_FACTORS:
+        raise ValueError(
+            f"fastening must be None or one of {list(lumber_ewp.BUILTUP_COLUMN_FACTORS)}, "
+            f"not {fastening!r}"
+        )

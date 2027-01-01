@@ -13,7 +13,7 @@ notes:
 - Tabulated values do not include the resistance factor.
 - Specified strengths may be adjusted for load duration in accordance with the code, except modulus of elasticity.
 - 'Each grade is listed once per producing mill because the edgewise f_b depth factor differs: (12/d)^(1/8) for Douglas fir LVL (Mill #1055), (12/d)^(1/5) for Southern pine LVL (Mill #1125). The strengths themselves are the same.'
-- For depths less than 3-1/2 in., multiply edgewise f_b by d_less_than_3.5in_factor instead of applying the depth factor.
+- The edgewise depth factor (K_Zb), flatwise thickness factor (K_Zb_flat) and tension length factor (K_Zt) are in each grade's factors.
 - f_b, f_cp and f_v are edgewise (beam) values; flatwise values are in f_b_flat, f_cp_flat and f_v_flat.
 - G and SG are not published in this table.
 - Not all grades/sizes are available in all markets.
@@ -83,26 +83,73 @@ grades:
   SG:
     value: null
     note: null
-  f_b_size_factor:
-    formula: f_b * (d_ref / d) ** exponent
-    d_ref_in: 12
-    d_ref_mm: 304.8
-    exponent: 0.125
-    exponent_published: 1/8
-    d_less_than_3.5in_factor: 1.17
-  f_b_flat_size_factor:
-    formula: f_b_flat * (t_ref / t) ** exponent, for t > t_ref; use tabulated value for t <= t_ref
-    t_ref_in: 1.75
-    t_ref_mm: 44.45
-    exponent: 0.2
-    exponent_published: 1/5
-  f_t_length_factor:
-    formula: f_t * (L_ref / L) ** exponent; below 4 ft use L_less_than_4ft_factor
-    L_ref_ft: 20
-    L_ref_mm: 6096
-    exponent: 0.1111
-    exponent_published: 1/9
-    L_less_than_4ft_factor: 1.196
+  factors:
+  - name: K_Zb
+    strength: f_b
+    mode: replace
+    description: Depth factor for edgewise bending (f_b is for a 12 in. depth)
+    cases:
+    - when: d < d_small
+      formula: small_depth_factor
+    - when: null
+      formula: (d_ref / d) ** exponent
+    constants:
+    - name: d_ref
+      value: 305
+      published: 12 in.
+    - name: exponent
+      value: 0.125
+      published: 1/8
+    - name: d_small
+      value: 89
+      published: 3-1/2 in.
+    - name: small_depth_factor
+      value: 1.17
+      published: '1.17'
+    source: Roseburg Residential Design Guide, p. 36, note 4
+    note: 'For Douglas fir LVL (Mill #1055).'
+  - name: K_Zb_flat
+    strength: f_b_flat
+    mode: replace
+    description: Thickness factor for flatwise bending (f_b_flat is for a 1-3/4 in. thickness)
+    cases:
+    - when: t <= t_ref
+      formula: '1.0'
+    - when: null
+      formula: (t_ref / t) ** exponent
+    constants:
+    - name: t_ref
+      value: 44
+      published: 1-3/4 in.
+    - name: exponent
+      value: 0.2
+      published: 1/5
+    source: Roseburg Residential Design Guide, p. 36, note 5
+    note: null
+  - name: K_Zt
+    strength: f_t
+    mode: replace
+    description: Length factor for tension parallel to grain (f_t is for a 20 ft length)
+    cases:
+    - when: L < L_short
+      formula: short_length_factor
+    - when: null
+      formula: (L_ref / L) ** exponent
+    constants:
+    - name: L_ref
+      value: 6096
+      published: 20 ft
+    - name: exponent
+      value: 0.111111
+      published: 1/9
+    - name: L_short
+      value: 1219
+      published: 4 ft
+    - name: short_length_factor
+      value: 1.196
+      published: '1.196'
+    source: Roseburg Residential Design Guide, p. 36, note 6
+    note: null
   source_page: 36
 - manufacturer: Roseburg
   product: RigidLam LVL
@@ -164,26 +211,73 @@ grades:
   SG:
     value: null
     note: null
-  f_b_size_factor:
-    formula: f_b * (d_ref / d) ** exponent
-    d_ref_in: 12
-    d_ref_mm: 304.8
-    exponent: 0.2
-    exponent_published: 1/5
-    d_less_than_3.5in_factor: 1.28
-  f_b_flat_size_factor:
-    formula: f_b_flat * (t_ref / t) ** exponent, for t > t_ref; use tabulated value for t <= t_ref
-    t_ref_in: 1.75
-    t_ref_mm: 44.45
-    exponent: 0.2
-    exponent_published: 1/5
-  f_t_length_factor:
-    formula: f_t * (L_ref / L) ** exponent; below 4 ft use L_less_than_4ft_factor
-    L_ref_ft: 20
-    L_ref_mm: 6096
-    exponent: 0.1111
-    exponent_published: 1/9
-    L_less_than_4ft_factor: 1.196
+  factors:
+  - name: K_Zb
+    strength: f_b
+    mode: replace
+    description: Depth factor for edgewise bending (f_b is for a 12 in. depth)
+    cases:
+    - when: d < d_small
+      formula: small_depth_factor
+    - when: null
+      formula: (d_ref / d) ** exponent
+    constants:
+    - name: d_ref
+      value: 305
+      published: 12 in.
+    - name: exponent
+      value: 0.2
+      published: 1/5
+    - name: d_small
+      value: 89
+      published: 3-1/2 in.
+    - name: small_depth_factor
+      value: 1.28
+      published: '1.28'
+    source: Roseburg Residential Design Guide, p. 36, note 4
+    note: 'For Southern pine LVL (Mill #1125).'
+  - name: K_Zb_flat
+    strength: f_b_flat
+    mode: replace
+    description: Thickness factor for flatwise bending (f_b_flat is for a 1-3/4 in. thickness)
+    cases:
+    - when: t <= t_ref
+      formula: '1.0'
+    - when: null
+      formula: (t_ref / t) ** exponent
+    constants:
+    - name: t_ref
+      value: 44
+      published: 1-3/4 in.
+    - name: exponent
+      value: 0.2
+      published: 1/5
+    source: Roseburg Residential Design Guide, p. 36, note 5
+    note: null
+  - name: K_Zt
+    strength: f_t
+    mode: replace
+    description: Length factor for tension parallel to grain (f_t is for a 20 ft length)
+    cases:
+    - when: L < L_short
+      formula: short_length_factor
+    - when: null
+      formula: (L_ref / L) ** exponent
+    constants:
+    - name: L_ref
+      value: 6096
+      published: 20 ft
+    - name: exponent
+      value: 0.111111
+      published: 1/9
+    - name: L_short
+      value: 1219
+      published: 4 ft
+    - name: short_length_factor
+      value: 1.196
+      published: '1.196'
+    source: Roseburg Residential Design Guide, p. 36, note 6
+    note: null
   source_page: 36
 - manufacturer: Roseburg
   product: RigidLam LVL
@@ -250,26 +344,73 @@ grades:
   SG:
     value: null
     note: null
-  f_b_size_factor:
-    formula: f_b * (d_ref / d) ** exponent
-    d_ref_in: 12
-    d_ref_mm: 304.8
-    exponent: 0.125
-    exponent_published: 1/8
-    d_less_than_3.5in_factor: 1.17
-  f_b_flat_size_factor:
-    formula: f_b_flat * (t_ref / t) ** exponent, for t > t_ref; use tabulated value for t <= t_ref
-    t_ref_in: 1.75
-    t_ref_mm: 44.45
-    exponent: 0.2
-    exponent_published: 1/5
-  f_t_length_factor:
-    formula: f_t * (L_ref / L) ** exponent; below 4 ft use L_less_than_4ft_factor
-    L_ref_ft: 20
-    L_ref_mm: 6096
-    exponent: 0.1111
-    exponent_published: 1/9
-    L_less_than_4ft_factor: 1.196
+  factors:
+  - name: K_Zb
+    strength: f_b
+    mode: replace
+    description: Depth factor for edgewise bending (f_b is for a 12 in. depth)
+    cases:
+    - when: d < d_small
+      formula: small_depth_factor
+    - when: null
+      formula: (d_ref / d) ** exponent
+    constants:
+    - name: d_ref
+      value: 305
+      published: 12 in.
+    - name: exponent
+      value: 0.125
+      published: 1/8
+    - name: d_small
+      value: 89
+      published: 3-1/2 in.
+    - name: small_depth_factor
+      value: 1.17
+      published: '1.17'
+    source: Roseburg Residential Design Guide, p. 36, note 4
+    note: 'For Douglas fir LVL (Mill #1055).'
+  - name: K_Zb_flat
+    strength: f_b_flat
+    mode: replace
+    description: Thickness factor for flatwise bending (f_b_flat is for a 1-3/4 in. thickness)
+    cases:
+    - when: t <= t_ref
+      formula: '1.0'
+    - when: null
+      formula: (t_ref / t) ** exponent
+    constants:
+    - name: t_ref
+      value: 44
+      published: 1-3/4 in.
+    - name: exponent
+      value: 0.2
+      published: 1/5
+    source: Roseburg Residential Design Guide, p. 36, note 5
+    note: null
+  - name: K_Zt
+    strength: f_t
+    mode: replace
+    description: Length factor for tension parallel to grain (f_t is for a 20 ft length)
+    cases:
+    - when: L < L_short
+      formula: short_length_factor
+    - when: null
+      formula: (L_ref / L) ** exponent
+    constants:
+    - name: L_ref
+      value: 6096
+      published: 20 ft
+    - name: exponent
+      value: 0.111111
+      published: 1/9
+    - name: L_short
+      value: 1219
+      published: 4 ft
+    - name: short_length_factor
+      value: 1.196
+      published: '1.196'
+    source: Roseburg Residential Design Guide, p. 36, note 6
+    note: null
   source_page: 36
 - manufacturer: Roseburg
   product: RigidLam LVL
@@ -331,26 +472,73 @@ grades:
   SG:
     value: null
     note: null
-  f_b_size_factor:
-    formula: f_b * (d_ref / d) ** exponent
-    d_ref_in: 12
-    d_ref_mm: 304.8
-    exponent: 0.2
-    exponent_published: 1/5
-    d_less_than_3.5in_factor: 1.28
-  f_b_flat_size_factor:
-    formula: f_b_flat * (t_ref / t) ** exponent, for t > t_ref; use tabulated value for t <= t_ref
-    t_ref_in: 1.75
-    t_ref_mm: 44.45
-    exponent: 0.2
-    exponent_published: 1/5
-  f_t_length_factor:
-    formula: f_t * (L_ref / L) ** exponent; below 4 ft use L_less_than_4ft_factor
-    L_ref_ft: 20
-    L_ref_mm: 6096
-    exponent: 0.1111
-    exponent_published: 1/9
-    L_less_than_4ft_factor: 1.196
+  factors:
+  - name: K_Zb
+    strength: f_b
+    mode: replace
+    description: Depth factor for edgewise bending (f_b is for a 12 in. depth)
+    cases:
+    - when: d < d_small
+      formula: small_depth_factor
+    - when: null
+      formula: (d_ref / d) ** exponent
+    constants:
+    - name: d_ref
+      value: 305
+      published: 12 in.
+    - name: exponent
+      value: 0.2
+      published: 1/5
+    - name: d_small
+      value: 89
+      published: 3-1/2 in.
+    - name: small_depth_factor
+      value: 1.28
+      published: '1.28'
+    source: Roseburg Residential Design Guide, p. 36, note 4
+    note: 'For Southern pine LVL (Mill #1125).'
+  - name: K_Zb_flat
+    strength: f_b_flat
+    mode: replace
+    description: Thickness factor for flatwise bending (f_b_flat is for a 1-3/4 in. thickness)
+    cases:
+    - when: t <= t_ref
+      formula: '1.0'
+    - when: null
+      formula: (t_ref / t) ** exponent
+    constants:
+    - name: t_ref
+      value: 44
+      published: 1-3/4 in.
+    - name: exponent
+      value: 0.2
+      published: 1/5
+    source: Roseburg Residential Design Guide, p. 36, note 5
+    note: null
+  - name: K_Zt
+    strength: f_t
+    mode: replace
+    description: Length factor for tension parallel to grain (f_t is for a 20 ft length)
+    cases:
+    - when: L < L_short
+      formula: short_length_factor
+    - when: null
+      formula: (L_ref / L) ** exponent
+    constants:
+    - name: L_ref
+      value: 6096
+      published: 20 ft
+    - name: exponent
+      value: 0.111111
+      published: 1/9
+    - name: L_short
+      value: 1219
+      published: 4 ft
+    - name: short_length_factor
+      value: 1.196
+      published: '1.196'
+    source: Roseburg Residential Design Guide, p. 36, note 6
+    note: null
   source_page: 36
 - manufacturer: Roseburg
   product: RigidLam LVL
@@ -415,26 +603,73 @@ grades:
   SG:
     value: null
     note: null
-  f_b_size_factor:
-    formula: f_b * (d_ref / d) ** exponent
-    d_ref_in: 12
-    d_ref_mm: 304.8
-    exponent: 0.125
-    exponent_published: 1/8
-    d_less_than_3.5in_factor: 1.17
-  f_b_flat_size_factor:
-    formula: f_b_flat * (t_ref / t) ** exponent, for t > t_ref; use tabulated value for t <= t_ref
-    t_ref_in: 1.75
-    t_ref_mm: 44.45
-    exponent: 0.2
-    exponent_published: 1/5
-  f_t_length_factor:
-    formula: f_t * (L_ref / L) ** exponent; below 4 ft use L_less_than_4ft_factor
-    L_ref_ft: 20
-    L_ref_mm: 6096
-    exponent: 0.1111
-    exponent_published: 1/9
-    L_less_than_4ft_factor: 1.196
+  factors:
+  - name: K_Zb
+    strength: f_b
+    mode: replace
+    description: Depth factor for edgewise bending (f_b is for a 12 in. depth)
+    cases:
+    - when: d < d_small
+      formula: small_depth_factor
+    - when: null
+      formula: (d_ref / d) ** exponent
+    constants:
+    - name: d_ref
+      value: 305
+      published: 12 in.
+    - name: exponent
+      value: 0.125
+      published: 1/8
+    - name: d_small
+      value: 89
+      published: 3-1/2 in.
+    - name: small_depth_factor
+      value: 1.17
+      published: '1.17'
+    source: Roseburg Residential Design Guide, p. 36, note 4
+    note: 'For Douglas fir LVL (Mill #1055).'
+  - name: K_Zb_flat
+    strength: f_b_flat
+    mode: replace
+    description: Thickness factor for flatwise bending (f_b_flat is for a 1-3/4 in. thickness)
+    cases:
+    - when: t <= t_ref
+      formula: '1.0'
+    - when: null
+      formula: (t_ref / t) ** exponent
+    constants:
+    - name: t_ref
+      value: 44
+      published: 1-3/4 in.
+    - name: exponent
+      value: 0.2
+      published: 1/5
+    source: Roseburg Residential Design Guide, p. 36, note 5
+    note: null
+  - name: K_Zt
+    strength: f_t
+    mode: replace
+    description: Length factor for tension parallel to grain (f_t is for a 20 ft length)
+    cases:
+    - when: L < L_short
+      formula: short_length_factor
+    - when: null
+      formula: (L_ref / L) ** exponent
+    constants:
+    - name: L_ref
+      value: 6096
+      published: 20 ft
+    - name: exponent
+      value: 0.111111
+      published: 1/9
+    - name: L_short
+      value: 1219
+      published: 4 ft
+    - name: short_length_factor
+      value: 1.196
+      published: '1.196'
+    source: Roseburg Residential Design Guide, p. 36, note 6
+    note: null
   source_page: 36
 - manufacturer: Roseburg
   product: RigidLam LVL
@@ -496,24 +731,71 @@ grades:
   SG:
     value: null
     note: null
-  f_b_size_factor:
-    formula: f_b * (d_ref / d) ** exponent
-    d_ref_in: 12
-    d_ref_mm: 304.8
-    exponent: 0.2
-    exponent_published: 1/5
-    d_less_than_3.5in_factor: 1.28
-  f_b_flat_size_factor:
-    formula: f_b_flat * (t_ref / t) ** exponent, for t > t_ref; use tabulated value for t <= t_ref
-    t_ref_in: 1.75
-    t_ref_mm: 44.45
-    exponent: 0.2
-    exponent_published: 1/5
-  f_t_length_factor:
-    formula: f_t * (L_ref / L) ** exponent; below 4 ft use L_less_than_4ft_factor
-    L_ref_ft: 20
-    L_ref_mm: 6096
-    exponent: 0.1111
-    exponent_published: 1/9
-    L_less_than_4ft_factor: 1.196
+  factors:
+  - name: K_Zb
+    strength: f_b
+    mode: replace
+    description: Depth factor for edgewise bending (f_b is for a 12 in. depth)
+    cases:
+    - when: d < d_small
+      formula: small_depth_factor
+    - when: null
+      formula: (d_ref / d) ** exponent
+    constants:
+    - name: d_ref
+      value: 305
+      published: 12 in.
+    - name: exponent
+      value: 0.2
+      published: 1/5
+    - name: d_small
+      value: 89
+      published: 3-1/2 in.
+    - name: small_depth_factor
+      value: 1.28
+      published: '1.28'
+    source: Roseburg Residential Design Guide, p. 36, note 4
+    note: 'For Southern pine LVL (Mill #1125).'
+  - name: K_Zb_flat
+    strength: f_b_flat
+    mode: replace
+    description: Thickness factor for flatwise bending (f_b_flat is for a 1-3/4 in. thickness)
+    cases:
+    - when: t <= t_ref
+      formula: '1.0'
+    - when: null
+      formula: (t_ref / t) ** exponent
+    constants:
+    - name: t_ref
+      value: 44
+      published: 1-3/4 in.
+    - name: exponent
+      value: 0.2
+      published: 1/5
+    source: Roseburg Residential Design Guide, p. 36, note 5
+    note: null
+  - name: K_Zt
+    strength: f_t
+    mode: replace
+    description: Length factor for tension parallel to grain (f_t is for a 20 ft length)
+    cases:
+    - when: L < L_short
+      formula: short_length_factor
+    - when: null
+      formula: (L_ref / L) ** exponent
+    constants:
+    - name: L_ref
+      value: 6096
+      published: 20 ft
+    - name: exponent
+      value: 0.111111
+      published: 1/9
+    - name: L_short
+      value: 1219
+      published: 4 ft
+    - name: short_length_factor
+      value: 1.196
+      published: '1.196'
+    source: Roseburg Residential Design Guide, p. 36, note 6
+    note: null
   source_page: 36

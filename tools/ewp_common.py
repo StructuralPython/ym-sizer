@@ -6,6 +6,7 @@ units used by sizer/lumber_ewp.py (N, mm, MPa).
 
 import re
 from collections import defaultdict
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 import pdfplumber
@@ -23,6 +24,13 @@ FTLB_TO_NMM = LBF_TO_N * 12 * IN_TO_MM  # 1 ft-lb = 1355.818 N.mm
 LBIN2_TO_NMM2 = LBF_TO_N * IN_TO_MM**2  # 1 lb-in^2 = 2869.85 N.mm^2
 PLF_TO_KG_PER_M = 0.45359237 / 0.3048
 PLF_TO_N_PER_MM = LBF_TO_N / (12 * IN_TO_MM)
+
+
+def mm(inches) -> int:
+    """Length in inches to whole mm, rounding halves up (e.g. 3-1/2 in. = 89 mm, 12 in. = 305 mm).
+    Computed in decimal so that a published dimension is not pushed across a half by float error."""
+    exact = Decimal(str(inches)) * Decimal(str(IN_TO_MM))
+    return int(exact.quantize(Decimal(1), rounding=ROUND_HALF_UP))
 
 
 # --------------------------------------------------------------------------
@@ -113,7 +121,7 @@ def rotated_page_lines(pdf_path: Path, page: int) -> list[str]:
 def length(inches) -> dict:
     if inches is None:
         return {"in": None, "mm": None}
-    return {"in": inches, "mm": round(inches * IN_TO_MM, 1)}
+    return {"in": inches, "mm": mm(inches)}
 
 
 def force(lbs) -> dict:
@@ -241,21 +249,82 @@ def _val(v, fn):
     return fn(*v) if isinstance(v, tuple) else fn(v)
 
 
+FACTOR_MODES = ("replace", "multiply")
+
+
+def custom_factor(*, name, strength, mode, description, cases, constants, source, note=None) -> dict:
+    """A custom modification factor record, as read by sizer/factors.py.
+
+    cases: list of (when, formula); when = None for the last (otherwise) case.
+    constants: list of (name, value in N/mm/MPa, value as published).
+    """
+    check(mode in FACTOR_MODES, f"mode must be one of {FACTOR_MODES}")
+    check(cases and cases[-1][0] is None, f"{name}: the last case must have no condition")
+    return {
+        "name": name,
+        "strength": strength,
+        "mode": mode,
+        "description": description,
+        "cases": [{"when": when, "formula": formula} for when, formula in cases],
+        "constants": [{"name": n, "value": v, "published": str(p)} for n, v, p in constants],
+        "source": source,
+        "note": note,
+    }
+
+
+def depth_factor(*, exponent, exponent_published, source, small_depth_factor=None, note=None) -> dict:
+    """K_Zb on edgewise f_b: (12 in. / d) ** exponent, optionally a fixed factor for d < 3-1/2 in.
+    It replaces the CSA O86 K_Zb."""
+    constants = [("d_ref", mm(12), "12 in."), ("exponent", exponent, exponent_published)]
+    cases = [(None, "(d_ref / d) ** exponent")]
+    if small_depth_factor is not None:
+        constants += [("d_small", mm(3.5), "3-1/2 in."),
+                      ("small_depth_factor", small_depth_factor, small_depth_factor)]
+        cases.insert(0, ("d < d_small", "small_depth_factor"))
+    return custom_factor(
+        name="K_Zb", strength="f_b", mode="replace",
+        description="Depth factor for edgewise bending (f_b is for a 12 in. depth)",
+        cases=cases, constants=constants, source=source, note=note,
+    )
+
+
+def flat_thickness_factor(*, t_ref_in, t_ref_published, exponent, exponent_published, source) -> dict:
+    """K_Zb_flat on flatwise f_b: (t_ref / t) ** exponent for t > t_ref, else 1.0."""
+    return custom_factor(
+        name="K_Zb_flat", strength="f_b_flat", mode="replace",
+        description=f"Thickness factor for flatwise bending (f_b_flat is for a {t_ref_published} thickness)",
+        cases=[("t <= t_ref", "1.0"), (None, "(t_ref / t) ** exponent")],
+        constants=[("t_ref", mm(t_ref_in), t_ref_published),
+                   ("exponent", exponent, exponent_published)],
+        source=source,
+    )
+
+
+def tension_length_factor(*, L_ref_ft, exponent, exponent_published, short_length_factor, source) -> dict:
+    """K_Zt on f_t: (L_ref / L) ** exponent, or a fixed factor for L < 4 ft."""
+    return custom_factor(
+        name="K_Zt", strength="f_t", mode="replace",
+        description=f"Length factor for tension parallel to grain (f_t is for a {L_ref_ft} ft length)",
+        cases=[("L < L_short", "short_length_factor"), (None, "(L_ref / L) ** exponent")],
+        constants=[("L_ref", mm(L_ref_ft * 12), f"{L_ref_ft} ft"),
+                   ("exponent", exponent, exponent_published),
+                   ("L_short", mm(4 * 12), "4 ft"),
+                   ("short_length_factor", short_length_factor, short_length_factor)],
+        source=source,
+    )
+
+
 def scl_grade(
     *, manufacturer, product, material, grade, orientation, source_page, E, f_b, f_cp, f_c, f_v,
-    f_b_size_exponent, f_b_size_exponent_published, f_b_size_small_depth_factor=None,
-    E_apparent=None, E_min=None, G=None, f_b_flat=None, f_t=None, f_cp_flat=None, f_v_flat=None,
-    SG=None, SG_note=None, mill=None, species=None, stress_class=None, widths_in=None,
-    f_b_flat_size=None, f_t_length=None,
+    factors, E_apparent=None, E_min=None, G=None, f_b_flat=None, f_t=None, f_cp_flat=None,
+    f_v_flat=None, SG=None, SG_note=None, mill=None, species=None, stress_class=None, widths_in=None,
 ) -> dict:
     """Specified-strength record. Stresses/moduli are psi, or (psi, note); None = not published.
 
-    f_b_flat_size: dict(t_ref_in, exponent, exponent_published) or None.
-    f_t_length: dict(L_ref_ft, exponent, exponent_published, L_less_than_4ft_factor) or None.
+    factors: list of custom_factor() records (depth_factor(), flat_thickness_factor(), ...).
     """
     check(orientation in ORIENTATIONS, f"orientation must be one of {ORIENTATIONS}")
-    fbs = f_b_flat_size or {}
-    ftl = f_t_length or {}
+    check(len(factors) > 0, "every grade has at least its depth factor")
     return {
         "manufacturer": manufacturer,
         "product": product,
@@ -279,29 +348,7 @@ def scl_grade(
         "f_v": _val(f_v, stress),
         "f_v_flat": _val(f_v_flat, stress),
         "SG": {"value": SG, "note": SG_note},
-        "f_b_size_factor": {
-            "formula": "f_b * (d_ref / d) ** exponent",
-            "d_ref_in": 12,
-            "d_ref_mm": 304.8,
-            "exponent": f_b_size_exponent,
-            "exponent_published": f_b_size_exponent_published,
-            "d_less_than_3.5in_factor": f_b_size_small_depth_factor,
-        },
-        "f_b_flat_size_factor": {
-            "formula": "f_b_flat * (t_ref / t) ** exponent, for t > t_ref; use tabulated value for t <= t_ref" if fbs else None,
-            "t_ref_in": fbs.get("t_ref_in"),
-            "t_ref_mm": round(fbs["t_ref_in"] * IN_TO_MM, 2) if fbs else None,
-            "exponent": fbs.get("exponent"),
-            "exponent_published": fbs.get("exponent_published"),
-        },
-        "f_t_length_factor": {
-            "formula": "f_t * (L_ref / L) ** exponent; below 4 ft use L_less_than_4ft_factor" if ftl else None,
-            "L_ref_ft": ftl.get("L_ref_ft"),
-            "L_ref_mm": round(ftl["L_ref_ft"] * 12 * IN_TO_MM) if ftl else None,
-            "exponent": ftl.get("exponent"),
-            "exponent_published": ftl.get("exponent_published"),
-            "L_less_than_4ft_factor": ftl.get("L_less_than_4ft_factor"),
-        },
+        "factors": list(factors),
         "source_page": source_page,
     }
 

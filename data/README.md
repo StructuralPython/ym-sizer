@@ -1,7 +1,7 @@
 # EWP reference data
 
 Design values for engineered wood products, extracted from the manufacturer PDFs in
-`raw_materials/` by the scripts in `tools/` (`python tools/extract_all.py`). Do not
+`raw_materials/` by the scripts in `tools/` (`uv run python tools/extract_all.py`, after `uv sync --extra tools`). Do not
 edit these files by hand: fix the extraction script and regenerate.
 
 > Verify values against the source document before use in design. Each file records
@@ -22,7 +22,8 @@ edit these files by hand: fix the extraction script and regenerate.
 ## Format
 
 Every quantity is stored as published (imperial) and converted to the units used by
-`sizer/lumber_ewp.py`: N, mm, MPa (moments in N·mm, EI in N·mm², K in N).
+`sizer/lumber_ewp.py`: N, mm, MPa (moments in N·mm, EI in N·mm², K in N). Lengths are
+converted to whole mm, rounding halves up (3-1/2 in. = 89 mm, 12 in. = 305 mm, 2-1/2 in. = 64 mm).
 
 **Every file of a kind has exactly the same shape**, checked by `tools/check_shapes.py`
 (run automatically by `extract_all.py`). Nothing is ever omitted: a value a manufacturer
@@ -64,7 +65,43 @@ Deflection: `delta = 5 w l^4 / (384 EI) + w l^2 / K` (simple span, uniform load)
 | `E`, `E_apparent`, `E_min`, `G` | `{psi, MPa, note}` | |
 | `f_b`, `f_b_flat`, `f_t`, `f_cp`, `f_cp_flat`, `f_c`, `f_v`, `f_v_flat` | `{psi, MPa, note}` | `f_b`, `f_cp`, `f_v` are edgewise (beam) |
 | `SG` | `{value, note}` | |
-| `f_b_size_factor` | `{formula, d_ref_in, d_ref_mm, exponent, exponent_published, d_less_than_3.5in_factor}` | |
-| `f_b_flat_size_factor` | `{formula, t_ref_in, t_ref_mm, exponent, exponent_published}` | |
-| `f_t_length_factor` | `{formula, L_ref_ft, L_ref_mm, exponent, exponent_published, L_less_than_4ft_factor}` | |
+| `factors` | list of factor records (below) | the manufacturer's modification factors |
 | `source_page` | int | |
+
+### Factor record (`grades[].factors[]`)
+
+Read by `sizer/factors.py` and applied by `WoodBeamColumn(custom_factors=grade)`.
+
+| Key | Shape | Notes |
+| --- | --- | --- |
+| `name` | string | the factor's symbol: `K_Zb` (edgewise depth), `K_Zb_flat` (flatwise thickness), `K_Zt` (tension length) |
+| `strength` | string | the specified strength it modifies: `f_b`, `f_b_flat`, `f_t`, ... |
+| `mode` | `replace` \| `multiply` | `replace`: used instead of the CSA O86 factor of the same name; `multiply`: multiplies the strength |
+| `description` | string | |
+| `cases` | list of `{when, formula}` | the first case whose `when` holds is used; the last has `when: null` |
+| `constants` | list of `{name, value, published}` | `value` in N, mm, MPa; `published` as the source gives it, e.g. `12 in.` or `1/8` |
+| `source` | string | document, page and note |
+| `note` | string \| null | |
+
+Formulas use the constants and the member variables `b`, `d`, `t` (= b), `L`, `L_u`,
+`L_x`, `L_y`, `L_b`, `K_D`, `K_H`, `K_S`, `K_T`, with arithmetic, comparisons, `and`,
+`or`, `not`, `min`, `max`, `sqrt` and `log10`. Example (Weyerhaeuser Parallam PSL 2.2E):
+
+```yaml
+factors:
+- name: K_Zb
+  strength: f_b
+  mode: replace
+  description: Depth factor for edgewise bending (f_b is for a 12 in. depth)
+  cases:
+  - when: null
+    formula: (d_ref / d) ** exponent
+  constants:
+  - {name: d_ref, value: 305, published: 12 in.}
+  - {name: exponent, value: 0.111, published: '0.111'}
+  source: Weyerhaeuser TJ-9505, p. 4, note 3
+  note: null
+```
+
+No upper limit is stated for this factor, so it applies at all depths (above 1.0 under
+12 in.).

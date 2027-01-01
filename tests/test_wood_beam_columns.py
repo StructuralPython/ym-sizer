@@ -1,4 +1,5 @@
 import copy
+import dataclasses
 import math
 import pathlib
 from dataclasses import dataclass, replace
@@ -233,7 +234,7 @@ def test_unusable_results_raise():
     with pytest.raises(NotImplementedError, match="ULS3"):
         member.interaction_dcrs()
 
-    with pytest.raises(TypeError, match="results_dict"):
+    with pytest.raises(TypeError, match="beam.analyze"):
         replace(WBC, analysis_results=object()).moment_dcrs()
 
 
@@ -242,15 +243,17 @@ def test_can_be_subclassed_with_required_fields():
     class Lumber(WoodBeamColumn):
         grade: str
 
-    fields = {k: v for k, v in vars(WBC).items()}
+    fields = {f.name: getattr(WBC, f.name) for f in dataclasses.fields(WBC) if f.init}
     assert Lumber(**fields, grade="SS").moment_dcrs() == WBC.moment_dcrs()
 
 
-def test_old_reactions_are_refused():
-    old = copy.deepcopy(RESULTS["kn"])
-    old["reactions"] = {"A": old["reactions"]["by_node"][0], "B": old["reactions"]["by_node"][1]}
-    with pytest.raises(ValueError, match="beamz9000 0.13 or later"):
-        replace(WBC, analysis_results=old).bearing_dcrs()
+def test_reactions_keyed_by_support_label():
+    # As in beamz9000 before 0.13.0
+    results = copy.deepcopy(RESULTS["kn"])
+    results["reactions"] = dict(zip("AB", results["reactions"]["by_node"]))
+    member = replace(CALC, analysis_results=results)
+    assert member.load_duration_factors() == CALC.load_duration_factors()
+    assert member.factored_bearings() == CALC.factored_bearings()
 
 
 def test_beam_results_from_python():

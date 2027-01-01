@@ -23,13 +23,13 @@ joists:
   application: residential
   depth:
     in: 9.5
-    mm: 241.3
+    mm: 241
   flange_width:
     in: 2.5
-    mm: 63.5
+    mm: 64
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: 2x3 S-P-F No. 2
   web: 3/8 in. OSB
   weight:
@@ -57,7 +57,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1630
@@ -65,7 +65,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 1630
@@ -73,7 +73,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: false
     resistance:
       lbs: 1770
@@ -81,7 +81,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: true
     resistance:
       lbs: 1770
@@ -89,7 +89,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 3800
@@ -97,7 +97,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 3830
@@ -105,7 +105,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: false
     resistance:
       lbs: 4060
@@ -113,7 +113,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: true
     resistance:
       lbs: 4060
@@ -125,13 +125,13 @@ joists:
   application: residential
   depth:
     in: 9.5
-    mm: 241.3
+    mm: 241
   flange_width:
     in: 2.5
-    mm: 63.5
+    mm: 64
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: 2x3 1950f MSR
   web: 3/8 in. OSB
   weight:
@@ -159,7 +159,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1850
@@ -167,7 +167,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 1890
@@ -175,7 +175,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: false
     resistance:
       lbs: 1890
@@ -183,7 +183,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: true
     resistance:
       lbs: 1890
@@ -191,7 +191,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 3800
@@ -199,7 +199,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 3830
@@ -207,7 +207,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: false
     resistance:
       lbs: 4150
@@ -215,7 +215,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: true
     resistance:
       lbs: 4170
@@ -227,13 +227,13 @@ joists:
   application: residential
   depth:
     in: 9.5
-    mm: 241.3
+    mm: 241
   flange_width:
     in: 2.5
-    mm: 63.5
+    mm: 64
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: 2x3 2100f MSR
   web: 3/8 in. OSB
   weight:
@@ -261,7 +261,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1850
@@ -269,7 +269,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 1890
@@ -277,7 +277,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: false
     resistance:
       lbs: 1890
@@ -285,7 +285,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: true
     resistance:
       lbs: 1890
@@ -293,7 +293,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 3810
@@ -301,7 +301,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 3850
@@ -309,7 +309,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: false
     resistance:
       lbs: 4160
@@ -317,7 +317,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: true
     resistance:
       lbs: 4210
@@ -329,13 +329,13 @@ joists:
   application: residential
   depth:
     in: 9.5
-    mm: 241.3
+    mm: 241
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: 2x4 2100f MSR
   web: 3/8 in. OSB
   weight:
@@ -363,7 +363,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1890
@@ -371,7 +371,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 1890
@@ -379,7 +379,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: false
     resistance:
       lbs: 1890
@@ -387,7 +387,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: true
     resistance:
       lbs: 1890
@@ -395,7 +395,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 3810
@@ -403,7 +403,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 4210
@@ -411,7 +411,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: false
     resistance:
       lbs: 4240
@@ -419,7 +419,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: true
     resistance:
       lbs: 4240
@@ -431,13 +431,13 @@ joists:
   application: residential
   depth:
     in: 11.875
-    mm: 301.6
+    mm: 302
   flange_width:
     in: 2.5
-    mm: 63.5
+    mm: 64
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: 2x3 S-P-F No. 2
   web: 3/8 in. OSB
   weight:
@@ -465,7 +465,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 1970
@@ -473,7 +473,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 1970
@@ -481,7 +481,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: false
     resistance:
       lbs: 2240
@@ -489,7 +489,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: true
     resistance:
       lbs: 2240
@@ -497,7 +497,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 4740
@@ -505,7 +505,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 4780
@@ -513,7 +513,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: false
     resistance:
       lbs: 5070
@@ -521,7 +521,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: true
     resistance:
       lbs: 5070
@@ -533,13 +533,13 @@ joists:
   application: residential
   depth:
     in: 11.875
-    mm: 301.6
+    mm: 302
   flange_width:
     in: 2.5
-    mm: 63.5
+    mm: 64
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: 2x3 1950f MSR
   web: 3/8 in. OSB
   weight:
@@ -567,7 +567,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 2010
@@ -575,7 +575,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2340
@@ -583,7 +583,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: false
     resistance:
       lbs: 2340
@@ -591,7 +591,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: true
     resistance:
       lbs: 2340
@@ -599,7 +599,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 4740
@@ -607,7 +607,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 4780
@@ -615,7 +615,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: false
     resistance:
       lbs: 5590
@@ -623,7 +623,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: true
     resistance:
       lbs: 5640
@@ -635,13 +635,13 @@ joists:
   application: residential
   depth:
     in: 11.875
-    mm: 301.6
+    mm: 302
   flange_width:
     in: 2.5
-    mm: 63.5
+    mm: 64
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: 2x3 2100f MSR
   web: 3/8 in. OSB
   weight:
@@ -669,7 +669,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 2010
@@ -677,7 +677,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2340
@@ -685,7 +685,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: false
     resistance:
       lbs: 2450
@@ -693,7 +693,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: true
     resistance:
       lbs: 2480
@@ -701,7 +701,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 4740
@@ -709,7 +709,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 4850
@@ -717,7 +717,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: false
     resistance:
       lbs: 5600
@@ -725,7 +725,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: true
     resistance:
       lbs: 5720
@@ -737,13 +737,13 @@ joists:
   application: residential
   depth:
     in: 11.875
-    mm: 301.6
+    mm: 302
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: 2x4 2100f MSR
   web: 3/8 in. OSB
   weight:
@@ -771,7 +771,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 2130
@@ -779,7 +779,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2510
@@ -787,7 +787,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: false
     resistance:
       lbs: 2450
@@ -795,7 +795,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: true
     resistance:
       lbs: 2510
@@ -803,7 +803,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 4740
@@ -811,7 +811,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 5260
@@ -819,7 +819,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: false
     resistance:
       lbs: 5790
@@ -827,7 +827,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: true
     resistance:
       lbs: 5790
@@ -839,13 +839,13 @@ joists:
   application: residential
   depth:
     in: 11.875
-    mm: 301.6
+    mm: 302
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: 2x4 2400f MSR
   web: 7/16 in. OSB
   weight:
@@ -873,7 +873,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 2210
@@ -881,7 +881,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2340
@@ -889,7 +889,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: false
     resistance:
       lbs: 2980
@@ -897,7 +897,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: true
     resistance:
       lbs: 3040
@@ -905,7 +905,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 5300
@@ -913,7 +913,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 5300
@@ -921,7 +921,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: false
     resistance:
       lbs: 5790
@@ -929,7 +929,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: true
     resistance:
       lbs: 5790
@@ -941,13 +941,13 @@ joists:
   application: residential
   depth:
     in: 14.0
-    mm: 355.6
+    mm: 356
   flange_width:
     in: 2.5
-    mm: 63.5
+    mm: 64
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: 2x3 1950f MSR
   web: 3/8 in. OSB
   weight:
@@ -975,7 +975,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 2090
@@ -983,7 +983,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2670
@@ -991,7 +991,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: false
     resistance:
       lbs: 2450
@@ -999,7 +999,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: true
     resistance:
       lbs: 2760
@@ -1007,7 +1007,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 4940
@@ -1015,7 +1015,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 4990
@@ -1023,7 +1023,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: false
     resistance:
       lbs: 5570
@@ -1031,7 +1031,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: true
     resistance:
       lbs: 5630
@@ -1043,13 +1043,13 @@ joists:
   application: residential
   depth:
     in: 14.0
-    mm: 355.6
+    mm: 356
   flange_width:
     in: 2.5
-    mm: 63.5
+    mm: 64
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: 2x3 2100f MSR
   web: 3/8 in. OSB
   weight:
@@ -1077,7 +1077,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 2120
@@ -1085,7 +1085,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2670
@@ -1093,7 +1093,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: false
     resistance:
       lbs: 2450
@@ -1101,7 +1101,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: true
     resistance:
       lbs: 2760
@@ -1109,7 +1109,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 4960
@@ -1117,7 +1117,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 5150
@@ -1125,7 +1125,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: false
     resistance:
       lbs: 5590
@@ -1133,7 +1133,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: true
     resistance:
       lbs: 5990
@@ -1145,13 +1145,13 @@ joists:
   application: residential
   depth:
     in: 14.0
-    mm: 355.6
+    mm: 356
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: 2x4 2100f MSR
   web: 3/8 in. OSB
   weight:
@@ -1179,7 +1179,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 2300
@@ -1187,7 +1187,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2780
@@ -1195,7 +1195,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: false
     resistance:
       lbs: 2530
@@ -1203,7 +1203,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: true
     resistance:
       lbs: 2900
@@ -1211,7 +1211,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 5260
@@ -1219,7 +1219,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 5750
@@ -1227,7 +1227,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: false
     resistance:
       lbs: 6030
@@ -1235,7 +1235,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: true
     resistance:
       lbs: 6430
@@ -1247,13 +1247,13 @@ joists:
   application: residential
   depth:
     in: 14.0
-    mm: 355.6
+    mm: 356
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: 2x4 2400f MSR
   web: 7/16 in. OSB
   weight:
@@ -1281,7 +1281,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 2300
@@ -1289,7 +1289,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2670
@@ -1297,7 +1297,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: false
     resistance:
       lbs: 2980
@@ -1305,7 +1305,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: true
     resistance:
       lbs: 3350
@@ -1313,7 +1313,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 5300
@@ -1321,7 +1321,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 5750
@@ -1329,7 +1329,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: false
     resistance:
       lbs: 6030
@@ -1337,7 +1337,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: true
     resistance:
       lbs: 6430
@@ -1349,13 +1349,13 @@ joists:
   application: residential
   depth:
     in: 16.0
-    mm: 406.4
+    mm: 406
   flange_width:
     in: 2.5
-    mm: 63.5
+    mm: 64
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: 2x3 2100f MSR
   web: 3/8 in. OSB
   weight:
@@ -1383,7 +1383,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 2230
@@ -1391,7 +1391,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2960
@@ -1399,7 +1399,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: false
     resistance:
       lbs: 2450
@@ -1407,7 +1407,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: true
     resistance:
       lbs: 3160
@@ -1415,7 +1415,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 5150
@@ -1423,7 +1423,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 5430
@@ -1431,7 +1431,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: false
     resistance:
       lbs: 5570
@@ -1439,7 +1439,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: true
     resistance:
       lbs: 6240
@@ -1451,13 +1451,13 @@ joists:
   application: residential
   depth:
     in: 16.0
-    mm: 406.4
+    mm: 406
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: 2x4 2100f MSR
   web: 3/8 in. OSB
   weight:
@@ -1485,7 +1485,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 2450
@@ -1493,7 +1493,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 3020
@@ -1501,7 +1501,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: false
     resistance:
       lbs: 2530
@@ -1509,7 +1509,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: true
     resistance:
       lbs: 3270
@@ -1517,7 +1517,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 5750
@@ -1525,7 +1525,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 6200
@@ -1533,7 +1533,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: false
     resistance:
       lbs: 6250
@@ -1541,7 +1541,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: true
     resistance:
       lbs: 7030
@@ -1553,13 +1553,13 @@ joists:
   application: residential
   depth:
     in: 16.0
-    mm: 406.4
+    mm: 406
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: 2x4 2400f MSR
   web: 7/16 in. OSB
   weight:
@@ -1587,7 +1587,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 2450
@@ -1595,7 +1595,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 2960
@@ -1603,7 +1603,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: false
     resistance:
       lbs: 2980
@@ -1611,7 +1611,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: true
     resistance:
       lbs: 3680
@@ -1619,7 +1619,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 5750
@@ -1627,7 +1627,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 6200
@@ -1635,7 +1635,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: false
     resistance:
       lbs: 6250
@@ -1643,7 +1643,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: true
     resistance:
       lbs: 7030
@@ -1655,13 +1655,13 @@ joists:
   application: light commercial
   depth:
     in: 18.0
-    mm: 457.2
+    mm: 457
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: 2x4 2100f MSR
   web: 7/16 in. OSB
   weight:
@@ -1689,7 +1689,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 2050
@@ -1697,7 +1697,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 3000
@@ -1705,7 +1705,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: false
     resistance:
       lbs: 2920
@@ -1713,7 +1713,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: true
     resistance:
       lbs: 3730
@@ -1721,7 +1721,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 4920
@@ -1729,7 +1729,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 6030
@@ -1737,7 +1737,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: false
     resistance:
       lbs: 5180
@@ -1745,7 +1745,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: true
     resistance:
       lbs: 6980
@@ -1757,13 +1757,13 @@ joists:
   application: light commercial
   depth:
     in: 20.0
-    mm: 508.0
+    mm: 508
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: 2x4 2100f MSR
   web: 7/16 in. OSB
   weight:
@@ -1791,7 +1791,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 2080
@@ -1799,7 +1799,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 3230
@@ -1807,7 +1807,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: false
     resistance:
       lbs: 3000
@@ -1815,7 +1815,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: true
     resistance:
       lbs: 3870
@@ -1823,7 +1823,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 5040
@@ -1831,7 +1831,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 6500
@@ -1839,7 +1839,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: false
     resistance:
       lbs: 5380
@@ -1847,7 +1847,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: true
     resistance:
       lbs: 7220
@@ -1859,13 +1859,13 @@ joists:
   application: light commercial
   depth:
     in: 22.0
-    mm: 558.8
+    mm: 559
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: 2x4 2100f MSR
   web: 7/16 in. OSB
   weight:
@@ -1893,7 +1893,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 2120
@@ -1901,7 +1901,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 3460
@@ -1909,7 +1909,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: false
     resistance:
       lbs: 3080
@@ -1917,7 +1917,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: true
     resistance:
       lbs: 3990
@@ -1925,7 +1925,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 5150
@@ -1933,7 +1933,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 6980
@@ -1941,7 +1941,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: false
     resistance:
       lbs: 5580
@@ -1949,7 +1949,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: true
     resistance:
       lbs: 7470
@@ -1961,13 +1961,13 @@ joists:
   application: light commercial
   depth:
     in: 24.0
-    mm: 609.6
+    mm: 610
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: 2x4 2100f MSR
   web: 7/16 in. OSB
   weight:
@@ -1995,7 +1995,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: false
     resistance:
       lbs: 2150
@@ -2003,7 +2003,7 @@ joists:
   - type: end
     bearing_length:
       in: 1.75
-      mm: 44.4
+      mm: 44
     web_stiffeners: true
     resistance:
       lbs: 3690
@@ -2011,7 +2011,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: false
     resistance:
       lbs: 3160
@@ -2019,7 +2019,7 @@ joists:
   - type: end
     bearing_length:
       in: 4
-      mm: 101.6
+      mm: 102
     web_stiffeners: true
     resistance:
       lbs: 4100
@@ -2027,7 +2027,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: false
     resistance:
       lbs: 5270
@@ -2035,7 +2035,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 3.5
-      mm: 88.9
+      mm: 89
     web_stiffeners: true
     resistance:
       lbs: 7460
@@ -2043,7 +2043,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: false
     resistance:
       lbs: 5780
@@ -2051,7 +2051,7 @@ joists:
   - type: intermediate
     bearing_length:
       in: 5.5
-      mm: 139.7
+      mm: 140
     web_stiffeners: true
     resistance:
       lbs: 7710

@@ -17,7 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ewp_common import (  # noqa: E402
-    RAW as RAW_ROOT, DATA, check, depth_in, ijoist, num, page_text, reaction_pair, scl_grade,
+    RAW as RAW_ROOT, DATA, check, depth_factor, depth_in, ijoist, num, page_text, reaction_pair, scl_grade,
     source_block, write_yaml,
 )
 
@@ -96,8 +96,13 @@ def extract_scl() -> dict:
                 f_v=with_note(fv, fv_n),
                 SG=num(sg),
                 SG_note=SCL_FOOTNOTES[sg_n] if sg_n else None,
-                f_b_size_exponent=exponent,
-                f_b_size_exponent_published=str(exponent),
+                factors=[
+                    depth_factor(
+                        exponent=exponent,
+                        exponent_published=str(exponent),
+                        source=f"Weyerhaeuser TJ-9505, p. {SCL_PAGE}, note 3",
+                    )
+                ],
             )
         )
     check(len(grades) == 4, f"Expected 4 SCL grades, found {len(grades)}")
@@ -113,7 +118,7 @@ def extract_scl() -> dict:
         "basis": "CSA O86 limit states design; specified strengths, standard term load duration; dry service only",
         "notes": [
             "To obtain factored resistances, apply the appropriate formulae from CSA O86 to the specified strengths shown.",
-            "f_b is for a 12 in. depth; apply f_b_size_factor for other depths.",
+            "f_b is for a 12 in. depth; for other depths apply the K_Zb depth factor in each grade's factors.",
             "f_t has been adjusted to reflect the volume effects for most standard applications.",
             "SG is the equivalent specific gravity for lateral connection design only.",
             "E is the modulus used with a separate shear deflection term: delta = 270 w L^4 / (E b d^3) + 28.8 w L^2 / (E b d) (simple span UDL; w plf, L ft, b and d in., E psi).",

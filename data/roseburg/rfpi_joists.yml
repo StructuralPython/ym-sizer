@@ -25,13 +25,13 @@ joists:
   application: null
   depth:
     in: 9.5
-    mm: 241.3
+    mm: 241
   flange_width:
     in: 1.75
-    mm: 44.4
+    mm: 44
   flange_thickness:
     in: 1.375
-    mm: 34.9
+    mm: 35
   flange_material: LVL
   web: 3/8 in. OSB
   weight:
@@ -63,13 +63,13 @@ joists:
   application: null
   depth:
     in: 9.5
-    mm: 241.3
+    mm: 241
   flange_width:
     in: 2.5
-    mm: 63.5
+    mm: 64
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: solid sawn
   web: 3/8 in. OSB
   weight:
@@ -101,13 +101,13 @@ joists:
   application: null
   depth:
     in: 9.5
-    mm: 241.3
+    mm: 241
   flange_width:
     in: 2.0625
-    mm: 52.4
+    mm: 52
   flange_thickness:
     in: 1.375
-    mm: 34.9
+    mm: 35
   flange_material: LVL
   web: 3/8 in. OSB
   weight:
@@ -139,13 +139,13 @@ joists:
   application: null
   depth:
     in: 9.5
-    mm: 241.3
+    mm: 241
   flange_width:
     in: 2.3125
-    mm: 58.7
+    mm: 59
   flange_thickness:
     in: 1.375
-    mm: 34.9
+    mm: 35
   flange_material: LVL
   web: 3/8 in. OSB
   weight:
@@ -177,13 +177,13 @@ joists:
   application: null
   depth:
     in: 9.5
-    mm: 241.3
+    mm: 241
   flange_width:
     in: 2.5
-    mm: 63.5
+    mm: 64
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: solid sawn
   web: 3/8 in. OSB
   weight:
@@ -215,13 +215,13 @@ joists:
   application: null
   depth:
     in: 9.5
-    mm: 241.3
+    mm: 241
   flange_width:
     in: 2.3125
-    mm: 58.7
+    mm: 59
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: LVL
   web: 3/8 in. OSB
   weight:
@@ -253,13 +253,13 @@ joists:
   application: null
   depth:
     in: 9.5
-    mm: 241.3
+    mm: 241
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: LVL
   web: 7/16 in. OSB
   weight:
@@ -291,13 +291,13 @@ joists:
   application: null
   depth:
     in: 11.875
-    mm: 301.6
+    mm: 302
   flange_width:
     in: 1.75
-    mm: 44.4
+    mm: 44
   flange_thickness:
     in: 1.375
-    mm: 34.9
+    mm: 35
   flange_material: LVL
   web: 3/8 in. OSB
   weight:
@@ -329,13 +329,13 @@ joists:
   application: null
   depth:
     in: 11.875
-    mm: 301.6
+    mm: 302
   flange_width:
     in: 2.5
-    mm: 63.5
+    mm: 64
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: solid sawn
   web: 3/8 in. OSB
   weight:
@@ -367,13 +367,13 @@ joists:
   application: null
   depth:
     in: 11.875
-    mm: 301.6
+    mm: 302
   flange_width:
     in: 2.0625
-    mm: 52.4
+    mm: 52
   flange_thickness:
     in: 1.375
-    mm: 34.9
+    mm: 35
   flange_material: LVL
   web: 3/8 in. OSB
   weight:
@@ -405,13 +405,13 @@ joists:
   application: null
   depth:
     in: 11.875
-    mm: 301.6
+    mm: 302
   flange_width:
     in: 2.3125
-    mm: 58.7
+    mm: 59
   flange_thickness:
     in: 1.375
-    mm: 34.9
+    mm: 35
   flange_material: LVL
   web: 3/8 in. OSB
   weight:
@@ -443,13 +443,13 @@ joists:
   application: null
   depth:
     in: 11.875
-    mm: 301.6
+    mm: 302
   flange_width:
     in: 2.5
-    mm: 63.5
+    mm: 64
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: solid sawn
   web: 3/8 in. OSB
   weight:
@@ -481,13 +481,13 @@ joists:
   application: null
   depth:
     in: 11.875
-    mm: 301.6
+    mm: 302
   flange_width:
     in: 2.3125
-    mm: 58.7
+    mm: 59
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: LVL
   web: 3/8 in. OSB
   weight:
@@ -519,13 +519,13 @@ joists:
   application: null
   depth:
     in: 11.875
-    mm: 301.6
+    mm: 302
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: solid sawn
   web: 3/8 in. OSB
   weight:
@@ -557,13 +557,13 @@ joists:
   application: null
   depth:
     in: 11.875
-    mm: 301.6
+    mm: 302
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: LVL
   web: 7/16 in. OSB
   weight:
@@ -595,13 +595,13 @@ joists:
   application: null
   depth:
     in: 14.0
-    mm: 355.6
+    mm: 356
   flange_width:
     in: 1.75
-    mm: 44.4
+    mm: 44
   flange_thickness:
     in: 1.375
-    mm: 34.9
+    mm: 35
   flange_material: LVL
   web: 3/8 in. OSB
   weight:
@@ -633,13 +633,13 @@ joists:
   application: null
   depth:
     in: 14.0
-    mm: 355.6
+    mm: 356
   flange_width:
     in: 2.5
-    mm: 63.5
+    mm: 64
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: solid sawn
   web: 3/8 in. OSB
   weight:
@@ -671,13 +671,13 @@ joists:
   application: null
   depth:
     in: 14.0
-    mm: 355.6
+    mm: 356
   flange_width:
     in: 2.0625
-    mm: 52.4
+    mm: 52
   flange_thickness:
     in: 1.375
-    mm: 34.9
+    mm: 35
   flange_material: LVL
   web: 3/8 in. OSB
   weight:
@@ -709,13 +709,13 @@ joists:
   application: null
   depth:
     in: 14.0
-    mm: 355.6
+    mm: 356
   flange_width:
     in: 2.3125
-    mm: 58.7
+    mm: 59
   flange_thickness:
     in: 1.375
-    mm: 34.9
+    mm: 35
   flange_material: LVL
   web: 3/8 in. OSB
   weight:
@@ -747,13 +747,13 @@ joists:
   application: null
   depth:
     in: 14.0
-    mm: 355.6
+    mm: 356
   flange_width:
     in: 2.5
-    mm: 63.5
+    mm: 64
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: solid sawn
   web: 3/8 in. OSB
   weight:
@@ -785,13 +785,13 @@ joists:
   application: null
   depth:
     in: 14.0
-    mm: 355.6
+    mm: 356
   flange_width:
     in: 2.3125
-    mm: 58.7
+    mm: 59
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: LVL
   web: 3/8 in. OSB
   weight:
@@ -823,13 +823,13 @@ joists:
   application: null
   depth:
     in: 14.0
-    mm: 355.6
+    mm: 356
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: solid sawn
   web: 3/8 in. OSB
   weight:
@@ -861,13 +861,13 @@ joists:
   application: null
   depth:
     in: 14.0
-    mm: 355.6
+    mm: 356
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: LVL
   web: 7/16 in. OSB
   weight:
@@ -899,13 +899,13 @@ joists:
   application: null
   depth:
     in: 16.0
-    mm: 406.4
+    mm: 406
   flange_width:
     in: 2.5
-    mm: 63.5
+    mm: 64
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: solid sawn
   web: 3/8 in. OSB
   weight:
@@ -937,13 +937,13 @@ joists:
   application: null
   depth:
     in: 16.0
-    mm: 406.4
+    mm: 406
   flange_width:
     in: 2.0625
-    mm: 52.4
+    mm: 52
   flange_thickness:
     in: 1.375
-    mm: 34.9
+    mm: 35
   flange_material: LVL
   web: 3/8 in. OSB
   weight:
@@ -975,13 +975,13 @@ joists:
   application: null
   depth:
     in: 16.0
-    mm: 406.4
+    mm: 406
   flange_width:
     in: 2.3125
-    mm: 58.7
+    mm: 59
   flange_thickness:
     in: 1.375
-    mm: 34.9
+    mm: 35
   flange_material: LVL
   web: 3/8 in. OSB
   weight:
@@ -1013,13 +1013,13 @@ joists:
   application: null
   depth:
     in: 16.0
-    mm: 406.4
+    mm: 406
   flange_width:
     in: 2.5
-    mm: 63.5
+    mm: 64
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: solid sawn
   web: 3/8 in. OSB
   weight:
@@ -1051,13 +1051,13 @@ joists:
   application: null
   depth:
     in: 16.0
-    mm: 406.4
+    mm: 406
   flange_width:
     in: 2.3125
-    mm: 58.7
+    mm: 59
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: LVL
   web: 3/8 in. OSB
   weight:
@@ -1089,13 +1089,13 @@ joists:
   application: null
   depth:
     in: 16.0
-    mm: 406.4
+    mm: 406
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: solid sawn
   web: 3/8 in. OSB
   weight:
@@ -1127,13 +1127,13 @@ joists:
   application: null
   depth:
     in: 16.0
-    mm: 406.4
+    mm: 406
   flange_width:
     in: 3.5
-    mm: 88.9
+    mm: 89
   flange_thickness:
     in: 1.5
-    mm: 38.1
+    mm: 38
   flange_material: LVL
   web: 7/16 in. OSB
   weight:

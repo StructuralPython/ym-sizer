@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from ewp_common import RAW, DATA, check, num, page_text, scl_grade, source_block, write_yaml  # noqa: E402
+from ewp_common import RAW, DATA, check, depth_factor, num, page_text, scl_grade, source_block, write_yaml  # noqa: E402
 
 PDF = RAW / "West Fraser" / "LVL-UsersGuide-CANADA-2025-v1.0.pdf"
 
@@ -77,8 +77,13 @@ def extract() -> dict:
                 f_cp=(int(v["f_cp"]), "Joist (edgewise) orientation."),
                 f_c=int(v["f_c"]),
                 f_v=(int(v["f_v"]), "Joist (edgewise) orientation."),
-                f_b_size_exponent=round(1 / num(v["exponent"]), 4),
-                f_b_size_exponent_published=f"1/{v['exponent']}",
+                factors=[
+                    depth_factor(
+                        exponent=round(1 / num(v["exponent"]), 6),
+                        exponent_published=f"1/{v['exponent']}",
+                        source=f"West Fraser LVL User's Guide, p. {page}, note 1",
+                    )
+                ],
             )
         )
     return {
@@ -93,7 +98,7 @@ def extract() -> dict:
         ),
         "basis": "CSA O86 limit states design; specified strengths, standard term load duration",
         "notes": [
-            "f_b is for a 12 in. depth; apply f_b_size_factor for other depths.",
+            "f_b is for a 12 in. depth; for other depths apply the K_Zb depth factor in each grade's factors.",
             "f_cp and E shall not be increased for duration of load.",
             "f_t, G and SG are not published in this guide.",
             "2750Fb 1.7E LVL (pp.24-25) has factored resistance tables only; no specified strengths are published, so it is not included.",
