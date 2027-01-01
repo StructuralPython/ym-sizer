@@ -68,9 +68,32 @@ member.passes()                              # True or False
 member.check_results()                       # {"moment": {"combo", "dcr", "tolerance", "passes"}, ...}
 ```
 
-The tolerances are `mr_tol`, `vr_tol`, `pr_tol`, `qr_tol` and `interaction_tol`, all 0.0
-by default. A negative tolerance tightens a check, for margin early in design:
-`mr_tol=-0.1` requires M_f / M_r <= 0.90.
+The tolerances are `mr_tol`, `vr_tol`, `pr_tol`, `qr_tol`, `interaction_tol` and
+`deflection_tol`, all 0.0 by default. A negative tolerance tightens a check, for margin
+early in design: `mr_tol=-0.1` requires M_f / M_r <= 0.90.
+
+### Deflection
+
+Name the deflection combinations for live and total load and deflection becomes one of
+the checks. Each span is held to L/360 (live) and L/240 (total), and a cantilever to 2L/n:
+
+```python
+member = WoodBeamColumn(
+    ...,
+    live_deflection_combos=["S"],      # deflection combinations (or cases) in the results
+    total_deflection_combos=["D+S"],
+    live_deflection_limit=360,         # the defaults
+    total_deflection_limit=240,
+)
+member.deflection_table()   # every span and combination: length, limit, allowed, deflection, ratio
+member.deflection_dcrs()    # the critical span's ratio, per combination
+```
+
+The deflections from beamz9000 are scaled by the analysis EI over the member's EI, so a
+beam analysed once, with any EI, can check every trial section. Analyse with pycba (the
+default), put `deflections` (and `arrays`, for more than one span) in the beam's
+`results`, and keep the model in the results. Shear deformation (`g` and `a` on the
+beam) is refused, because it doesn't scale with EI.
 
 ## Custom modification factors
 

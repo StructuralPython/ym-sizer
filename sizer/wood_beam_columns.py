@@ -120,6 +120,17 @@ class WoodBeamColumn:
         passes if its DCR is at most 1 + tolerance (e.g. mr_tol = 0.05 passes
         M_f / M_r = 1.035). A negative tolerance tightens the check (e.g. mr_tol = -0.1
         requires M_f / M_r <= 0.90), which is useful early in design. Default 0.0.
+    'live_deflection_combos', 'total_deflection_combos': the deflection combinations (or
+        load cases) in 'analysis_results' for live and total load, e.g. ['S'] and ['D+S'].
+        If neither is given, deflection is not checked.
+    'live_deflection_limit', 'total_deflection_limit': n in the limit L/n (default 360 for
+        live load and 240 for total load). A cantilever is limited to 2L/n.
+    'deflection_tol': the tolerance on the deflection check, as for the others
+
+    Deflection: the analysis results must include the deflections (analysed with pycba,
+    with EI on the beam and without shear deformation) and the model. They are scaled by
+    the EI of the analysis over the member's EI, so the analysis can use any EI, and each
+    span is checked against its own length. 'deflection_table()' gives every span.
 
     'passes()' runs every check that the attributes support and returns True if they all
     pass; 'check_results()' gives the governing DCR of each.
@@ -170,6 +181,11 @@ class WoodBeamColumn:
     pr_tol: float = 0.0
     qr_tol: float = 0.0
     interaction_tol: float = 0.0
+    live_deflection_combos: Optional[list[str]] = None
+    total_deflection_combos: Optional[list[str]] = None
+    live_deflection_limit: float = 360.0
+    total_deflection_limit: float = 240.0
+    deflection_tol: float = 0.0
     factors: dict = field(init=False, default_factory=dict, repr=False, compare=False)
     inapplicable_factors: list = field(init=False, default_factory=list, repr=False, compare=False)
 
@@ -206,6 +222,9 @@ class WoodBeamColumn:
                     f"Custom factor {factor.name!r} has the name of a factor the {check} check "
                     "already uses; give it another name, or use mode: replace"
                 )
+        for limit in ("live_deflection_limit", "total_deflection_limit"):
+            if getattr(self, limit) <= 0:
+                raise ValueError(f"{limit} must be more than 0.")
         for tolerance_name, _ in self.capacity_checks.values():
             if getattr(self, tolerance_name) <= -1:
                 raise ValueError(f"{tolerance_name} must be more than -1.")
@@ -662,6 +681,55 @@ class WoodBeamColumn:
             self.critical_buckling_load(),
         )
 
+    # Deflection
+
+    def deflection_table(self):
+        """
+        Returns a pandas DataFrame of the deflection in each span for each of the live and
+        total deflection combinations, scaled to the member's EI, with its limit (L/n, or
+        2L/n for a cantilever) and ratio
+        """
+        import pandas as pd
+
+        scale = beamz_results.analysis_EI(self.analysis_results) / self.bending_stiffness()
+        member_spans = beamz_results.spans(self.analysis_results)
+        rows = []
+        for load, combos, n in (
+            ("live", self.live_deflection_combos or [], self.live_deflection_limit),
+            ("total", self.total_deflection_combos or [], self.total_deflection_limit),
+        ):
+            for combo in combos:
+                deltas = beamz_results.span_deflections(self.analysis_results, combo)
+                for i, ((start, end, cantilever), delta) in enumerate(zip(member_spans, deltas)):
+                    length = (end - start) * (2 if cantilever else 1)
+                    allowed = length / n
+                    rows.append({
+                        "Combo": combo,
+                        "Load": load,
+                        "Span": i + 1,
+                        "Cantilever": cantilever,
+                        "Length": end - start,
+                        "Limit": f"{'2L' if cantilever else 'L'}/{n:g}",
+                        "Allowed": allowed,
+                        "Deflection": delta * scale,
+                        "Ratio": delta * scale / allowed,
+                    })
+        columns = ["Combo", "Load", "Span", "Cantilever", "Length", "Limit", "Allowed",
+                   "Deflection", "Ratio"]
+        return pd.DataFrame(rows, columns=columns)
+
+    def deflection_dcrs(self) -> dict[str, float]:
+        """
+        Returns the deflection / allowed deflection of the critical span for each live and
+        total deflection combination (a combination in both takes the larger ratio)
+        """
+        table = self.deflection_table()
+        if table.empty:
+            raise ValueError(
+                "Give 'live_deflection_combos' or 'total_deflection_combos' to check deflection."
+            )
+        return {combo: float(ratio) for combo, ratio in table.groupby("Combo", sort=False)["Ratio"].max().items()}
+
     # Passing the checks
 
     # check -> (tolerance attribute, DCR method)
@@ -671,6 +739,7 @@ class WoodBeamColumn:
         "compression": ("pr_tol", "compression_dcrs"),
         "bearing": ("qr_tol", "bearing_dcrs"),
         "interaction": ("interaction_tol", "interaction_dcrs"),
+        "deflection": ("deflection_tol", "deflection_dcrs"),
     }
 
     def supported_checks(self) -> list[str]:
@@ -682,6 +751,7 @@ class WoodBeamColumn:
                 and 'E_05' are provided
             interaction: as for compression, with 'f_c' and 'E' provided
             bearing: if 'Q_r' is provided, or 'b', 'L_b' and 'f_cp'
+            deflection: if 'live_deflection_combos' or 'total_deflection_combos' is given
         """
         checks = ["moment", "shear"]
         if "axial" in self.analysis_results:
@@ -692,6 +762,8 @@ class WoodBeamColumn:
                 checks.append("interaction")
         if self.Q_r is not None or all(v is not None for v in (self.b, self.L_b, self.f_cp)):
             checks.append("bearing")
+        if self.live_deflection_combos or self.total_deflection_combos:
+            checks.append("deflection")
         return checks
 
     def check_results(self) -> dict[str, dict]:

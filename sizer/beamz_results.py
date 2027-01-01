@@ -456,3 +456,94 @@ def factored_signed_moments(
     if sign == "positive":
         return {k: max(hi, 0.0) * factor for k, (hi, lo) in extremes.items()}
     return {k: max(-lo, 0.0) * factor for k, (hi, lo) in extremes.items()}
+
+
+### Deflection, scaled to the member's stiffness. Needs the analysed model (pycba).
+
+
+def model_value(results: Mapping, name: str) -> Any:
+    """
+    Returns the attribute 'name' of the analysed model in 'results', whether it is the live
+    model or its exported data
+    """
+    model = results.get("model")
+    value = model.get(name) if isinstance(model, dict) else getattr(model, name, None)
+    if value is None:
+        raise ValueError(
+            f"The deflection check reads {name!r} from the analysed model, which the analysis "
+            "results do not include. Keep the model in the results and analyse with pycba "
+            "(beamz9000's default engine)."
+        )
+    return value
+
+
+def analysis_EI(results: Mapping) -> float:
+    """
+    Returns the bending stiffness that the analysis used, in N*mm**2. Raises a ValueError if
+    it is not the same in every span, or if the model includes shear deformation, since the
+    deflections could then not be scaled to another EI.
+    """
+    EIs = [float(EI) for EI in model_value(results, "EI")]
+    if max(EIs) - min(EIs) > 1e-9 * max(EIs):
+        raise ValueError(
+            f"The analysis used a different EI in each span ({EIs}), so its deflections "
+            "cannot be scaled to the member's EI."
+        )
+    model = results.get("model")
+    GAv = model.get("GAv") if isinstance(model, dict) else getattr(model, "GAv", None)
+    if GAv is not None:
+        raise ValueError(
+            "The analysis includes shear deformation, so its deflections cannot be scaled to "
+            "the member's EI. Analyse without 'g' and 'a'."
+        )
+    # The models are in N and m or, without units, in the same units as the results
+    return EIs[0] * (1.0 if results["units"] is None else 1e6)
+
+
+def spans(results: Mapping) -> list[tuple[float, float, bool]]:
+    """
+    Returns (start, end, cantilever) for each span of the analysed model, in mm. An end
+    span is a cantilever if its outer end has no vertical support.
+    """
+    m_to_mm = 1.0 if results["units"] is None else 1000.0
+    nodes = [float(x) * m_to_mm for x in model_value(results, "node_locations")]
+    restraints = list(model_value(results, "R"))
+    free = [restraints[2 * i] == 0 for i in range(len(nodes))]
+    n = len(nodes) - 1
+    return [
+        (nodes[i], nodes[i + 1], (i == 0 and free[0]) or (i == n - 1 and free[-1]))
+        for i in range(n)
+    ]
+
+
+def span_deflections(results: Mapping, name: str) -> list[float]:
+    """
+    Returns the largest deflection magnitude in each span for the load combination (or
+    case), 'name', in mm, as analysed. Uses results["arrays"]; for a single span, the
+    'deflection' extremes are enough.
+    """
+    units = results["units"]
+    to_mm = 1.0 if units is None else LENGTH_UNITS[units["deflection"]]
+    x_to_mm = 1.0 if units is None else LENGTH_UNITS[units["x"]]
+    member_spans = spans(results)
+    arrays = results.get("arrays")
+    if arrays is not None and name in arrays.get("deflection", {}):
+        x = np.asarray(arrays["x"], dtype=float) * x_to_mm
+        delta = np.abs(np.asarray(arrays["deflection"][name], dtype=float)) * to_mm
+        margin = 1e-9 * member_spans[-1][1]
+        return [
+            float(delta[(x >= start - margin) & (x <= end + margin)].max())
+            for start, end, _ in member_spans
+        ]
+    if "deflection" not in results or name not in results["deflection"]:
+        raise ValueError(
+            f"The analysis results do not include the deflection for {name!r}. Add "
+            "'deflections' to the beam's 'results', with EI (or E and I) on the beam."
+        )
+    if len(member_spans) > 1:
+        raise ValueError(
+            "The deflection in each span of a multi-span beam needs the deflection arrays. "
+            "Add 'arrays' to the beam's 'results'."
+        )
+    extremes = results["deflection"][name]
+    return [max(abs(extremes["max"]), abs(extremes["min"])) * to_mm]
