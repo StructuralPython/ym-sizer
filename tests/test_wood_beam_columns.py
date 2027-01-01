@@ -323,6 +323,15 @@ def test_axial_load_without_f_c_is_not_passed_over():
         replace(WBC, f_c=None).passes()
 
 
-def test_negative_tolerance_is_refused():
-    with pytest.raises(ValueError, match="mr_tol"):
-        replace(WBC, mr_tol=-0.1)
+def test_negative_tolerance_tightens_the_check():
+    dcr = WBC.governing_dcrs()["moment"][1]  # 0.374
+    assert replace(WBC, mr_tol=-0.6).passes() is True
+    tight = replace(WBC, mr_tol=-0.7)
+    assert tight.check_results()["moment"]["passes"] is False
+    assert tight.passes() is False
+    assert dcr > 1 - 0.7
+
+
+def test_tolerance_must_leave_a_positive_limit():
+    with pytest.raises(ValueError, match="mr_tol must be more than -1"):
+        replace(WBC, mr_tol=-1.0)

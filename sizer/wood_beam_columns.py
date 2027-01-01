@@ -118,7 +118,8 @@ class WoodBeamColumn:
     'mr_tol', 'vr_tol', 'pr_tol', 'qr_tol', 'interaction_tol': the tolerance on the
         moment, shear, compression, bearing, and interaction checks in passes(): a check
         passes if its DCR is at most 1 + tolerance (e.g. mr_tol = 0.05 passes
-        M_f / M_r = 1.035). Default 0.0.
+        M_f / M_r = 1.035). A negative tolerance tightens the check (e.g. mr_tol = -0.1
+        requires M_f / M_r <= 0.90), which is useful early in design. Default 0.0.
 
     'passes()' runs every check that the attributes support and returns True if they all
     pass; 'check_results()' gives the governing DCR of each.
@@ -206,8 +207,8 @@ class WoodBeamColumn:
                     "already uses; give it another name, or use mode: replace"
                 )
         for tolerance_name, _ in self.capacity_checks.values():
-            if getattr(self, tolerance_name) < 0:
-                raise ValueError(f"{tolerance_name} must be 0 or more.")
+            if getattr(self, tolerance_name) <= -1:
+                raise ValueError(f"{tolerance_name} must be more than -1.")
         if self.EI is None:
             require_values("EI", b=self.b, d=self.d, E=self.E)
         if self.M_r is None:

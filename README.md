@@ -69,7 +69,8 @@ member.check_results()                       # {"moment": {"combo", "dcr", "tole
 ```
 
 The tolerances are `mr_tol`, `vr_tol`, `pr_tol`, `qr_tol` and `interaction_tol`, all 0.0
-by default.
+by default. A negative tolerance tightens a check, for margin early in design:
+`mr_tol=-0.1` requires M_f / M_r <= 0.90.
 
 ## Custom modification factors
 
