@@ -149,7 +149,10 @@ def test_no_case_applies():
 
 
 def test_every_grade_has_factors_that_load():
+    # Manufacturer grades all have a depth factor; CSA O86 glulam factors are calculated
     for path in (ROOT / "data").glob("*/*_specified_strengths.yml"):
+        if path.parent.name == "csa_o86":
+            continue
         for record in yaml.safe_load(path.read_text(encoding="utf-8"))["grades"]:
             assert any(f.name == "K_Zb" and f.strength == "f_b" for f in factors_for(record))
             assert not {"f_b_size_factor", "f_b_flat_size_factor", "f_t_length_factor"} & set(record)

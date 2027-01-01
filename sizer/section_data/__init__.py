@@ -1,3 +1,6 @@
-"""CSA O86 reference data for the lookups in sizer.wood_beam_columns."""
+"""CSA O86 reference data for the lumber lookups in sizer.wood_beam_columns.
 
-from . import o86_glulam, o86_lumber
+The glulam grades are in data/csa_o86/glulam_specified_strengths.yml.
+"""
+
+from . import o86_lumber

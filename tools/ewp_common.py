@@ -174,6 +174,11 @@ def modulus(psi, note: str | None = None) -> dict:
     return {"psi": psi, "MPa": None if psi is None else round(psi * PSI_TO_MPA), "note": note}
 
 
+def mpa(MPa, note: str | None = None) -> dict:
+    """A stress or modulus published in MPa (CSA O86): no psi value."""
+    return {"psi": None, "MPa": MPa, "note": note}
+
+
 def na(token: str):
     """Numeric token, or None for 'N.A.' / 'NA' (with any footnote marker)."""
     return None if token.upper().startswith("N") else num(token)
@@ -316,15 +321,23 @@ def tension_length_factor(*, L_ref_ft, exponent, exponent_published, short_lengt
 
 def scl_grade(
     *, manufacturer, product, material, grade, orientation, source_page, E, f_b, f_cp, f_c, f_v,
-    factors, E_apparent=None, E_min=None, G=None, f_b_flat=None, f_t=None, f_cp_flat=None,
-    f_v_flat=None, SG=None, SG_note=None, mill=None, species=None, stress_class=None, widths_in=None,
+    factors, E_apparent=None, E_min=None, G=None, f_b_flat=None, f_b_neg=None, f_t=None,
+    f_cp_flat=None, f_v_flat=None, SG=None, SG_note=None, mill=None, species=None,
+    stress_class=None, widths_in=None, units="psi",
 ) -> dict:
     """Specified-strength record. Stresses/moduli are psi, or (psi, note); None = not published.
 
+    units="MPa": stresses/moduli are published in MPa (CSA O86); the psi leaves are null.
     factors: list of custom_factor() records (depth_factor(), flat_thickness_factor(), ...).
+    A manufacturer's grade has at least its depth factor; CSA O86 grades have none.
     """
     check(orientation in ORIENTATIONS, f"orientation must be one of {ORIENTATIONS}")
-    check(len(factors) > 0, "every grade has at least its depth factor")
+    check(units in ("psi", "MPa"), "units must be 'psi' or 'MPa'")
+    check(units == "MPa" or len(factors) > 0, "every manufacturer grade has at least its depth factor")
+    if units == "MPa":
+        stress_fn = modulus_fn = mpa
+    else:
+        stress_fn, modulus_fn = stress, modulus
     return {
         "manufacturer": manufacturer,
         "product": product,
@@ -335,18 +348,19 @@ def scl_grade(
         "species": species,
         "orientation": orientation,
         "widths_in": widths_in,
-        "E": _val(E, modulus),
-        "E_apparent": _val(E_apparent, modulus),
-        "E_min": _val(E_min, modulus),
-        "G": _val(G, modulus),
-        "f_b": _val(f_b, stress),
-        "f_b_flat": _val(f_b_flat, stress),
-        "f_t": _val(f_t, stress),
-        "f_cp": _val(f_cp, stress),
-        "f_cp_flat": _val(f_cp_flat, stress),
-        "f_c": _val(f_c, stress),
-        "f_v": _val(f_v, stress),
-        "f_v_flat": _val(f_v_flat, stress),
+        "E": _val(E, modulus_fn),
+        "E_apparent": _val(E_apparent, modulus_fn),
+        "E_min": _val(E_min, modulus_fn),
+        "G": _val(G, modulus_fn),
+        "f_b": _val(f_b, stress_fn),
+        "f_b_flat": _val(f_b_flat, stress_fn),
+        "f_b_neg": _val(f_b_neg, stress_fn),
+        "f_t": _val(f_t, stress_fn),
+        "f_cp": _val(f_cp, stress_fn),
+        "f_cp_flat": _val(f_cp_flat, stress_fn),
+        "f_c": _val(f_c, stress_fn),
+        "f_v": _val(f_v, stress_fn),
+        "f_v_flat": _val(f_v_flat, stress_fn),
         "SG": {"value": SG, "note": SG_note},
         "factors": list(factors),
         "source_page": source_page,

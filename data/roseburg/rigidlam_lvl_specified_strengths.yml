@@ -56,6 +56,10 @@ grades:
     psi: 4064
     MPa: 28.02
     note: Flatwise.
+  f_b_neg:
+    psi: null
+    MPa: null
+    note: null
   f_t:
     psi: 2318
     MPa: 15.98
@@ -184,6 +188,10 @@ grades:
     psi: 4064
     MPa: 28.02
     note: Flatwise.
+  f_b_neg:
+    psi: null
+    MPa: null
+    note: null
   f_t:
     psi: 2318
     MPa: 15.98
@@ -317,6 +325,10 @@ grades:
     psi: 5013
     MPa: 34.56
     note: Flatwise.
+  f_b_neg:
+    psi: null
+    MPa: null
+    note: null
   f_t:
     psi: 3245
     MPa: 22.37
@@ -445,6 +457,10 @@ grades:
     psi: 5013
     MPa: 34.56
     note: Flatwise.
+  f_b_neg:
+    psi: null
+    MPa: null
+    note: null
   f_t:
     psi: 3245
     MPa: 22.37
@@ -576,6 +592,10 @@ grades:
     psi: 5729
     MPa: 39.5
     note: Flatwise.
+  f_b_neg:
+    psi: null
+    MPa: null
+    note: null
   f_t:
     psi: 3245
     MPa: 22.37
@@ -704,6 +724,10 @@ grades:
     psi: 5729
     MPa: 39.5
     note: Flatwise.
+  f_b_neg:
+    psi: null
+    MPa: null
+    note: null
   f_t:
     psi: 3245
     MPa: 22.37

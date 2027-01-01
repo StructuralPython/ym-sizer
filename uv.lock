@@ -1582,6 +1582,7 @@ dependencies = [
     { name = "forallpeople" },
     { name = "numpy" },
     { name = "pandas" },
+    { name = "pyyaml" },
     { name = "ymprint" },
 ]
 
@@ -1604,6 +1605,7 @@ requires-dist = [
     { name = "pandas", specifier = ">=3.1.2" },
     { name = "pdfplumber", marker = "extra == 'tools'", specifier = ">=0.11.11" },
     { name = "pytest", marker = "extra == 'test'", specifier = ">=9.2.0" },
+    { name = "pyyaml", specifier = ">=6.0.5" },
     { name = "pyyaml", marker = "extra == 'test'", specifier = ">=6.0.5" },
     { name = "pyyaml", marker = "extra == 'tools'", specifier = ">=6.0.5" },
     { name = "ymprint", specifier = ">=0.47.1" },

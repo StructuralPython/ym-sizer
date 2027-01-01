@@ -1,8 +1,9 @@
 # EWP reference data
 
 Design values for engineered wood products, extracted from the manufacturer PDFs in
-`raw_materials/` by the scripts in `tools/` (`uv run python tools/extract_all.py`, after `uv sync --extra tools`). Do not
-edit these files by hand: fix the extraction script and regenerate.
+`raw_materials/` by the scripts in `tools/` (`uv run python tools/extract_all.py`, after `uv sync --extra tools`).
+The CSA O86 glulam grades have no PDF: their values are entered in `tools/write_csa_o86.py`.
+Do not edit these files by hand: fix the script and regenerate.
 
 > Verify values against the source document before use in design. Each file records
 > its source document, edition and page.
@@ -16,6 +17,7 @@ edit these files by hand: fix the extraction script and regenerate.
 | `roseburg/rigidlam_lvl_specified_strengths.yml` | RigidLam LVL 1.6E, 2.1E, 2.3E (per mill) | CSA O86 specified strengths |
 | `roseburg/rfpi_joists.yml` | RFPI 20–90, 9-1/2" to 16" | CSA O86 factored resistances |
 | `westfraser/lvl_specified_strengths.yml` | West Fraser LVL 2.0E, 1.9E, 1.8E | CSA O86 specified strengths |
+| `csa_o86/glulam_specified_strengths.yml` | Glulam 24f-EX, 16c-E (manufacturer `CSA O86-14`); read by `create_glulam_beam_column()` | CSA O86 specified strengths, from ASET_Template, not yet checked against the O86-14 table |
 | `pinkwood/pki_joists.yml` | PKI 10–50, 9-1/2" to 24" | CSA O86 factored resistances |
 | `nordic/ni_joists.yml` | NI-20 to NI-90, NI-80x, 9-1/2" to 24" | CSA O86 factored resistances |
 
@@ -24,6 +26,7 @@ edit these files by hand: fix the extraction script and regenerate.
 Every quantity is stored as published (imperial) and converted to the units used by
 `sizer/lumber_ewp.py`: N, mm, MPa (moments in N·mm, EI in N·mm², K in N). Lengths are
 converted to whole mm, rounding halves up (3-1/2 in. = 89 mm, 12 in. = 305 mm, 2-1/2 in. = 64 mm).
+CSA O86 values are published in MPa, so their `psi` leaves are null.
 
 **Every file of a kind has exactly the same shape**, checked by `tools/check_shapes.py`
 (run automatically by `extract_all.py`). Nothing is ever omitted: a value a manufacturer
@@ -63,10 +66,10 @@ Deflection: `delta = 5 w l^4 / (384 EI) + w l^2 / K` (simple span, uniform load)
 | `orientation` | `beam` \| `column` | |
 | `widths_in` | list of numbers \| null | |
 | `E`, `E_apparent`, `E_min`, `G` | `{psi, MPa, note}` | |
-| `f_b`, `f_b_flat`, `f_t`, `f_cp`, `f_cp_flat`, `f_c`, `f_v`, `f_v_flat` | `{psi, MPa, note}` | `f_b`, `f_cp`, `f_v` are edgewise (beam) |
+| `f_b`, `f_b_flat`, `f_b_neg`, `f_t`, `f_cp`, `f_cp_flat`, `f_c`, `f_v`, `f_v_flat` | `{psi, MPa, note}` | `f_b`, `f_cp`, `f_v` are edgewise (beam); `f_b_neg` is glulam negative-moment bending |
 | `SG` | `{value, note}` | |
-| `factors` | list of factor records (below) | the manufacturer's modification factors |
-| `source_page` | int | |
+| `factors` | list of factor records (below) | the manufacturer's modification factors; empty for CSA O86 grades |
+| `source_page` | int \| null | |
 
 ### Factor record (`grades[].factors[]`)
 

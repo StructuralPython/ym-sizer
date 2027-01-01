@@ -21,7 +21,7 @@ Python resistance calculations to CSA O86.
 | `sizer/lumber_ewp.py` | CSA O86 resistances for lumber and EWP: moment, shear, bearing, compression, combined bending and axial, and K_D |
 | `sizer/wood_beam_columns.py` | `WoodBeamColumn`: demands, resistances and DCRs per load combination from beamz9000 results, with every modification factor recorded. Subclasses `LumberBeamColumn` (single or built-up sawn lumber) and `GlulamBeamColumn` (C_V shear, positive and negative moment), with `create_lumber_beam_column()` and `create_glulam_beam_column()` to look up O86 strengths |
 | `sizer/glulam.py` | CSA O86 glulam resistances: shear with C_V and moment with K_Zbg |
-| `sizer/section_data/` | CSA O86 specified strengths for the lookups: selected light framing lumber and glulam grades |
+| `sizer/section_data/` | CSA O86 specified strengths of selected light framing lumber grades, for the lumber lookups (the glulam grades are in `data/csa_o86/`) |
 | `sizer/factors.py` | Custom (manufacturer or situation-specific) modification factors stored as data, with a safe formula evaluator |
 | `sizer/beamz_results.py` | Reads factored demands and K_D out of beamz9000 results (the `_beam` block's variable or `beam.analyze()`) |
 | `sizer/section_calcs.py` | Rectangular section properties and the Euler buckling load |

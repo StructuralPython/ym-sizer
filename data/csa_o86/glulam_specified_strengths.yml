@@ -1,0 +1,149 @@
+source:
+  document: CSA O86-14 Engineering design in wood
+  doc_id: CSA O86-14
+  edition: '2014'
+  file: null
+  pages: []
+  table: null
+  evaluation: null
+  cross_checked_against: null
+basis: CSA O86 limit states design; specified strengths, standard term load duration
+notes:
+- Values taken from '1-Reference Data/materials.json' of ASET_Template, not yet checked against the CSA O86-14 glulam table.
+- Published in MPa, so the psi values are null.
+- f_b_neg is the bending strength for negative moment. It equals f_b in these two grades but not in the unbalanced grades (e.g. 20f-E and 24f-E).
+- 'E_05 is not stored: GlulamBeamColumn takes it as 0.87 E.'
+- 'No custom factors: the CSA O86 glulam factors (K_Zbg, K_L, C_V) are calculated by sizer.glulam.'
+grades:
+- manufacturer: CSA O86-14
+  product: Glued-laminated timber
+  material: glulam
+  grade: 24f-EX
+  stress_class: null
+  mill: null
+  species: null
+  orientation: beam
+  widths_in: null
+  E:
+    psi: null
+    MPa: 12800
+    note: null
+  E_apparent:
+    psi: null
+    MPa: null
+    note: null
+  E_min:
+    psi: null
+    MPa: null
+    note: null
+  G:
+    psi: null
+    MPa: null
+    note: null
+  f_b:
+    psi: null
+    MPa: 30.6
+    note: null
+  f_b_flat:
+    psi: null
+    MPa: null
+    note: null
+  f_b_neg:
+    psi: null
+    MPa: 30.6
+    note: null
+  f_t:
+    psi: null
+    MPa: null
+    note: null
+  f_cp:
+    psi: null
+    MPa: 7.0
+    note: null
+  f_cp_flat:
+    psi: null
+    MPa: null
+    note: null
+  f_c:
+    psi: null
+    MPa: 30.2
+    note: null
+  f_v:
+    psi: null
+    MPa: 2.0
+    note: null
+  f_v_flat:
+    psi: null
+    MPa: null
+    note: null
+  SG:
+    value: null
+    note: null
+  factors: []
+  source_page: null
+- manufacturer: CSA O86-14
+  product: Glued-laminated timber
+  material: glulam
+  grade: 16c-E
+  stress_class: null
+  mill: null
+  species: null
+  orientation: column
+  widths_in: null
+  E:
+    psi: null
+    MPa: 12400
+    note: null
+  E_apparent:
+    psi: null
+    MPa: null
+    note: null
+  E_min:
+    psi: null
+    MPa: null
+    note: null
+  G:
+    psi: null
+    MPa: null
+    note: null
+  f_b:
+    psi: null
+    MPa: 14.2
+    note: null
+  f_b_flat:
+    psi: null
+    MPa: null
+    note: null
+  f_b_neg:
+    psi: null
+    MPa: 14.2
+    note: null
+  f_t:
+    psi: null
+    MPa: null
+    note: null
+  f_cp:
+    psi: null
+    MPa: null
+    note: null
+  f_cp_flat:
+    psi: null
+    MPa: null
+    note: null
+  f_c:
+    psi: null
+    MPa: 30.2
+    note: null
+  f_v:
+    psi: null
+    MPa: 2.0
+    note: null
+  f_v_flat:
+    psi: null
+    MPa: null
+    note: null
+  SG:
+    value: null
+    note: null
+  factors: []
+  source_page: null

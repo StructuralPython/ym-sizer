@@ -245,3 +245,15 @@ def test_negative_moment_factors():
     table = member.factor_table("negative_moment").set_index("Factor")
     assert table.loc["K_X", "Applied as"] == "multiplies f_b_neg"
     assert "K_X" not in member.factor_table("moment")["Factor"].tolist()
+
+
+def test_glulam_strengths_come_from_the_data_file():
+    # data/csa_o86/glulam_specified_strengths.yml: the values eng_module's o86_glulam.py held
+    from sizer.wood_beam_columns import glulam_strengths
+
+    assert glulam_strengths("24f-EX") == {
+        "f_b": 30.6, "f_b_neg": 30.6, "f_v": 2.0, "f_c": 30.2, "f_cp": 7.0, "E": 12800,
+        "E_05": 0.87 * 12800,
+    }
+    assert glulam_strengths("16c-e")["f_cp"] is None
+    assert glulam_strengths("16c-E")["E"] == 12400

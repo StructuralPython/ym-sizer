@@ -52,6 +52,10 @@ grades:
     psi: null
     MPa: null
     note: null
+  f_b_neg:
+    psi: null
+    MPa: null
+    note: null
   f_t:
     psi: 1975
     MPa: 13.62
@@ -128,6 +132,10 @@ grades:
     MPa: 33.13
     note: null
   f_b_flat:
+    psi: null
+    MPa: null
+    note: null
+  f_b_neg:
     psi: null
     MPa: null
     note: null
@@ -209,6 +217,10 @@ grades:
     psi: null
     MPa: null
     note: null
+  f_b_neg:
+    psi: null
+    MPa: null
+    note: null
   f_t:
     psi: 3245
     MPa: 22.37
@@ -287,6 +299,10 @@ grades:
     MPa: 36.96
     note: null
   f_b_flat:
+    psi: null
+    MPa: null
+    note: null
+  f_b_neg:
     psi: null
     MPa: null
     note: null
