@@ -1,8 +1,8 @@
 """Extract Weyerhaeuser (Canada) design values from the manufacturer PDFs into YAML.
 
 Sources (raw_materials/Weyerheauser/):
-  - TJ-9505 (LVL PSL LSL).pdf  -> data/weyerhaeuser/scl_specified_strengths.yml
-  - TJ-4500 (TJI Joists).pdf   -> data/weyerhaeuser/tji_joists.yml
+  - TJ-9505 (LVL PSL LSL).pdf  -> sizer/data/weyerhaeuser/scl_specified_strengths.yml
+  - TJ-4500 (TJI Joists).pdf   -> sizer/data/weyerhaeuser/tji_joists.yml
 
 Each value is stored as published (imperial) and converted to the units used by
 sizer/lumber_ewp.py (N, mm, MPa). Verify against the source PDF before use.

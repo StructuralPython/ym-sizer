@@ -5,7 +5,7 @@ from dataclasses import replace
 import pytest
 import yaml
 
-from sizer import factors, lumber_ewp
+from sizer import DATA_DIR, factors, lumber_ewp
 from sizer.factors import CustomFactor, FactorError, factors_for
 from sizer.wood_beam_columns import FactorRecord, WoodBeamColumn
 
@@ -15,7 +15,7 @@ RESULTS = yaml.safe_load((TESTS / "data" / "beamz_beam_column.yml").read_text(en
 
 
 def grades(path):
-    return yaml.safe_load((ROOT / "data" / path).read_text(encoding="utf-8"))["grades"]
+    return yaml.safe_load((DATA_DIR / path).read_text(encoding="utf-8"))["grades"]
 
 
 def grade(path, **match):
@@ -150,7 +150,7 @@ def test_no_case_applies():
 
 def test_every_grade_has_factors_that_load():
     # Manufacturer grades all have a depth factor; CSA O86 glulam factors are calculated
-    for path in (ROOT / "data").glob("*/*_specified_strengths.yml"):
+    for path in DATA_DIR.glob("*/*_specified_strengths.yml"):
         if path.parent.name == "csa_o86":
             continue
         for record in yaml.safe_load(path.read_text(encoding="utf-8"))["grades"]:

@@ -248,7 +248,7 @@ def test_negative_moment_factors():
 
 
 def test_glulam_strengths_come_from_the_data_file():
-    # data/csa_o86/glulam_specified_strengths.yml: the values eng_module's o86_glulam.py held
+    # sizer/data/csa_o86/glulam_specified_strengths.yml: the values eng_module's o86_glulam.py held
     from sizer.wood_beam_columns import glulam_strengths
 
     assert glulam_strengths("24f-EX") == {

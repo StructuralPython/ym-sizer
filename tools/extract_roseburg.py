@@ -1,10 +1,10 @@
 """Extract Roseburg (Canada) design values into YAML.
 
 Sources (raw_materials/Roseburg/):
-  - Canadian-I-Joist-Span-Tables-LSD-0125.pdf, p.2               -> data/roseburg/rfpi_joists.yml
+  - Canadian-I-Joist-Span-Tables-LSD-0125.pdf, p.2               -> sizer/data/roseburg/rfpi_joists.yml
     (cross-checked against the same table in the Residential Design Guide, p.8)
   - RFP_EWP_Canadian_ResidentialDesignGuide_042622_Digital (RigidLam LVL).pdf, p.36
-                                                                  -> data/roseburg/rigidlam_lvl_specified_strengths.yml
+                                                                  -> sizer/data/roseburg/rigidlam_lvl_specified_strengths.yml
     (2.1E cross-checked against the column specified strengths on p.43)
 
 Usage (needs pdfplumber, a dev-only dependency):

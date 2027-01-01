@@ -31,5 +31,5 @@ build-backend = "uv_build"
 [tool.uv.build-backend]
 module-name = "sizer"
 module-root = ""
-wheel-exclude = ["*.pdf"]
-source-exclude = ["*.pdf", "raw_materials"]
+wheel-exclude = ["*.pdf", ".ipynb_checkpoints"]
+source-exclude = ["*.pdf", "raw_materials", ".ipynb_checkpoints"]

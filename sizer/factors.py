@@ -3,7 +3,7 @@ Custom strength modification factors: manufacturer or situation-specific factors
 as data, with their formulas as strings.
 
 A factor is stored in a data file (e.g. a grade's `factors` list in
-data/*/*_specified_strengths.yml) as:
+sizer/data/*/*_specified_strengths.yml) as:
 
     name: K_Zb                 # the factor's symbol
     strength: f_b              # the specified strength it modifies

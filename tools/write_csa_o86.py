@@ -2,7 +2,7 @@
 
 There is no PDF to extract from: the values are entered below, in MPa.
 Source: "1-Reference Data/materials.json" of ASET_Template (by way of eng_module).
-Output: data/csa_o86/glulam_specified_strengths.yml
+Output: sizer/data/csa_o86/glulam_specified_strengths.yml
 
 Usage:
     python tools/write_csa_o86.py

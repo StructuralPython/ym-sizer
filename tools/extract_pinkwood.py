@@ -1,7 +1,7 @@
 """Extract Pinkwood PKI joist design properties (Canada) into YAML.
 
 Source: raw_materials/Pink Wood/24-06_SpecifierGuide_CDN+rev2 (PK Joists).pdf, p.2
-Output: data/pinkwood/pki_joists.yml
+Output: sizer/data/pinkwood/pki_joists.yml
 
 Usage (needs pdfplumber, a dev-only dependency):
     python tools/extract_pinkwood.py

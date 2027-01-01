@@ -7,7 +7,7 @@ from typing import Any, Callable, ClassVar, Optional
 import numpy as np
 import yaml
 
-from sizer import beamz_results, glulam, lumber_ewp
+from sizer import DATA_DIR, beamz_results, glulam, lumber_ewp
 from sizer.factors import CustomFactor, Evaluation, FactorError, factors_for
 from sizer.section_calcs import area_rect, calculate_EI, moi_rect
 from sizer.section_data.o86_lumber import LIGHT_FRAMING
@@ -837,7 +837,7 @@ class LumberBeamColumn(WoodBeamColumn):
 class GlulamBeamColumn(WoodBeamColumn):
     """
     A WoodBeamColumn of straight, prismatic, unnotched glulam. For manufacturer grades,
-    provide the strengths directly; for grades in data/csa_o86/glulam_specified_strengths.yml, use
+    provide the strengths directly; for grades in sizer/data/csa_o86/glulam_specified_strengths.yml, use
     create_glulam_beam_column().
 
     'beam': the beamz9000 scheme Beam that 'analysis_results' are from, for the locations of
@@ -1047,7 +1047,7 @@ def create_glulam_beam_column(
 ) -> GlulamBeamColumn:
     """
     Returns a GlulamBeamColumn with the specified strengths of 'grade' from
-    data/csa_o86/glulam_specified_strengths.yml
+    sizer/data/csa_o86/glulam_specified_strengths.yml
 
     'kwargs': any other attributes of GlulamBeamColumn
     """
@@ -1062,20 +1062,20 @@ def create_glulam_beam_column(
     )
 
 
-GLULAM_DATA = Path(__file__).resolve().parent.parent / "data" / "csa_o86" / "glulam_specified_strengths.yml"
+GLULAM_DATA = DATA_DIR / "csa_o86" / "glulam_specified_strengths.yml"
 GLULAM_STRENGTHS = ("f_b", "f_b_neg", "f_v", "f_c", "f_cp", "E")
 
 
 @functools.cache
 def glulam_grades() -> tuple[dict, ...]:
-    """Returns the grade records of data/csa_o86/glulam_specified_strengths.yml"""
+    """Returns the grade records of sizer/data/csa_o86/glulam_specified_strengths.yml"""
     return tuple(yaml.safe_load(GLULAM_DATA.read_text(encoding="utf-8"))["grades"])
 
 
 def glulam_strengths(grade: str) -> dict[str, float]:
     """
     Returns the specified strengths and moduli of 'grade', in MPa, keyed by the names of the
-    GlulamBeamColumn attributes, from data/csa_o86/glulam_specified_strengths.yml
+    GlulamBeamColumn attributes, from sizer/data/csa_o86/glulam_specified_strengths.yml
     """
     for record in glulam_grades():
         if record["grade"].lower() == grade.lower():

@@ -1,4 +1,4 @@
-"""Regenerate every data/ YAML file: from the PDFs in raw_materials/, and the CSA O86 values
+"""Regenerate every sizer/data/ YAML file: from the PDFs in raw_materials/, and the CSA O86 values
 entered in write_csa_o86.py.
 
 Usage (needs the tools extra):

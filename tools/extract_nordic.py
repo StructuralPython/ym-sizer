@@ -2,7 +2,7 @@
 
 Source: raw_materials/Nordic/NS-GT3-CA-en_Nordic_Joist_Technical_Guide_2024-08-01_0.pdf
         p.17 (residential, NI-20 to NI-90) and p.76 (light-commercial, NI-80x)
-Output: data/nordic/ni_joists.yml
+Output: sizer/data/nordic/ni_joists.yml
 
 Usage (needs pdfplumber, a dev-only dependency):
     python tools/extract_nordic.py

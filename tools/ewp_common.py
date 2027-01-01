@@ -14,7 +14,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "raw_materials"
-DATA = ROOT / "data"
+DATA = ROOT / "sizer" / "data"
 
 # Unit conversions to N, mm, MPa
 PSI_TO_MPA = 0.00689475729

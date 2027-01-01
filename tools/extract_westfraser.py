@@ -1,7 +1,7 @@
 """Extract West Fraser LVL (Canada) specified strengths into YAML.
 
 Source: raw_materials/West Fraser/LVL-UsersGuide-CANADA-2025-v1.0.pdf, pp.5, 11, 15, 19
-Output: data/westfraser/lvl_specified_strengths.yml
+Output: sizer/data/westfraser/lvl_specified_strengths.yml
 
 Usage (needs pdfplumber, a dev-only dependency):
     python tools/extract_westfraser.py

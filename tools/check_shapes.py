@@ -1,7 +1,7 @@
 """Check that all data files of a kind share one shape.
 
-Every I-joist file (data/*/*joists.yml) and every specified-strength file
-(data/*/*strengths.yml) must have identical key paths: in the file wrapper, in the
+Every I-joist file (sizer/data/*/*joists.yml) and every specified-strength file
+(sizer/data/*/*strengths.yml) must have identical key paths: in the file wrapper, in the
 source block, and in every record (including every item of list values such as
 reactions). Unknown values are null leaves, never missing keys.
 
@@ -62,7 +62,7 @@ def diff_paths(a, b, prefix=""):
 def main() -> int:
     failures = 0
     for kind, (pattern, list_key) in KINDS.items():
-        files = sorted((ROOT / "data").glob(f"*/{pattern}"))
+        files = sorted((ROOT / "sizer" / "data").glob(f"*/{pattern}"))
         ref, ref_name = None, None
         n_records = 0
         for f in files:
