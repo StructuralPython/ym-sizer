@@ -257,3 +257,10 @@ def test_glulam_strengths_come_from_the_data_file():
     }
     assert glulam_strengths("16c-e")["f_cp"] is None
     assert glulam_strengths("16c-E")["E"] == 12400
+
+
+def test_glulam_passes():
+    results = GLB.check_results()
+    assert results["moment"]["dcr"] == max(GLB.moment_dcrs().values())
+    assert results["shear"]["dcr"] == max(GLB.shear_dcrs().values())
+    assert GLB.passes() is all(r["dcr"] <= 1.0 for r in results.values())

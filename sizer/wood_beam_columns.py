@@ -115,6 +115,13 @@ class WoodBeamColumn:
         applied in the moment, shear, compression or bearing resistance. Factors for other
         strengths (e.g. f_t, f_b_flat) are kept in 'inapplicable_factors' and not applied.
         Custom factors cannot be used with a published M_r, V_r or Q_r.
+    'mr_tol', 'vr_tol', 'pr_tol', 'qr_tol', 'interaction_tol': the tolerance on the
+        moment, shear, compression, bearing, and interaction checks in passes(): a check
+        passes if its DCR is at most 1 + tolerance (e.g. mr_tol = 0.05 passes
+        M_f / M_r = 1.035). Default 0.0.
+
+    'passes()' runs every check that the attributes support and returns True if they all
+    pass; 'check_results()' gives the governing DCR of each.
 
     After a resistance is calculated, 'factors[check][combo][name]' holds a FactorRecord for
     every modification factor used ('check' is one of 'moment', 'shear', 'compression',
@@ -157,6 +164,11 @@ class WoodBeamColumn:
     combos: Optional[list[str]] = None
     tag: Optional[str] = None
     custom_factors: Any = None
+    mr_tol: float = 0.0
+    vr_tol: float = 0.0
+    pr_tol: float = 0.0
+    qr_tol: float = 0.0
+    interaction_tol: float = 0.0
     factors: dict = field(init=False, default_factory=dict, repr=False, compare=False)
     inapplicable_factors: list = field(init=False, default_factory=list, repr=False, compare=False)
 
@@ -193,6 +205,9 @@ class WoodBeamColumn:
                     f"Custom factor {factor.name!r} has the name of a factor the {check} check "
                     "already uses; give it another name, or use mode: replace"
                 )
+        for tolerance_name, _ in self.capacity_checks.values():
+            if getattr(self, tolerance_name) < 0:
+                raise ValueError(f"{tolerance_name} must be 0 or more.")
         if self.EI is None:
             require_values("EI", b=self.b, d=self.d, E=self.E)
         if self.M_r is None:
@@ -645,6 +660,67 @@ class WoodBeamColumn:
             self.factored_moment_resistances(),
             self.critical_buckling_load(),
         )
+
+    # Passing the checks
+
+    # check -> (tolerance attribute, DCR method)
+    capacity_checks: ClassVar[dict[str, tuple[str, str]]] = {
+        "moment": ("mr_tol", "moment_dcrs"),
+        "shear": ("vr_tol", "shear_dcrs"),
+        "compression": ("pr_tol", "compression_dcrs"),
+        "bearing": ("qr_tol", "bearing_dcrs"),
+        "interaction": ("interaction_tol", "interaction_dcrs"),
+    }
+
+    def supported_checks(self) -> list[str]:
+        """
+        Returns the checks that the attributes and 'analysis_results' support:
+            moment, shear: always (the attributes for them are required)
+            compression: if 'analysis_results' include axial results, and either 'f_c' is
+                None (the check then confirms there is no axial load) or 'b', 'd', 'f_c'
+                and 'E_05' are provided
+            interaction: as for compression, with 'f_c' and 'E' provided
+            bearing: if 'Q_r' is provided, or 'b', 'L_b' and 'f_cp'
+        """
+        checks = ["moment", "shear"]
+        if "axial" in self.analysis_results:
+            P_r_data = all(v is not None for v in (self.b, self.d, self.f_c, self.E_05))
+            if self.f_c is None or P_r_data:
+                checks.append("compression")
+            if P_r_data and self.E is not None:
+                checks.append("interaction")
+        if self.Q_r is not None or all(v is not None for v in (self.b, self.L_b, self.f_cp)):
+            checks.append("bearing")
+        return checks
+
+    def check_results(self) -> dict[str, dict]:
+        """
+        Runs each of supported_checks() and returns, for each, a dict of:
+            'combo': the governing load combination
+            'dcr': its demand/capacity ratio
+            'tolerance': the check's tolerance (e.g. 'mr_tol')
+            'passes': True if 'dcr' <= 1 + 'tolerance'
+        """
+        results = {}
+        for check in self.supported_checks():
+            tolerance_name, dcrs_method = self.capacity_checks[check]
+            tolerance = getattr(self, tolerance_name)
+            combo, dcr = beamz_results.governing_dcr(getattr(self, dcrs_method)())
+            results[check] = {
+                "combo": combo,
+                "dcr": dcr,
+                "tolerance": tolerance,
+                "passes": dcr <= 1.0 + tolerance,
+            }
+        return results
+
+    def passes(self) -> bool:
+        """
+        Returns True if every check that the attributes support passes for the current
+        section, within its tolerance, in every load combination; False otherwise.
+        See supported_checks() and check_results().
+        """
+        return all(result["passes"] for result in self.check_results().values())
 
     def governing_dcrs(self) -> dict[str, tuple[str, float]]:
         """

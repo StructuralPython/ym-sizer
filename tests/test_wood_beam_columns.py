@@ -271,3 +271,58 @@ def test_beam_results_from_python():
     member = replace(CALC, analysis_results=results)
     assert member.load_duration_factors() == {"ULS1": 0.65, "ULS2": 1.15, "ULS3": 1.15}
     assert member.governing_dcrs() == replace(CALC, analysis_results=RESULTS["kn"]).governing_dcrs()
+
+
+# Passing the checks, with tolerances
+
+
+def test_passes_runs_every_supported_check():
+    assert WBC.supported_checks() == ["moment", "shear", "compression", "interaction", "bearing"]
+    results = WBC.check_results()
+    governing = WBC.governing_dcrs()
+    for check, result in results.items():
+        assert (result["combo"], result["dcr"]) == governing[check]
+        assert result["tolerance"] == 0.0 and result["passes"]
+    assert WBC.passes() is True
+
+
+def test_tolerance_passes_a_dcr_within_it():
+    # f_b reduced until M_f / M_r = 1.035
+    target = 1.035
+    member = replace(WBC, f_b=WBC.f_b * WBC.governing_dcrs()["moment"][1] / target)
+    assert member.check_results()["moment"]["dcr"] == pytest.approx(target)
+    assert member.passes() is False
+    member = replace(member, mr_tol=0.05, interaction_tol=0.5)
+    assert member.check_results()["moment"] == {
+        "combo": "ULS3", "dcr": pytest.approx(target), "tolerance": 0.05, "passes": True,
+    }
+    assert member.passes() is True
+    assert replace(member, mr_tol=0.03).passes() is False
+
+
+def test_each_check_has_its_own_tolerance():
+    member = replace(WBC, f_v=WBC.f_v * WBC.governing_dcrs()["shear"][1] / 1.02)
+    assert member.passes() is False
+    assert replace(member, mr_tol=0.05).passes() is False
+    assert replace(member, vr_tol=0.05).passes() is True
+
+
+def test_checks_without_data_are_not_run():
+    no_axial = {k: v for k, v in RESULTS["kn"].items() if k != "axial"}
+    member = replace(WBC, analysis_results=no_axial, L_b=None)
+    assert member.supported_checks() == ["moment", "shear"]
+    assert set(member.check_results()) == {"moment", "shear"}
+    assert member.passes() is True
+    # With no E_05, P_r cannot be calculated
+    assert replace(WBC, E_05=None).supported_checks() == ["moment", "shear", "bearing"]
+
+
+def test_axial_load_without_f_c_is_not_passed_over():
+    # The compression check still runs with f_c = None, and the axial load is an error
+    with pytest.raises(ValueError, match="axial resistance"):
+        replace(WBC, f_c=None).passes()
+
+
+def test_negative_tolerance_is_refused():
+    with pytest.raises(ValueError, match="mr_tol"):
+        replace(WBC, mr_tol=-0.1)

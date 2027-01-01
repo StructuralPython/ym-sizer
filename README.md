@@ -54,6 +54,23 @@ Run the calculation tests:
 uv run pytest tests
 ```
 
+## Passing the checks
+
+`passes()` runs every check that the member's attributes support (moment and shear
+always; compression and interaction when the results include axial forces and `f_c`,
+`E_05` and `E` are given; bearing when `Q_r`, or `L_b` and `f_cp`, are given) and returns
+True if all of them pass. Each check has a tolerance, so that a DCR up to 1 + tolerance
+passes:
+
+```python
+member = WoodBeamColumn(..., mr_tol=0.05)   # M_f / M_r = 1.035 passes
+member.passes()                              # True or False
+member.check_results()                       # {"moment": {"combo", "dcr", "tolerance", "passes"}, ...}
+```
+
+The tolerances are `mr_tol`, `vr_tol`, `pr_tol`, `qr_tol` and `interaction_tol`, all 0.0
+by default.
+
 ## Custom modification factors
 
 A grade in a specified-strength data file carries a `factors` list: the manufacturer's
