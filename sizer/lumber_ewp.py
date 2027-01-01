@@ -607,11 +607,17 @@ def calc_axial_bending_interaction(
         (P_f / P_r)**2 + (M_f / M_r) * 1 / (1 - P_f / P_E)
 
     'P_f' and 'M_f' are magnitudes (i.e. not negative). Returns math.inf if there is no
-    resistance, or if 'P_f' reaches the Euler buckling load, 'P_E'.
+    resistance, or if 'P_f' reaches the Euler buckling load, 'P_E'. Without axial load
+    (P_f = 0) the ratio is M_f / M_r, whatever P_r is (e.g. 0 for a member past the
+    slenderness limit).
     """
     if P_f < 0 or M_f < 0:
         raise ValueError(f"P_f and M_f must be magnitudes, not {P_f=}, {M_f=}")
-    if P_r <= 0 or M_r <= 0 or P_f >= P_E:
+    if M_r <= 0:
+        return inf
+    if P_f == 0:
+        return M_f / M_r
+    if P_r <= 0 or P_f >= P_E:
         return inf
     return (P_f / P_r) ** 2 + (M_f / M_r) / (1 - P_f / P_E)
 

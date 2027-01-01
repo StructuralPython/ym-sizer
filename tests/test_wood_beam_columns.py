@@ -169,6 +169,14 @@ def test_combo_cases_from_a_live_model():
     assert beamz_results.combo_cases(results, "D") == ["D"]
 
 
+def test_interaction_without_axial_load_is_the_moment_ratio():
+    # P_r = 0 (past the slenderness limit) does not matter when there is no axial load
+    assert lumber_ewp.calc_axial_bending_interaction(0, 0, 3, 5, 10) == pytest.approx(0.6)
+    assert lumber_ewp.calc_axial_bending_interaction(0, 20, 3, 5, 10) == pytest.approx(0.6)
+    assert lumber_ewp.calc_axial_bending_interaction(1, 0, 3, 5, 10) == math.inf
+    assert lumber_ewp.calc_axial_bending_interaction(0, 20, 3, 0, 10) == math.inf
+
+
 def test_interaction_at_or_over_euler_load():
     assert lumber_ewp.calc_axial_bending_interaction(10, 20, 1, 5, 10) == math.inf
 
