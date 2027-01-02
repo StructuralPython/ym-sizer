@@ -183,9 +183,7 @@ class _Common(BaseModel):
     title: Optional[str] = Field(None, description="A heading over the tables. Default: the member's description.")
 
 
-class WoodSectionBlock(_Common):
-    """The data under a `_WoodSection` key"""
-
+class _WoodSectionFields(BaseModel):
     product: Optional[str] = Field(None, description="Lumber, Timber or EWP.")
     manufacturer: Optional[str] = Field(None, description="Whose grades: CSA O86 for lumber, else the manufacturer.")
     material: Optional[str] = Field(None, description="e.g. S-P-F, D-L, LVL, LSL, PSL.")
@@ -197,9 +195,7 @@ class WoodSectionBlock(_Common):
     use: Literal["beam", "column"] = Field("beam", description="beam or column.")
 
 
-class WoodJoistSectionBlock(_Common):
-    """The data under a `_WoodJoistSection` key"""
-
+class _WoodJoistFields(BaseModel):
     product: Optional[str] = Field(None, description="Lumber, EWP or I-joist.")
     manufacturer: Optional[str] = None
     material: Optional[str] = Field(None, description="e.g. S-P-F, LVL, or the I-joist product (TJI, RFPI, ...).")
@@ -209,9 +205,7 @@ class WoodJoistSectionBlock(_Common):
     spacing: Optional[float] = Field(None, description="Joist spacing, in mm. Sets K_H.")
 
 
-class GlulamSectionBlock(_Common):
-    """The data under a `_GlulamSection` key"""
-
+class _GlulamFields(BaseModel):
     manufacturer: Optional[str] = None
     material: Optional[str] = None
     grade: Optional[str] = Field(None, description="e.g. 24f-EX, 16c-E.")
@@ -222,6 +216,26 @@ class GlulamSectionBlock(_Common):
     depth: Optional[float] = Field(None, description="Glulam depth, in mm (a panel's width).")
     spacing: Optional[float] = Field(None, description="Joist spacing, in mm (use: joist). Sets K_H.")
     use_Cv: Optional[bool] = Field(None, description="Check shear with C_V. Default: from the volume (2.0 m³ or more).")
+
+
+def _block_model(name: str, doc: str, fields: type[BaseModel]) -> type[_Common]:
+    """A block model with the material and size fields first (they lead the card), then the rest"""
+    from pydantic import create_model
+
+    specs = {k: (f.annotation, f) for k, f in fields.model_fields.items()}
+    specs.update({k: (f.annotation, f) for k, f in _Common.model_fields.items()})
+    model = create_model(name, __config__=_Common.model_config, __doc__=doc, **specs)
+    model.__module__ = __name__
+    return model
+
+
+WoodSectionBlock = _block_model(
+    "WoodSectionBlock", "A lumber, timber or EWP section as a beam or column, to CSA O86.", _WoodSectionFields)
+WoodJoistSectionBlock = _block_model(
+    "WoodJoistSectionBlock", "Lumber, EWP or I-joists at a set spacing, to CSA O86. No point loads.",
+    _WoodJoistFields)
+GlulamSectionBlock = _block_model(
+    "GlulamSectionBlock", "Glulam as a beam, column, joist or panel (on the flat), to CSA O86.", _GlulamFields)
 
 
 # Choices
