@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Lumber and EWP member design to CSA O86, with ymprint documents"
 readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.14"
 dependencies = [
     "forallpeople>=4.0.0",
