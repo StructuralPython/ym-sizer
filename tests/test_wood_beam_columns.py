@@ -343,3 +343,62 @@ def test_negative_tolerance_tightens_the_check():
 def test_tolerance_must_leave_a_positive_limit():
     with pytest.raises(ValueError, match="mr_tol must be more than -1"):
         replace(WBC, mr_tol=-1.0)
+
+
+# Bearing on a supporting material, e.g. a PSL beam on an S-P-F No. 1/No. 2 top plate
+
+
+def test_weaker_support_governs_bearing():
+    # PSL 2.2E: f_cp = 1,135 psi = 7.83 MPa; the S-P-F plate's 5.3 MPa governs
+    psl = replace(WBC, f_cp=7.83, f_cp_support=5.3)
+    assert psl.factored_bearing_resistances()["ULS2"] == pytest.approx(0.8 * 5.3 * 140 * 89)
+    assert set(psl.bearing_governed_by().values()) == {"support"}
+    table = psl.factor_table("bearing").set_index("Factor")
+    assert table.loc["f_cp", "Value"] == 5.3
+    assert table.loc["f_cp", "Source"] == "supporting material"
+    assert psl.bearing_dcrs() == pytest.approx(WBC.bearing_dcrs())
+
+
+def test_stronger_support_does_not_govern():
+    member = replace(WBC, f_cp_support=7.83)
+    assert member.factored_bearing_resistances() == WBC.factored_bearing_resistances()
+    assert set(member.bearing_governed_by().values()) == {"member"}
+    record = member.factors["bearing"]["ULS2"]["f_cp"]
+    assert (record.value, record.origin) == (5.3, "member")
+
+
+def test_without_a_support_strength_bearing_is_unchanged():
+    assert set(WBC.bearing_governed_by().values()) == {"member"}
+    assert "f_cp" not in WBC.factors["bearing"]["ULS2"]
+
+
+def test_support_strength_alone_supports_bearing():
+    plate_only = replace(WBC, f_cp=None, f_cp_support=5.3)
+    assert "bearing" in plate_only.supported_checks()
+    assert plate_only.factored_bearing_resistances() == pytest.approx(
+        WBC.factored_bearing_resistances()
+    )
+    assert set(plate_only.bearing_governed_by().values()) == {"support"}
+
+
+def test_support_uses_the_load_duration_factor():
+    plate = replace(CALC, f_cp=7.83, f_cp_support=5.3)
+    assert plate.factored_bearing_resistances() == pytest.approx(CALC.factored_bearing_resistances())
+
+
+def test_member_custom_factors_do_not_apply_to_the_support():
+    doubled = {"name": "K_X", "strength": "f_cp", "mode": "multiply", "cases": [{"formula": "2.0"}]}
+    member = replace(WBC, custom_factors=[doubled])
+    assert member.factored_bearing_resistances()["ULS2"] == pytest.approx(2 * 0.8 * 5.3 * 140 * 89)
+    on_plate = replace(member, f_cp_support=5.3)
+    assert on_plate.factored_bearing_resistances()["ULS2"] == pytest.approx(0.8 * 5.3 * 140 * 89)
+    assert "K_X" not in on_plate.factors["bearing"]["ULS2"]
+
+
+def test_support_governs_over_a_published_Q_r():
+    joist = replace(WBC, f_cp=None, Q_r=200e3, f_cp_support=5.3)
+    assert joist.factored_bearing_resistances()["ULS2"] == pytest.approx(0.8 * 5.3 * 140 * 89)
+    strong = replace(joist, Q_r=20e3)
+    assert strong.factored_bearing_resistances()["ULS2"] == pytest.approx(20e3)
+    assert strong.factors["bearing"]["ULS2"]["Q_r"].origin == "member"
+    assert set(strong.bearing_governed_by().values()) == {"member"}

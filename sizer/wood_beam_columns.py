@@ -95,6 +95,11 @@ class WoodBeamColumn:
     'L_x', 'L_y': unsupported lengths for buckling about each axis (default = L)
     'k_x', 'k_y': effective length factors
     'L_b': bearing length at the supports
+    'f_cp_support': specified strength in compression perpendicular to grain of the
+        material that the member bears on (e.g. 5.3 MPa for an S-P-F No. 1/No. 2 top plate
+        under a PSL beam). Bearing is then checked on the member and on the support, and
+        the lesser Q_r governs. If None, only the member's 'f_cp' is used. The support's
+        Q_r uses the member's b, L_b, K_S and K_T and none of its custom factors.
     'sustained_cases', 'transient_cases', 'short_term_cases': names of the load cases in
         'analysis_results' that are of long-term (e.g. dead), standard-term (e.g. live and
         snow), and short-term (e.g. wind and earthquake) duration. Used to calculate K_D for
@@ -160,6 +165,7 @@ class WoodBeamColumn:
     k_x: float = 1.0
     k_y: float = 1.0
     L_b: Optional[float] = None
+    f_cp_support: Optional[float] = None
     sustained_cases: list[str] = field(default_factory=list)
     transient_cases: list[str] = field(default_factory=list)
     short_term_cases: list[str] = field(default_factory=list)
@@ -352,6 +358,46 @@ class WoodBeamColumn:
         """
         Returns Q_r at the supports for each load combination, in N. K_H does not apply to
         compression perpendicular to grain.
+
+        With 'f_cp_support', Q_r is the lesser of the member's and the support's, and
+        self.factors["bearing"] records the governing one, with the strength it used as
+        'f_cp' (see bearing_governed_by()).
+        """
+        if self.f_cp_support is not None and self.Q_r is None and self.f_cp is None:
+            return self._support_bearing_resistances()
+        member = self._member_bearing_resistances()
+        if self.f_cp_support is None:
+            return member
+        member_records = self.factors["bearing"]
+        support = self._support_bearing_resistances()
+        support_records = self.factors["bearing"]
+        resistances, records = {}, {}
+        for combo in member:
+            if support[combo] < member[combo]:
+                resistances[combo], records[combo] = support[combo], support_records[combo]
+            else:
+                resistances[combo] = member[combo]
+                strength = self._strength_record("member")
+                records[combo] = {strength.name: strength, **member_records[combo]}
+        self.factors["bearing"] = records
+        return resistances
+
+    def bearing_governed_by(self) -> dict[str, str]:
+        """
+        Returns 'member' or 'support' for each load combination: the material whose
+        bearing resistance governs. Always 'member' without 'f_cp_support'.
+        """
+        self.factored_bearing_resistances()
+        return {
+            combo: "support"
+            if any(r.origin == "supporting material" for r in records.values())
+            else "member"
+            for combo, records in self.factors["bearing"].items()
+        }
+
+    def _member_bearing_resistances(self) -> dict[str, float]:
+        """
+        Returns the member's own Q_r for each load combination, in N
         """
         if self.Q_r is not None:
             return self._published(
@@ -371,6 +417,48 @@ class WoodBeamColumn:
             phi=self.phi_cp,
             ewp=self.ewp,
             L_b=self.L_b,
+        )
+
+    def _support_bearing_resistances(self) -> dict[str, float]:
+        """
+        Returns the Q_r of the supporting material under the bearing for each load
+        combination, in N, with O86 factors only (the member's custom factors are for the
+        member's material), and records its factors in self.factors["bearing"]
+        """
+        require_values("Q_r of the support", b=self.b, L_b=self.L_b)
+        resistances, records = {}, {}
+        strength = self._strength_record("support")
+        for combo, K_D in self.load_duration_factors().items():
+            resistance, used = lumber_ewp.perp_compressive_resistance_details(
+                b=self.b, d=self.L_b, f_cp=self.f_cp_support, K_D=K_D, K_H=1.0,
+                K_S=self.K_S, K_T=self.K_T, phi=self.phi_cp, ewp=self.ewp, L_b=self.L_b,
+            )
+            resistances[combo] = resistance
+            records[combo] = {
+                "f_cp": strength,
+                **{n: self._record("bearing", n, v, None, None) for n, v in used.items()},
+            }
+        self.factors["bearing"] = records
+        return resistances
+
+    def _strength_record(self, material: str) -> FactorRecord:
+        """
+        Returns the record of the f_cp used in bearing: the 'member' or 'support' strength
+        """
+        if material == "support":
+            return FactorRecord(
+                "f_cp", self.f_cp_support, "input", "supporting material",
+                note="f_cp of the supporting material"
+                + (" (the member's f_cp is not given)" if self.f_cp is None and self.Q_r is None else " governs"),
+            )
+        if self.Q_r is not None:
+            return FactorRecord(
+                "Q_r", self.Q_r, "input", "member",
+                note=f"the member's published Q_r governs over f_cp = {self.f_cp_support} of the support",
+            )
+        return FactorRecord(
+            "f_cp", self.f_cp, "input", "member",
+            note=f"f_cp of the member governs over {self.f_cp_support} of the support",
         )
 
     # Modification factors
@@ -749,7 +837,7 @@ class WoodBeamColumn:
                 None (the check then confirms there is no axial load) or 'b', 'd', 'f_c'
                 and 'E_05' are provided
             interaction: as for compression, with 'f_c' and 'E' provided
-            bearing: if 'Q_r' is provided, or 'b', 'L_b' and 'f_cp'
+            bearing: if 'Q_r' is provided, or 'b', 'L_b' and 'f_cp' or 'f_cp_support'
             deflection: if 'live_deflection_combos' or 'total_deflection_combos' is given
         """
         checks = ["moment", "shear"]
@@ -759,7 +847,8 @@ class WoodBeamColumn:
                 checks.append("compression")
             if P_r_data and self.E is not None:
                 checks.append("interaction")
-        if self.Q_r is not None or all(v is not None for v in (self.b, self.L_b, self.f_cp)):
+        f_cp = self.f_cp if self.f_cp is not None else self.f_cp_support
+        if self.Q_r is not None or all(v is not None for v in (self.b, self.L_b, f_cp)):
             checks.append("bearing")
         if self.live_deflection_combos or self.total_deflection_combos:
             checks.append("deflection")

@@ -58,7 +58,7 @@ uv run pytest tests
 
 `passes()` runs every check that the member's attributes support (moment and shear
 always; compression and interaction when the results include axial forces and `f_c`,
-`E_05` and `E` are given; bearing when `Q_r`, or `L_b` and `f_cp`, are given) and returns
+`E_05` and `E` are given; bearing when `Q_r`, or `L_b` and `f_cp` or `f_cp_support`, are given) and returns
 True if all of them pass. Each check has a tolerance, so that a DCR up to 1 + tolerance
 passes:
 
@@ -94,6 +94,23 @@ beam analysed once, with any EI, can check every trial section. Analyse with pyc
 default), put `deflections` (and `arrays`, for more than one span) in the beam's
 `results`, and keep the model in the results. Shear deformation (`g` and `a` on the
 beam) is refused, because it doesn't scale with EI.
+
+### Bearing on the supporting material
+
+A bearing crushes the member and whatever it sits on. Give the supporting material's
+`f_cp` and both are checked, and the lesser Q_r governs. For example, a PSL beam
+(f_cp = 7.83 MPa) on an S-P-F No. 1/No. 2 top plate (5.3 MPa):
+
+```python
+member = WoodBeamColumn(..., f_cp=7.83, L_b=89, f_cp_support=5.3)
+member.bearing_dcrs()          # Q_f / Q_r, with the plate's Q_r
+member.bearing_governed_by()   # {"ULS1": "support", ...}
+member.factor_table("bearing") # includes the f_cp used, and whose it is
+```
+
+Without `f_cp_support`, only the member's `f_cp` (or published `Q_r`) is used. The
+support's Q_r uses the member's `b`, `L_b`, K_D, `K_S` and `K_T`, and none of the member's
+custom factors, which are for the member's own material.
 
 ## Custom modification factors
 
