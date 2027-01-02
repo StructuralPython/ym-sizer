@@ -711,7 +711,7 @@ def _table(title: str, header: list[str], rows: list[list], width: float, numeri
                 style = passed if v == "PASS" else failed
             line.append(Paragraph(str(v), style))
         data.append(line)
-    t = Table(data, colWidths=_col_widths(header, rows, width), repeatRows=2, hAlign="LEFT")
+    t = Table(data, colWidths=_col_widths(header, rows, width, title), repeatRows=2, hAlign="LEFT")
     style = [
         ("SPAN", (0, 0), (-1, 0)),
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor(HEAD)),
@@ -730,18 +730,21 @@ def _table(title: str, header: list[str], rows: list[list], width: float, numeri
     return t
 
 
-def _col_widths(header, rows, width):
+def _col_widths(header, rows, width, title=""):
+    """Each column as wide as its content, the table no wider than 'width', and wide enough for the title"""
     from reportlab.pdfbase.pdfmetrics import stringWidth
 
     font = _mono()
+    bold = f"{font}-Bold" if font == "DejaVuSansMono" else "Courier-Bold"
     natural = []
     for j, h in enumerate(header):
-        longest = max([stringWidth(str(h), font, 7.5)] + [stringWidth(str(r[j]), font, 7.5) for r in rows])
+        longest = max([stringWidth(str(h), bold, 7.5)] + [stringWidth(str(r[j]), font, 7.5) for r in rows])
         natural.append(longest + 12)
+    need = min(stringWidth(title, bold, 8) + 14, width)
+    if sum(natural) < need:
+        natural[-1] += need - sum(natural)
     total = sum(natural)
     if total <= width:
-        # Full width: the extra goes to the last column
-        natural[-1] += width - total
         return natural
     # Squeeze the widest column (usually the calculation or note)
     widest = max(range(len(natural)), key=natural.__getitem__)

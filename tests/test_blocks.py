@@ -185,3 +185,12 @@ Floor:
     result = subprocess.run([str(ym), "convert", str(doc)], capture_output=True, text=True, cwd=tmp_path)
     assert result.returncode == 0, result.stdout + result.stderr
     assert (tmp_path / "doc.pdf").exists()
+
+
+def test_tables_fit_their_content():
+    """A table is as wide as its columns need, not the frame, but fits its title"""
+    widths = blocks._col_widths(["Check", "DCR"], [["Bending", "0.5"]], 450)
+    assert sum(widths) < 150
+    titled = blocks._col_widths(["A", "B"], [["1", "2"]], 450, "A much longer title over a narrow table")
+    assert sum(titled) > sum(blocks._col_widths(["A", "B"], [["1", "2"]], 450))
+    assert sum(blocks._col_widths(["Source"], [["x" * 400]], 450)) <= 450
