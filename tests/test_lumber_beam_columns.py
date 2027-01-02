@@ -134,3 +134,17 @@ def test_custom_factors_apply_to_builtup_members():
         POST.factored_moment_resistances()["ULS1"] / 1.4
     )
     assert member.factors["moment"]["ULS1"]["K_Zb"].replaced == 1.4
+
+
+def test_lumber_strengths_come_from_the_data_file():
+    # sizer/data/csa_o86/lumber_specified_strengths.yml: the values sizer/section_data held
+    from sizer.wood_beam_columns import LUMBER_DATA, lumber_grades, lumber_strengths
+
+    assert LUMBER_DATA.name == "lumber_specified_strengths.yml"
+    assert {r["manufacturer"] for r in lumber_grades()} == {"CSA O86-19"}
+    assert {(r["species"], r["grade"]) for r in lumber_grades()} == {
+        ("D-L", "SS"), ("D-L", "No. 1/No. 2"), ("S-P-F", "SS"), ("S-P-F", "No. 1/No. 2"),
+    }
+    assert lumber_strengths("D-L", "SS") == {
+        "f_b": 16.5, "f_v": 1.9, "f_c": 19.0, "f_cp": 7.0, "E": 12500, "E_05": 8500,
+    }

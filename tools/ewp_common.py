@@ -321,7 +321,7 @@ def tension_length_factor(*, L_ref_ft, exponent, exponent_published, short_lengt
 
 def scl_grade(
     *, manufacturer, product, material, grade, orientation, source_page, E, f_b, f_cp, f_c, f_v,
-    factors, E_apparent=None, E_min=None, G=None, f_b_flat=None, f_b_neg=None, f_t=None,
+    factors, E_apparent=None, E_min=None, E_05=None, G=None, f_b_flat=None, f_b_neg=None, f_t=None,
     f_cp_flat=None, f_v_flat=None, SG=None, SG_note=None, mill=None, species=None,
     stress_class=None, widths_in=None, units="psi",
 ) -> dict:
@@ -330,8 +330,9 @@ def scl_grade(
     units="MPa": stresses/moduli are published in MPa (CSA O86); the psi leaves are null.
     factors: list of custom_factor() records (depth_factor(), flat_thickness_factor(), ...).
     A manufacturer's grade has at least its depth factor; CSA O86 grades have none.
+    orientation: None for grades that are not beam or column grades (sawn lumber).
     """
-    check(orientation in ORIENTATIONS, f"orientation must be one of {ORIENTATIONS}")
+    check(orientation is None or orientation in ORIENTATIONS, f"orientation must be None or one of {ORIENTATIONS}")
     check(units in ("psi", "MPa"), "units must be 'psi' or 'MPa'")
     check(units == "MPa" or len(factors) > 0, "every manufacturer grade has at least its depth factor")
     if units == "MPa":
@@ -351,6 +352,7 @@ def scl_grade(
         "E": _val(E, modulus_fn),
         "E_apparent": _val(E_apparent, modulus_fn),
         "E_min": _val(E_min, modulus_fn),
+        "E_05": _val(E_05, modulus_fn),
         "G": _val(G, modulus_fn),
         "f_b": _val(f_b, stress_fn),
         "f_b_flat": _val(f_b_flat, stress_fn),

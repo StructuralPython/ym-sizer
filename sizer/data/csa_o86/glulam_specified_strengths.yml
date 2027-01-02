@@ -36,6 +36,10 @@ grades:
     psi: null
     MPa: null
     note: null
+  E_05:
+    psi: null
+    MPa: null
+    note: null
   G:
     psi: null
     MPa: null
@@ -99,6 +103,10 @@ grades:
     MPa: null
     note: null
   E_min:
+    psi: null
+    MPa: null
+    note: null
+  E_05:
     psi: null
     MPa: null
     note: null

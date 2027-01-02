@@ -10,7 +10,6 @@ import yaml
 from sizer import DATA_DIR, beamz_results, glulam, lumber_ewp
 from sizer.factors import CustomFactor, Evaluation, FactorError, factors_for
 from sizer.section_calcs import area_rect, calculate_EI, moi_rect
-from sizer.section_data.o86_lumber import LIGHT_FRAMING
 
 # The check each specified strength is used in, and the CSA O86 factors of that check that
 # a custom factor in 'replace' mode may take the place of
@@ -1257,7 +1256,8 @@ def create_lumber_beam_column(
 ) -> LumberBeamColumn:
     """
     Returns a LumberBeamColumn with the specified strengths of 'species' and 'grade' from
-    the 38 mm to 89 mm thick lumber in sizer.section_data.o86_lumber
+    the 38 mm to 89 mm thick lumber in
+    sizer/data/csa_o86/lumber_specified_strengths.yml
 
     'species': e.g. 'S-P-F' or 'D-L'
     'grade': e.g. 'SS' or 'No. 1/No. 2'
@@ -1282,15 +1282,25 @@ def create_lumber_beam_column(
     )
 
 
+LUMBER_DATA = DATA_DIR / "csa_o86" / "lumber_specified_strengths.yml"
+LUMBER_STRENGTHS = ("f_b", "f_v", "f_c", "f_cp", "E", "E_05")
+
+
+@functools.cache
+def lumber_grades() -> tuple[dict, ...]:
+    """Returns the grade records of sizer/data/csa_o86/lumber_specified_strengths.yml"""
+    return tuple(yaml.safe_load(LUMBER_DATA.read_text(encoding="utf-8"))["grades"])
+
+
 def lumber_strengths(species: str, grade: str) -> dict[str, float]:
     """
     Returns the specified strengths and moduli of 'species' and 'grade', in MPa, keyed by
     the names of the WoodBeamColumn attributes
     """
-    for record in LIGHT_FRAMING:
-        if record["Species"] == species and record["Grade"] == grade:
-            return {k: record[k] for k in ("f_b", "f_v", "f_c", "f_cp", "E", "E_05")}
-    available = [(record["Species"], record["Grade"]) for record in LIGHT_FRAMING]
+    for record in lumber_grades():
+        if record["species"] == species and record["grade"] == grade:
+            return {name: record[name]["MPa"] for name in LUMBER_STRENGTHS}
+    available = [(record["species"], record["grade"]) for record in lumber_grades()]
     raise ValueError(f"No lumber data for {(species, grade)}. Available: {available}")
 
 

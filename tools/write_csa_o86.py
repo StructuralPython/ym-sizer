@@ -1,8 +1,10 @@
-"""Write the CSA O86-14 glulam specified strengths into YAML.
+"""Write the CSA O86 specified strengths of glulam and sawn lumber into YAML.
 
 There is no PDF to extract from: the values are entered below, in MPa.
-Source: "1-Reference Data/materials.json" of ASET_Template (by way of eng_module).
+Glulam source: "1-Reference Data/materials.json" of ASET_Template (by way of eng_module).
+Lumber source: CSA O86-19, as entered in the former sizer/section_data/o86_lumber.py.
 Output: sizer/data/csa_o86/glulam_specified_strengths.yml
+        sizer/data/csa_o86/lumber_specified_strengths.yml
 
 Usage:
     python tools/write_csa_o86.py
@@ -15,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ewp_common import DATA, scl_grade, source_block, write_yaml  # noqa: E402
 
 MANUFACTURER = "CSA O86-14"
+LUMBER_MANUFACTURER = "CSA O86-19"
 
 # (grade, orientation, f_b, f_b_neg, f_v, f_c, f_cp, E), in MPa. None = not given.
 GLULAM = [
@@ -22,8 +25,69 @@ GLULAM = [
     ("16c-E", "column", 14.2, 14.2, 2.0, 30.2, None, 12400),
 ]
 
+# Structural joists and planks, and structural light framing, 38 mm to 89 mm thick:
+# (species, grade, f_b, f_v, f_c, f_cp, f_t, E, E_05), in MPa
+LUMBER = [
+    ("D-L", "SS", 16.5, 1.9, 19.0, 7.0, 10.6, 12500, 8500),
+    ("D-L", "No. 1/No. 2", 10.0, 1.9, 14.0, 7.0, 5.8, 11000, 7000),
+    ("S-P-F", "SS", 16.5, 1.5, 14.5, 5.3, 8.6, 10500, 7500),
+    ("S-P-F", "No. 1/No. 2", 11.8, 1.5, 11.5, 5.3, 5.5, 9500, 6500),
+]
+
 
 def main() -> None:
+    write_glulam()
+    write_lumber()
+
+
+def write_lumber() -> None:
+    grades = [
+        scl_grade(
+            manufacturer=LUMBER_MANUFACTURER,
+            product="Sawn lumber, structural joists and planks and structural light framing",
+            material="sawn lumber",
+            grade=grade,
+            species=species,
+            orientation=None,
+            source_page=None,
+            E=E,
+            E_05=E_05,
+            f_b=f_b,
+            f_v=f_v,
+            f_c=f_c,
+            f_cp=f_cp,
+            f_t=f_t,
+            factors=[],
+            units="MPa",
+        )
+        for species, grade, f_b, f_v, f_c, f_cp, f_t, E, E_05 in LUMBER
+    ]
+    data = {
+        "source": source_block(
+            document="CSA O86-19 Engineering design in wood",
+            doc_id="CSA O86-19",
+            edition="2019",
+            file=None,
+            pages=[],
+            table="6.3.1A",
+            evaluation=None,
+            cross_checked_against=None,
+        ),
+        "basis": "CSA O86 limit states design; specified strengths, standard term load duration",
+        "notes": [
+            "Selected grades only, for lumber 38 mm to 89 mm thick. Timbers have other strengths.",
+            "Values carried over from sizer/section_data/o86_lumber.py, whose comment cited Table 6.4; not yet checked against the CSA O86-19 table.",
+            "Published in MPa, so the psi values are null.",
+            "Species: D-L is Douglas Fir-Larch, S-P-F is Spruce-Pine-Fir.",
+            "orientation is null: the strengths apply to lumber used as beams and as columns.",
+            "No custom factors: the CSA O86 lumber factors (K_Zb, K_Zv, K_Zc, ...) are calculated by sizer.lumber_ewp.",
+        ],
+        "grades": grades,
+    }
+    write_yaml(DATA / "csa_o86" / "lumber_specified_strengths.yml", data)
+
+
+def write_glulam() -> None:
     grades = [
         scl_grade(
             manufacturer=MANUFACTURER,

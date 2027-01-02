@@ -44,6 +44,10 @@ grades:
     psi: 1325714
     MPa: 9140
     note: MOE for stability calculations.
+  E_05:
+    psi: null
+    MPa: null
+    note: null
   G:
     psi: null
     MPa: null
@@ -176,6 +180,10 @@ grades:
     psi: 1325714
     MPa: 9140
     note: MOE for stability calculations.
+  E_05:
+    psi: null
+    MPa: null
+    note: null
   G:
     psi: null
     MPa: null
@@ -313,6 +321,10 @@ grades:
     psi: 1740000
     MPa: 11997
     note: MOE for stability calculations.
+  E_05:
+    psi: null
+    MPa: null
+    note: null
   G:
     psi: null
     MPa: null
@@ -445,6 +457,10 @@ grades:
     psi: 1740000
     MPa: 11997
     note: MOE for stability calculations.
+  E_05:
+    psi: null
+    MPa: null
+    note: null
   G:
     psi: null
     MPa: null
@@ -580,6 +596,10 @@ grades:
     psi: 1905714
     MPa: 13139
     note: MOE for stability calculations.
+  E_05:
+    psi: null
+    MPa: null
+    note: null
   G:
     psi: null
     MPa: null
@@ -712,6 +732,10 @@ grades:
     psi: 1905714
     MPa: 13139
     note: MOE for stability calculations.
+  E_05:
+    psi: null
+    MPa: null
+    note: null
   G:
     psi: null
     MPa: null

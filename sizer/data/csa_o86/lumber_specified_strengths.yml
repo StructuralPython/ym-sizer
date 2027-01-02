@@ -1,0 +1,298 @@
+source:
+  document: CSA O86-19 Engineering design in wood
+  doc_id: CSA O86-19
+  edition: '2019'
+  file: null
+  pages: []
+  table: 6.3.1A
+  evaluation: null
+  cross_checked_against: null
+basis: CSA O86 limit states design; specified strengths, standard term load duration
+notes:
+- Selected grades only, for lumber 38 mm to 89 mm thick. Timbers have other strengths.
+- Values carried over from sizer/section_data/o86_lumber.py, whose comment cited Table 6.4.
+- Published in MPa, so the psi values are null.
+- 'Species: D-L is Douglas Fir-Larch, S-P-F is Spruce-Pine-Fir.'
+- 'orientation is null: the strengths apply to lumber used as beams and as columns.'
+- 'No custom factors: the CSA O86 lumber factors (K_Zb, K_Zv, K_Zc, ...) are calculated by sizer.lumber_ewp.'
+grades:
+- manufacturer: CSA O86-19
+  product: Sawn lumber, structural joists and planks and structural light framing
+  material: sawn lumber
+  grade: SS
+  stress_class: null
+  mill: null
+  species: D-L
+  orientation: null
+  widths_in: null
+  E:
+    psi: null
+    MPa: 12500
+    note: null
+  E_apparent:
+    psi: null
+    MPa: null
+    note: null
+  E_min:
+    psi: null
+    MPa: null
+    note: null
+  E_05:
+    psi: null
+    MPa: 8500
+    note: null
+  G:
+    psi: null
+    MPa: null
+    note: null
+  f_b:
+    psi: null
+    MPa: 16.5
+    note: null
+  f_b_flat:
+    psi: null
+    MPa: null
+    note: null
+  f_b_neg:
+    psi: null
+    MPa: null
+    note: null
+  f_t:
+    psi: null
+    MPa: 10.6
+    note: null
+  f_cp:
+    psi: null
+    MPa: 7.0
+    note: null
+  f_cp_flat:
+    psi: null
+    MPa: null
+    note: null
+  f_c:
+    psi: null
+    MPa: 19.0
+    note: null
+  f_v:
+    psi: null
+    MPa: 1.9
+    note: null
+  f_v_flat:
+    psi: null
+    MPa: null
+    note: null
+  SG:
+    value: null
+    note: null
+  factors: []
+  source_page: null
+- manufacturer: CSA O86-19
+  product: Sawn lumber, structural joists and planks and structural light framing
+  material: sawn lumber
+  grade: No. 1/No. 2
+  stress_class: null
+  mill: null
+  species: D-L
+  orientation: null
+  widths_in: null
+  E:
+    psi: null
+    MPa: 11000
+    note: null
+  E_apparent:
+    psi: null
+    MPa: null
+    note: null
+  E_min:
+    psi: null
+    MPa: null
+    note: null
+  E_05:
+    psi: null
+    MPa: 7000
+    note: null
+  G:
+    psi: null
+    MPa: null
+    note: null
+  f_b:
+    psi: null
+    MPa: 10.0
+    note: null
+  f_b_flat:
+    psi: null
+    MPa: null
+    note: null
+  f_b_neg:
+    psi: null
+    MPa: null
+    note: null
+  f_t:
+    psi: null
+    MPa: 5.8
+    note: null
+  f_cp:
+    psi: null
+    MPa: 7.0
+    note: null
+  f_cp_flat:
+    psi: null
+    MPa: null
+    note: null
+  f_c:
+    psi: null
+    MPa: 14.0
+    note: null
+  f_v:
+    psi: null
+    MPa: 1.9
+    note: null
+  f_v_flat:
+    psi: null
+    MPa: null
+    note: null
+  SG:
+    value: null
+    note: null
+  factors: []
+  source_page: null
+- manufacturer: CSA O86-19
+  product: Sawn lumber, structural joists and planks and structural light framing
+  material: sawn lumber
+  grade: SS
+  stress_class: null
+  mill: null
+  species: S-P-F
+  orientation: null
+  widths_in: null
+  E:
+    psi: null
+    MPa: 10500
+    note: null
+  E_apparent:
+    psi: null
+    MPa: null
+    note: null
+  E_min:
+    psi: null
+    MPa: null
+    note: null
+  E_05:
+    psi: null
+    MPa: 7500
+    note: null
+  G:
+    psi: null
+    MPa: null
+    note: null
+  f_b:
+    psi: null
+    MPa: 16.5
+    note: null
+  f_b_flat:
+    psi: null
+    MPa: null
+    note: null
+  f_b_neg:
+    psi: null
+    MPa: null
+    note: null
+  f_t:
+    psi: null
+    MPa: 8.6
+    note: null
+  f_cp:
+    psi: null
+    MPa: 5.3
+    note: null
+  f_cp_flat:
+    psi: null
+    MPa: null
+    note: null
+  f_c:
+    psi: null
+    MPa: 14.5
+    note: null
+  f_v:
+    psi: null
+    MPa: 1.5
+    note: null
+  f_v_flat:
+    psi: null
+    MPa: null
+    note: null
+  SG:
+    value: null
+    note: null
+  factors: []
+  source_page: null
+- manufacturer: CSA O86-19
+  product: Sawn lumber, structural joists and planks and structural light framing
+  material: sawn lumber
+  grade: No. 1/No. 2
+  stress_class: null
+  mill: null
+  species: S-P-F
+  orientation: null
+  widths_in: null
+  E:
+    psi: null
+    MPa: 9500
+    note: null
+  E_apparent:
+    psi: null
+    MPa: null
+    note: null
+  E_min:
+    psi: null
+    MPa: null
+    note: null
+  E_05:
+    psi: null
+    MPa: 6500
+    note: null
+  G:
+    psi: null
+    MPa: null
+    note: null
+  f_b:
+    psi: null
+    MPa: 11.8
+    note: null
+  f_b_flat:
+    psi: null
+    MPa: null
+    note: null
+  f_b_neg:
+    psi: null
+    MPa: null
+    note: null
+  f_t:
+    psi: null
+    MPa: 5.5
+    note: null
+  f_cp:
+    psi: null
+    MPa: 5.3
+    note: null
+  f_cp_flat:
+    psi: null
+    MPa: null
+    note: null
+  f_c:
+    psi: null
+    MPa: 11.5
+    note: null
+  f_v:
+    psi: null
+    MPa: 1.5
+    note: null
+  f_v_flat:
+    psi: null
+    MPa: null
+    note: null
+  SG:
+    value: null
+    note: null
+  factors: []
+  source_page: null

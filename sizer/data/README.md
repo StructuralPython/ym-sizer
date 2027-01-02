@@ -1,8 +1,9 @@
-# EWP reference data
+# Material data
 
-Design values for engineered wood products, extracted from the manufacturer PDFs in
+The source of truth for every material in ym-sizer: CSA O86 sawn lumber and glulam grades,
+and design values for engineered wood products, extracted from the manufacturer PDFs in
 `raw_materials/` by the scripts in `tools/` (`uv run python tools/extract_all.py`, after `uv sync --extra tools`).
-The CSA O86 glulam grades have no PDF: their values are entered in `tools/write_csa_o86.py`.
+The CSA O86 lumber and glulam grades have no PDF: their values are entered in `tools/write_csa_o86.py`.
 Do not edit these files by hand: fix the script and regenerate.
 
 > Verify values against the source document before use in design. Each file records
@@ -18,6 +19,7 @@ Do not edit these files by hand: fix the script and regenerate.
 | `roseburg/rfpi_joists.yml` | RFPI 20–90, 9-1/2" to 16" | CSA O86 factored resistances |
 | `westfraser/lvl_specified_strengths.yml` | West Fraser LVL 2.0E, 1.9E, 1.8E | CSA O86 specified strengths |
 | `csa_o86/glulam_specified_strengths.yml` | Glulam 24f-EX, 16c-E (manufacturer `CSA O86-14`); read by `create_glulam_beam_column()` | CSA O86 specified strengths, from ASET_Template, not yet checked against the O86-14 table |
+| `csa_o86/lumber_specified_strengths.yml` | Sawn lumber D-L and S-P-F, SS and No. 1/No. 2, 38–89 mm thick (manufacturer `CSA O86-19`); read by `create_lumber_beam_column()` | CSA O86 specified strengths, carried over from the former `sizer/section_data`, not yet checked against the O86-19 table |
 | `pinkwood/pki_joists.yml` | PKI 10–50, 9-1/2" to 24" | CSA O86 factored resistances |
 | `nordic/ni_joists.yml` | NI-20 to NI-90, NI-80x, 9-1/2" to 24" | CSA O86 factored resistances |
 
@@ -63,9 +65,9 @@ Deflection: `delta = 5 w l^4 / (384 EI) + w l^2 / K` (simple span, uniform load)
 | --- | --- | --- |
 | `manufacturer`, `product`, `material`, `grade` | string | |
 | `stress_class`, `mill`, `species` | string \| null | |
-| `orientation` | `beam` \| `column` | |
+| `orientation` | `beam` \| `column` \| null | null for sawn lumber, whose strengths apply either way |
 | `widths_in` | list of numbers \| null | |
-| `E`, `E_apparent`, `E_min`, `G` | `{psi, MPa, note}` | |
+| `E`, `E_apparent`, `E_min`, `E_05`, `G` | `{psi, MPa, note}` | `E_05` is the 5th-percentile modulus CSA O86 gives for sawn lumber |
 | `f_b`, `f_b_flat`, `f_b_neg`, `f_t`, `f_cp`, `f_cp_flat`, `f_c`, `f_v`, `f_v_flat` | `{psi, MPa, note}` | `f_b`, `f_cp`, `f_v` are edgewise (beam); `f_b_neg` is glulam negative-moment bending |
 | `SG` | `{value, note}` | |
 | `factors` | list of factor records (below) | the manufacturer's modification factors; empty for CSA O86 grades |

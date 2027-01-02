@@ -40,6 +40,10 @@ grades:
     psi: null
     MPa: null
     note: null
+  E_05:
+    psi: null
+    MPa: null
+    note: null
   G:
     psi: 96875
     MPa: 668
@@ -120,6 +124,10 @@ grades:
     MPa: null
     note: null
   E_min:
+    psi: null
+    MPa: null
+    note: null
+  E_05:
     psi: null
     MPa: null
     note: null
@@ -205,6 +213,10 @@ grades:
     psi: null
     MPa: null
     note: null
+  E_05:
+    psi: null
+    MPa: null
+    note: null
   G:
     psi: 112500
     MPa: 776
@@ -287,6 +299,10 @@ grades:
     MPa: null
     note: null
   E_min:
+    psi: null
+    MPa: null
+    note: null
+  E_05:
     psi: null
     MPa: null
     note: null
