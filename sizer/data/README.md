@@ -18,7 +18,8 @@ Do not edit these files by hand: fix the script and regenerate.
 | `roseburg/rigidlam_lvl_specified_strengths.yml` | RigidLam LVL 1.6E, 2.1E, 2.3E (per mill) | CSA O86 specified strengths |
 | `roseburg/rfpi_joists.yml` | RFPI 20–90, 9-1/2" to 16" | CSA O86 factored resistances |
 | `westfraser/lvl_specified_strengths.yml` | West Fraser LVL 2.0E, 1.9E, 1.8E | CSA O86 specified strengths |
-| `csa_o86/glulam_specified_strengths.yml` | Glulam 24f-EX, 16c-E (manufacturer `CSA O86-14`); read by `create_glulam_beam_column()` | CSA O86 specified strengths, from ASET_Template, not yet checked against the O86-14 table |
+| `csa_o86/glulam_specified_strengths.yml` | Glulam 24f-EX, 24f-E, 16c-E (manufacturer `CSA O86-14`); read by `create_glulam_beam_column()` | CSA O86 specified strengths, from ASET_Template, not yet checked against the O86-14 table |
+| `csa_o86/system_factors.yml` | K_H for members at a set spacing, by product type; read by the joist blocks | CSA O86-19 Table 6.4.4 (lumber); the EWP and glulam values are placeholders to check |
 | `csa_o86/lumber_specified_strengths.yml` | Sawn lumber D-L and S-P-F, SS and No. 1/No. 2, 38–89 mm thick (manufacturer `CSA O86-19`); read by `create_lumber_beam_column()` | CSA O86 specified strengths, carried over from the former `sizer/section_data`, not yet checked against the O86-19 table |
 | `pinkwood/pki_joists.yml` | PKI 10–50, 9-1/2" to 24" | CSA O86 factored resistances |
 | `nordic/ni_joists.yml` | NI-20 to NI-90, NI-80x, 9-1/2" to 24" | CSA O86 factored resistances |

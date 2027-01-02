@@ -547,3 +547,63 @@ def span_deflections(results: Mapping, name: str) -> list[float]:
         )
     extremes = results["deflection"][name]
     return [max(abs(extremes["max"]), abs(extremes["min"])) * to_mm]
+
+
+### The loads of the analysed beam, from the model in the results
+
+
+def model_loads(results: Mapping) -> dict[str, list[list]]:
+    """
+    Returns the load matrix of each load case in the model in 'results' (pycba's
+    [span, type, ...] lists), e.g. {'D': [[1, 1, 2000.0]], 'L': [[1, 2, 5000.0, 2.0]]}
+    """
+    model = results.get("model")
+    if model is None or isinstance(model, dict) or not hasattr(model, "load_cases"):
+        raise ValueError(
+            "The analysis results do not include the live pycba model, so the loads on the "
+            "beam are not known. Analyse the beam in this document (with the default pycba "
+            "engine) rather than reading results from a file."
+        )
+    return {name: [list(load) for load in loads] for name, loads in model.load_cases.items()}
+
+
+def point_load_cases(results: Mapping) -> list[str]:
+    """
+    Returns the load cases in 'results' that include a point load (pycba load type 2)
+    """
+    return [name for name, loads in model_loads(results).items() if any(l[1] == 2 for l in loads)]
+
+
+def beam_from_model(results: Mapping) -> Any:
+    """
+    Returns an object with the 'nodes' and 'resolved_loads' of a beamz9000 Beam, built
+    from the pycba model in 'results', for the glulam C_V (see shear_arrays and
+    factored_total_loads). Lengths in m and forces in N, as the model's.
+    """
+    from types import SimpleNamespace
+
+    model = results["model"]
+    nodes = [float(x) for x in model.node_locations]
+    loads = []
+    for case, matrix in model_loads(results).items():
+        for span, kind, *values in matrix:
+            x0, x_end = nodes[span - 1], nodes[span]
+            common = dict(case=case, angle=0.0)
+            if kind == 1:
+                loads.append(SimpleNamespace(kind="line", x1=x0, x2=x_end, mag1=values[0], mag2=values[0], **common))
+            elif kind == 2:
+                P, a = values[:2]
+                loads.append(SimpleNamespace(kind="point", x1=x0 + a, mag1=P, **common))
+            elif kind == 3:
+                w, a, c = values[:3]
+                loads.append(SimpleNamespace(kind="line", x1=x0 + a, x2=x0 + a + c, mag1=w, mag2=w, **common))
+            elif kind == 4:
+                M, a = values[:2]
+                loads.append(SimpleNamespace(kind="moment", x1=x0 + a, mag1=M, **common))
+            elif kind == 5:
+                w1, w2 = values[:2]
+                a, c = (values[2], values[3]) if len(values) >= 4 else (0.0, x_end - x0)
+                loads.append(SimpleNamespace(kind="line", x1=x0 + a, x2=x0 + a + c, mag1=w1, mag2=w2, **common))
+            else:
+                raise ValueError(f"Load type {kind} in case {case!r} is not supported for the glulam C_V")
+    return SimpleNamespace(nodes=nodes, resolved_loads=loads)

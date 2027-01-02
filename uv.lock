@@ -1587,6 +1587,9 @@ dependencies = [
 ]
 
 [package.optional-dependencies]
+blocks = [
+    { name = "beamz9000", extra = ["pycba", "ymprint"] },
+]
 test = [
     { name = "beamz9000", extra = ["pycba", "ymprint"] },
     { name = "pytest" },
@@ -1599,6 +1602,7 @@ tools = [
 
 [package.metadata]
 requires-dist = [
+    { name = "beamz9000", extras = ["pycba", "ymprint"], marker = "extra == 'blocks'", specifier = ">=0.17" },
     { name = "beamz9000", extras = ["pycba", "ymprint"], marker = "extra == 'test'", specifier = ">=0.17" },
     { name = "forallpeople", specifier = ">=4.0.0" },
     { name = "numpy", specifier = ">=2.6.0" },
@@ -1610,7 +1614,7 @@ requires-dist = [
     { name = "pyyaml", marker = "extra == 'tools'", specifier = ">=6.0.5" },
     { name = "ymprint", specifier = ">=0.47.1" },
 ]
-provides-extras = ["test", "tools"]
+provides-extras = ["test", "blocks", "tools"]
 
 [[package]]
 name = "ymprint"

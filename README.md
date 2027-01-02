@@ -112,6 +112,42 @@ Without `f_cp_support`, only the member's `f_cp` (or published `Q_r`) is used. T
 support's Q_r uses the member's `b`, `L_b`, K_D, `K_S` and `K_T`, and none of the member's
 custom factors, which are for the member's own material.
 
+## ymprint blocks
+
+Three blocks size members in ymprint documents and YmStudio, from the materials in
+`sizer/data`. Install ym-sizer with the `blocks` extra next to ymprint; the blocks are found
+through the `ymprint.blocks` entry point.
+
+| Block | For |
+| --- | --- |
+| `_WoodSection` | lumber, timber and EWP rectangular sections, as beams or columns |
+| `_WoodJoistSection` | lumber, EWP and I-joists at a set spacing; K_H comes from the spacing (`sizer/data/csa_o86/system_factors.yml`), and an analysis with point loads is refused |
+| `_GlulamSection` | glulam as a beam, column, joist, or panel on the flat (f_b = f_b_neg of the non-X grade) |
+
+Pick `product`, `manufacturer`, `material` and `grade` in that order (YmStudio's lists
+narrow as you go), then the size and options. With `analysis: $b1` (a `_beam` block's
+variable) the block checks the member; without it, it gives the capacities with K_D = 1.0.
+`summary: quick` gives one table; `summary: detailed` adds the strengths and every factor.
+
+```yaml
+Header H1:
+  - _WoodSection_h1:
+      product: EWP
+      manufacturer: Weyerhaeuser
+      material: PSL
+      grade: 2.2E
+      width: 89
+      depth: 356
+      analysis: $header
+      sustained_cases: [D]
+      transient_cases: [S]
+      bearing_length: 89
+      support: S-P-F No. 1/No. 2
+      summary: detailed
+```
+
+`_help: _WoodSection` lists every field.
+
 ## Custom modification factors
 
 A grade in a specified-strength data file carries a `factors` list: the manufacturer's

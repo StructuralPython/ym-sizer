@@ -22,6 +22,8 @@ LUMBER_MANUFACTURER = "CSA O86-19"
 # (grade, orientation, f_b, f_b_neg, f_v, f_c, f_cp, E), in MPa. None = not given.
 GLULAM = [
     ("24f-EX", "beam", 30.6, 30.6, 2.0, 30.2, 7.0, 12800),
+    # Unbalanced: f_b_neg (negative moment, and bending on the flat) is less than f_b
+    ("24f-E", "beam", 30.6, 23.0, 2.0, 30.2, 7.0, 12800),
     ("16c-E", "column", 14.2, 14.2, 2.0, 30.2, None, 12400),
 ]
 
@@ -38,6 +40,51 @@ LUMBER = [
 def main() -> None:
     write_glulam()
     write_lumber()
+    write_system_factors()
+
+
+# The system factor K_H for members at a set spacing (joists), by product type
+SYSTEM_FACTORS = [
+    # (product, K_H, clause, condition, note)
+    ("lumber", 1.10, "CSA O86-19 Table 6.4.4, Case 1",
+     "at least 3 parallel members spaced at most 610 mm apart, sharing the load",
+     None),
+    ("ewp", 1.04, "CSA O86-19 cl. 15 (structural composite lumber)",
+     "at least 3 parallel members spaced at most 610 mm apart, sharing the load",
+     "Not yet checked against CSA O86-19."),
+    ("glulam", 1.0, "CSA O86-19 cl. 7",
+     "glulam is not given a load-sharing increase here",
+     "Not yet checked against CSA O86-19."),
+    ("i-joist", 1.0, "manufacturer's published resistances",
+     "the published M_r and V_r are for one joist and are used as published",
+     None),
+]
+
+
+def write_system_factors() -> None:
+    data = {
+        "source": source_block(
+            document="CSA O86-19 Engineering design in wood",
+            doc_id="CSA O86-19",
+            edition="2019",
+            file=None,
+            pages=[],
+            table="6.4.4",
+            evaluation=None,
+            cross_checked_against=None,
+        ),
+        "basis": "System factor K_H for members at a set spacing, used by the _WoodJoistSection and _GlulamSection (use: joist) blocks",
+        "notes": [
+            "K_H applies only when the spacing is at most max_spacing_mm; otherwise K_H = 1.0.",
+            "The EWP and glulam values are placeholders to be checked against CSA O86-19.",
+        ],
+        "factors": [
+            {"product": product, "K_H": K_H, "max_spacing_mm": 610, "source": clause,
+             "condition": condition, "note": note}
+            for product, K_H, clause, condition, note in SYSTEM_FACTORS
+        ],
+    }
+    write_yaml(DATA / "csa_o86" / "system_factors.yml", data)
 
 
 def write_lumber() -> None:
@@ -122,7 +169,8 @@ def write_glulam() -> None:
         "notes": [
             "Values taken from '1-Reference Data/materials.json' of ASET_Template, not yet checked against the CSA O86-14 glulam table.",
             "Published in MPa, so the psi values are null.",
-            "f_b_neg is the bending strength for negative moment. It equals f_b in these two grades but not in the unbalanced grades (e.g. 20f-E and 24f-E).",
+            "f_b_neg is the bending strength for negative moment. It equals f_b in the balanced grades (24f-EX, 16c-E) but not in the unbalanced 24f-E.",
+            "24f-E was added for glulam used on the flat, which takes f_b_neg of the non-X grade. Its f_b_neg of 23.0 MPa is not yet checked against the CSA O86-14 glulam table; its other values are those of 24f-EX.",
             "E_05 is not stored: GlulamBeamColumn takes it as 0.87 E.",
             "No custom factors: the CSA O86 glulam factors (K_Zbg, K_L, C_V) are calculated by sizer.glulam.",
         ],
