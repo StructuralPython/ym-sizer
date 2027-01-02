@@ -76,7 +76,7 @@ def write_lumber() -> None:
         "basis": "CSA O86 limit states design; specified strengths, standard term load duration",
         "notes": [
             "Selected grades only, for lumber 38 mm to 89 mm thick. Timbers have other strengths.",
-            "Values carried over from sizer/section_data/o86_lumber.py, whose comment cited Table 6.4; not yet checked against the CSA O86-19 table.",
+            "Values carried over from the former sizer/section_data/o86_lumber.py; not yet checked against CSA O86-19 Table 6.3.1A.",
             "Published in MPa, so the psi values are null.",
             "Species: D-L is Douglas Fir-Larch, S-P-F is Spruce-Pine-Fir.",
             "orientation is null: the strengths apply to lumber used as beams and as columns.",
