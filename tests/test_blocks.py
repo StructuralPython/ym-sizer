@@ -194,3 +194,10 @@ def test_tables_fit_their_content():
     titled = blocks._col_widths(["A", "B"], [["1", "2"]], 450, "A much longer title over a narrow table")
     assert sum(titled) > sum(blocks._col_widths(["A", "B"], [["1", "2"]], 450))
     assert sum(blocks._col_widths(["Source"], [["x" * 400]], 450)) <= 450
+
+
+def test_fastening_is_always_a_list():
+    """Fastening is a drop-down on every card: the fastenings for lumber, else a note"""
+    assert blocks.wood_section_choices({"product": "Lumber"})["fastening"] == blocks.FASTENINGS
+    ewp = blocks.wood_section_choices({"product": "EWP"})["fastening"]
+    assert ewp["choices"] == [] and "lumber" in ewp["note"]

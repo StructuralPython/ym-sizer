@@ -285,9 +285,10 @@ def wood_section_choices(value: dict) -> dict:
         out["width"], out["depth"] = note, note
     elif product == "Lumber":
         out["width"], out["depth"] = LUMBER_WIDTHS, LUMBER_DEPTHS
-        out["fastening"] = FASTENINGS
     else:
         out["width"], out["depth"] = _ewp_widths(record), EWP_DEPTHS
+    # A drop-down on every card: built-up lumber only
+    out["fastening"] = FASTENINGS if product == "Lumber" else {"choices": [], "note": "Only for built-up lumber"}
     out["plies"] = [1, 2, 3, 4]
     return _options(out, value)
 
